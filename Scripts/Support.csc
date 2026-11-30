@@ -3,6 +3,7 @@
 #include scripts\core_common\util_shared.csc;
 #include scripts\core_common\flag_shared.csc;
 #include scripts\core_common\struct.csc;
+#include scripts\core_common\callbacks_shared.csc;
 
 #namespace SupportCSC;
 
@@ -48,6 +49,8 @@ Init()
     {
         // freerun's on zombies maps (Support.gsc's)
         FreerunRegisterFields();
+        // the 1337 difficulty (Zombies/Difficulty1337.csc)
+        ZM1337Init();
     }
 }
 

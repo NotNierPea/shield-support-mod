@@ -346,7 +346,8 @@ local HostZMDifficulties = {
 	[0] = "Casual",
 	[1] = "Normal",
 	[2] = "Hardcore",
-	[3] = "Realistic"
+	[3] = "Realistic",
+	[4] = "1337"
 }
 
 -- the difficulty a playlist of zombies sets, nil when it sets none (see CoD.ZombieUtility.GetZMPlaylistDifficulty)
@@ -380,6 +381,37 @@ local function RotationOf( entry )
 	end
 
 	return maps, gametypes
+end
+
+-- the 1337 playlists are the last of the game's list: each goes below the Realistic one of its map and gametype
+local function Place1337Rows( rows )
+	local rest = {}
+	local moved = {}
+	local placed = {}
+
+	for _, row in ipairs( rows ) do
+		table.insert( row.difficulty == HostZMDifficulties[4] and moved or rest, row )
+	end
+
+	for _, row in ipairs( rest ) do
+		table.insert( placed, row )
+
+		if row.difficulty == HostZMDifficulties[3] then
+			for index, copy in ipairs( moved ) do
+				if copy.maps[1] == row.maps[1] and copy.gametype == row.gametype then
+					table.insert( placed, table.remove( moved, index ) )
+					break
+				end
+			end
+		end
+	end
+
+	-- one without a Realistic one stays last
+	for _, row in ipairs( moved ) do
+		table.insert( placed, row )
+	end
+
+	return placed
 end
 
 -- the playlists of a mode, in the order of the game. No league play: it is no lobby to host.
@@ -452,6 +484,8 @@ local function PlaylistRows( mode )
 							picture = PlaylistImageOf( entry ),
 							about = PlaylistAboutOf( id, mode ),
 							maps = maps,
+							gametype = gametypes[1],
+							difficulty = difficulty or nil,
 							mapNames = table.concat( mapNames, ", " ),
 							gametypeLabel = gametypeLabel,
 							gametypeNames = table.concat( gametypeNames, ", " ),
@@ -463,7 +497,7 @@ local function PlaylistRows( mode )
 		end
 	end
 
-	return rows
+	return Place1337Rows( rows )
 end
 
 -- the maps of a playlist as rows: they are there to be read, the playlist picks among them

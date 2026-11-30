@@ -26,6 +26,17 @@ BotSkillInit()
     level.shield_bot_headshots = BotSkillPick(BotSkillDvar(#"shield_bot_headshots"));
     level.shield_bot_objectives = getDvarInt(#"shield_bot_objectives", 1);
 
+    // a target range's bots are targets: no skill (the lock-on aims and fires without the bot's brain), no objectives
+    if (TargetRangeIsMatch())
+    {
+        level.shield_bot_skill = 0;
+        level.shield_bot_aim = 0;
+        level.shield_bot_reaction = 0;
+        level.shield_bot_awareness = 0;
+        level.shield_bot_headshots = 0;
+        level.shield_bot_objectives = 0;
+    }
+
     level.shield_bot_active = level.shield_bot_aim > 0 || level.shield_bot_reaction > 0 || level.shield_bot_awareness > 0 || level.shield_bot_headshots > 0;
 
     ShieldLog("^2Bot Skill -> skill " + level.shield_bot_skill + ", aim " + level.shield_bot_aim + ", reaction " + level.shield_bot_reaction

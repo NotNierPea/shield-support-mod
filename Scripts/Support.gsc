@@ -26,7 +26,11 @@ autoexec InitSystem()
     system::register("SupportGSC", &Init, &PostInit, undefined);
 
     if(SessionModeIsZombiesGame())
-     thread PreZMChanges();
+    {
+        // the 1337 difficulty (Zombies/Difficulty1337.gsc)
+        ZM1337PreInit();
+        thread PreZMChanges();
+    }
 }
 
 PreZMChanges()
@@ -56,6 +60,7 @@ Init()
     {
         // freerun's HUD and music on zombies maps too (Support.csc's, same place)
         FreerunRegisterFields();
+        ZM1337Init();
         thread ZMChanges();
     }
 
@@ -642,6 +647,9 @@ detour battlechatter<scripts\mp_common\gametypes\battlechatter.gsc>::play_gadget
 PostInit()
 {
     callback::on_connect(&AddMenuReponses);
+
+    if(SessionModeIsZombiesGame())
+     ZM1337PostInit();
 }
 
 WZChanges()

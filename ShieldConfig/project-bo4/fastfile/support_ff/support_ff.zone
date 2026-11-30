@@ -883,3 +883,13 @@ bgcache,characters/scp049/bgcache.csv
 // others play their crew lines, ZombiesVoxTable.gsc). BO4 Custom Maps/Core/tools/build_zm_vox.py writes these lines
 bgcache,characters/zm_vox/bgcache.csv
 // zm vox: end
+
+// difficulty 1337: begin
+// the zombies difficulty 1337 (zmDifficulty 4): its settings, a copy of zm_base_difficulty's realistic ones with 1 health
+// (Scripts/Zombies/Difficulty1337.gsc), its icon, the hint screen's picture and texts (ZMDifficulty1337.lua)
+scriptbundle,zmdifficultysettings/zm_1337_difficulty
+image,ui_icon_difficulty_zm_1337_large.png
+image,ui_icon_difficulty_zm_1337_card.png
+image,shield_ftue_difficulty_1337.png,nomips
+localizelist,difficulty_1337/strings.json
+// difficulty 1337: end

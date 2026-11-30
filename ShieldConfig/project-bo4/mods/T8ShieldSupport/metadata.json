@@ -649,6 +649,14 @@
         },
         {
             "type": "luafile",
+            "name": "ui/shield/ZMDifficulty1337",
+            "path": "Lua\\Frontend\\ZMDifficulty1337.luac",
+            "hooks_post": [
+                "x64:4ed0bcba9d999e0f"
+            ]
+        },
+        {
+            "type": "luafile",
             "name": "ui/shield/GameUtils",
             "path": "Lua\\Game\\Utils.luac",
             "hooks_post": [
@@ -803,6 +811,15 @@
             "type": "luafile",
             "name": "ui/shield/GameDraftArrows",
             "path": "Lua\\Game\\DraftArrows.luac",
+            "hooks_post": [
+                "x64:46f417a74d9ab424",
+                "x64:57d27ab8e2f7a9d0"
+            ]
+        },
+        {
+            "type": "luafile",
+            "name": "ui/shield/GameSpecialistCategories",
+            "path": "Lua\\Game\\SpecialistCategories.luac",
             "hooks_post": [
                 "x64:46f417a74d9ab424",
                 "x64:57d27ab8e2f7a9d0"

@@ -17,6 +17,8 @@ CoD.SetRPCpDifficulty = function(Diff)
 		Engine[@"exec"](Engine[@"getprimarycontroller"](), "set shield_rpc_zm_difficulty " .. "Hardcore")
 	elseif Diff == 3 then
 		Engine[@"exec"](Engine[@"getprimarycontroller"](), "set shield_rpc_zm_difficulty " .. "Realistic")
+	elseif Diff == 4 then
+		Engine[@"exec"](Engine[@"getprimarycontroller"](), "set shield_rpc_zm_difficulty " .. "1337")
 	end
 end
 
@@ -87,6 +89,11 @@ CoD.ZombieUtility.SelectDifficulty = function ( f164_arg0, f164_arg1 )
 			fromUI = true
 		} )
 		Engine[@"lobbyhostsessionsetdirty"]( f164_local2, Enum[@"sessiondirty"][@"session_dirty_state"] )
+	end
+
+	-- ZMDifficulty1337.lua: the pick saved, its hint screen
+	if CoD.ShieldDifficulty1337 then
+		CoD.ShieldDifficulty1337.OnSelect( f164_arg1, Diff )
 	end
 end
 

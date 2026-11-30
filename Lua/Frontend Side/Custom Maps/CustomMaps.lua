@@ -153,26 +153,31 @@ local function WrapPlaylistInfo()
 
 	if original ~= nil and original ~= PlaylistInfoWrapper then
 		PlaylistInfoWrapper = function ( controller, id, tab, difficulty, ... )
-			original( controller, id, tab, difficulty, ... )
+			-- the 1337 difficulty (ZMDifficulty1337.lua) has no place in the game's stats, its bests are kept as a custom map's
+			local own = CoD.ShieldDifficulty1337
+			local is1337 = own ~= nil and difficulty == own.ID
+
+			original( controller, id, tab, is1337 and 3 or difficulty, ... )
 
 			local custom = CustomMapOfPlaylist( id )
 			SetOwnStory( custom )
 
-			if not custom or tab ~= @"zclassic" then
+			if not (custom or is1337) or tab ~= @"zclassic" then
 				return
 			end
 
 			local info = Engine[@"getglobalmodel"]():create( "DirectorZMPlaylistInfo" )
 			local playlist = Engine[@"getplaylistinfobyid"]( id )
 			local gametype = Engine[@"hash_1F2CD89B3C345FD3"]( playlist.rotationList[1].gametype ).gametype
+			local map = custom and custom.map or playlist.rotationList[1].map
 
 			-- the difficulty's best, the gametype's without one
 			local function stat( name )
 				if type( difficulty ) ~= "number" then
-					return CustomMapStat( custom.map, false, "statsByGameType", gametype, "stats", name, "statValue" )
+					return CustomMapStat( map, false, "statsByGameType", gametype, "stats", name, "statValue" )
 				end
 
-				return CustomMapStat( custom.map, false, "statsByGameType", gametype, "statsByDifficulty", difficulty, "stats", name, "statValue" )
+				return CustomMapStat( map, false, "statsByGameType", gametype, "statsByDifficulty", difficulty, "stats", name, "statValue" )
 			end
 
 			info.statInt1:set( stat( "MOST_KILLS" ) )

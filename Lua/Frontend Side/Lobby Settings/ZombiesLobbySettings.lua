@@ -10,7 +10,8 @@ CoD.ShieldInitLuaFile()
 
 -- dvars
 Engine[@"exec"](Engine[@"getprimarycontroller"](), "set shield_force_character 0")
-Engine[@"exec"](Engine[@"getprimarycontroller"](), "set shield_zombies_difficulty " .. 1)
+-- the last difficulty picked (ZMDifficulty1337.lua saves it)
+Engine[@"exec"](Engine[@"getprimarycontroller"](), "readjson shield_zombies_difficulty lua zm_difficulty uint64_t 1")
 Engine[@"exec"](Engine[@"getprimarycontroller"](), "set shield_lock_lobby " .. 0)
 
 ---------------------------
@@ -33,6 +34,10 @@ local function OnExtraDataChange ( f137_arg0, f137_arg1, f137_arg2, f137_arg3, f
 		Engine[@"setgametypesetting"]("zmDifficulty", dvar_val_new)
 
 		CoD.SetRPCpDifficulty(dvar_val_new)
+
+		if CoD.ShieldDifficulty1337 then
+			CoD.ShieldDifficulty1337.SavePick(dvar_val_new)
+		end
 	end
 	
 	if dvar_name == "shield_lock_lobby" then
@@ -80,6 +85,10 @@ DataSources.ShieldZombiesDifficulty = DataSourceHelpers.ListSetup( "ShieldZombie
 		{
 			option = Engine[@"hash_4F9F1239CFD921FE"]( @"menu/heroic" ),
 			value = 3
+		},
+		{
+			option = Engine[@"hash_4F9F1239CFD921FE"]( @"shield/difficulty_1337" ),
+			value = 4
 		}
 	}, nil, OnExtraDataChange ) )
 
