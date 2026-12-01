@@ -1,0 +1,8 @@
+{
+    "name": "shield_elixir_label_impatient_lab",
+    "template": "../template/label_lab.json",
+    "textures": {
+        "colorMap": "shield_elixir_label_impatient.png",
+        "revealMap": "shield_elixir_reveal_impatient.png,bc4"
+    }
+}

@@ -1,0 +1,8 @@
+{
+    "name": "shield_elixir_label_crawl_space_lab",
+    "template": "../template/label_lab.json",
+    "textures": {
+        "colorMap": "shield_elixir_label_crawl_space.png",
+        "revealMap": "shield_elixir_reveal_crawl_space.png,bc4"
+    }
+}

@@ -1,0 +1,8 @@
+{
+    "name": "shield_elixir_label_fatal_contraption_lab",
+    "template": "../template/label_lab.json",
+    "textures": {
+        "colorMap": "shield_elixir_label_fatal_contraption.png",
+        "revealMap": "shield_elixir_reveal_fatal_contraption.png,bc4"
+    }
+}

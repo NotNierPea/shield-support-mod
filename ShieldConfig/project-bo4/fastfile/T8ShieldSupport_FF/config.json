@@ -3658,6 +3658,20 @@
             "hook": "zm_common",
             "type": "mode_common",
             "freerun_only": true
+        },
+        "support_elixirs": {
+            "hook": "core_common",
+            "type": "common",
+            "override": true
+        },
+        "support_elixirs_ui": {
+            "hook": "core_frontend",
+            "type": "frontend"
+        },
+        "support_elixirs_zm": {
+            "hook": "zm_common",
+            "type": "mode_common",
+            "override": true
         }
     }
 }

@@ -1,0 +1,8 @@
+{
+    "name": "shield_elixir_label_self_medication_lab",
+    "template": "../template/label_lab.json",
+    "textures": {
+        "colorMap": "shield_elixir_label_self_medication.png",
+        "revealMap": "shield_elixir_reveal_self_medication.png,bc4"
+    }
+}

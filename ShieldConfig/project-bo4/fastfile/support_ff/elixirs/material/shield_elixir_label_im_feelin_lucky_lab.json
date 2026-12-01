@@ -1,0 +1,8 @@
+{
+    "name": "shield_elixir_label_im_feelin_lucky_lab",
+    "template": "../template/label_lab.json",
+    "textures": {
+        "colorMap": "shield_elixir_label_im_feelin_lucky.png",
+        "revealMap": "shield_elixir_reveal_im_feelin_lucky.png,bc4"
+    }
+}

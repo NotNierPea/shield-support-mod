@@ -1,0 +1,8 @@
+{
+    "name": "shield_elixir_label_projectile_vomiting_lab",
+    "template": "../template/label_lab.json",
+    "textures": {
+        "colorMap": "shield_elixir_label_projectile_vomiting.png",
+        "revealMap": "shield_elixir_reveal_projectile_vomiting.png,bc4"
+    }
+}

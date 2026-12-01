@@ -1,0 +1,8 @@
+{
+    "name": "shield_elixir_label_ephemeral_enhancement_lab",
+    "template": "../template/label_lab.json",
+    "textures": {
+        "colorMap": "shield_elixir_label_ephemeral_enhancement.png",
+        "revealMap": "shield_elixir_reveal_ephemeral_enhancement.png,bc4"
+    }
+}

@@ -1,0 +1,8 @@
+{
+    "name": "shield_elixir_label_unbearable_lab",
+    "template": "../template/label_lab.json",
+    "textures": {
+        "colorMap": "shield_elixir_label_unbearable.png",
+        "revealMap": "shield_elixir_reveal_unbearable.png,bc4"
+    }
+}

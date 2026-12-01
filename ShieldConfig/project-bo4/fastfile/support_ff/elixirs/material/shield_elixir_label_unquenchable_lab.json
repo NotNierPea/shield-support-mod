@@ -1,0 +1,8 @@
+{
+    "name": "shield_elixir_label_unquenchable_lab",
+    "template": "../template/label_lab.json",
+    "textures": {
+        "colorMap": "shield_elixir_label_unquenchable.png",
+        "revealMap": "shield_elixir_reveal_unquenchable.png,bc4"
+    }
+}

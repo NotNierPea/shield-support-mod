@@ -23,7 +23,6 @@ CoD.ShieldInitLuaFile()
 ]]
 local FADE_MS = 200
 local OWN_MENUS = {
-	"Hud_MP", "Hud_WZ",
 	"zm_location", "zm_hint_text", "zm_tut_hint_text", "zm_game_timer", "zm_build_progress", "zm_trial_timer",
 	"zm_trial_weapon_locked", "zm_arcade_keys", "zm_arcade_timer", "zm_red_challenges_hud", "zm_towers_challenges_hud",
 	"zm_towers_crowd_meter", "zm_towers_pap_hud", "zm_zod_wonderweapon_quest"
@@ -96,6 +95,10 @@ end
 CoD.ShieldOnPostLoadHud( "InspectHud", function ( hud, controller, menu )
 	Watch( menu or hud, controller )
 end )
+
+-- (Hud_MP and Hud_WZ: CustomMapHud.lua calls the watchers. Two files wrapping them re-wrapped each other after every require)
+CoD.ShieldHudWatchers = CoD.ShieldHudWatchers or {}
+CoD.ShieldHudWatchers.inspect = Watch
 
 Hook()
 

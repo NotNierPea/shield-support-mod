@@ -401,6 +401,11 @@ CoD.ReloadOverrides = function()
 		CoD.LabOffersReload()
 	end
 
+	-- the Shield tab of the elixir menu, see Elixirs.lua
+	if CoD.ElixirsReload then
+		CoD.ElixirsReload()
+	end
+
 	-- the popup that says how COD Points are earned, in the place of the store, see EarnCodPoints.lua
 	if CoD.EarnCodPointsReload then
 		CoD.EarnCodPointsReload()

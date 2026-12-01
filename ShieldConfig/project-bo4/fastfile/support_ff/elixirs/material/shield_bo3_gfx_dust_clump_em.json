@@ -1,0 +1,8 @@
+{
+    "name": "shield_bo3_gfx_dust_clump_em",
+    "template": "../template/fx_em.json",
+    "textures": {
+        "colorMap": "shield_bo3_fxt_dust_clump.png",
+        "emissiveMap": "shield_bo3_fxt_dust_clump.png"
+    }
+}

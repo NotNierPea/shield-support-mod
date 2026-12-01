@@ -1,0 +1,8 @@
+{
+    "name": "shield_bo3_gfx_water_splash_em",
+    "template": "../template/fx_em.json",
+    "textures": {
+        "colorMap": "shield_bo3_fxt_water_splash.png",
+        "emissiveMap": "shield_bo3_fxt_water_splash.png"
+    }
+}

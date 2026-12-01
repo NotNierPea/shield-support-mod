@@ -1,0 +1,8 @@
+{
+    "name": "shield_elixir_label_on_the_house_lab",
+    "template": "../template/label_lab.json",
+    "textures": {
+        "colorMap": "shield_elixir_label_on_the_house.png",
+        "revealMap": "shield_elixir_reveal_on_the_house.png,bc4"
+    }
+}

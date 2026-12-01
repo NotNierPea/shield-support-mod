@@ -1,0 +1,8 @@
+{
+    "name": "shield_bo3_gfx_gel_splat_thick_em",
+    "template": "../template/fx_em.json",
+    "textures": {
+        "colorMap": "shield_bo3_fxt_gel_splat_thick.png",
+        "emissiveMap": "shield_bo3_fxt_gel_splat_thick.png"
+    }
+}

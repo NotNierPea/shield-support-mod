@@ -1,0 +1,7 @@
+{
+    "name": "shield_elixir_label_firing_on_all_cylinders_zm",
+    "template": "../template/label_zm.json",
+    "textures": {
+        "colorMap": "shield_elixir_label_firing_on_all_cylinders.png"
+    }
+}

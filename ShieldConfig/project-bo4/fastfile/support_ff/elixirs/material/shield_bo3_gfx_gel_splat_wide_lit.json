@@ -1,0 +1,7 @@
+{
+    "name": "shield_bo3_gfx_gel_splat_wide_lit",
+    "template": "../template/fx_lit.json",
+    "textures": {
+        "colorMap": "shield_bo3_fxt_gel_splat_wide.png"
+    }
+}

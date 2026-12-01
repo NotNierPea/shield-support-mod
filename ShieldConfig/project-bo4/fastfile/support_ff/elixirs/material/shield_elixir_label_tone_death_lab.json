@@ -1,0 +1,8 @@
+{
+    "name": "shield_elixir_label_tone_death_lab",
+    "template": "../template/label_lab.json",
+    "textures": {
+        "colorMap": "shield_elixir_label_tone_death.png",
+        "revealMap": "shield_elixir_reveal_tone_death.png,bc4"
+    }
+}

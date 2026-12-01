@@ -1,0 +1,8 @@
+{
+    "name": "shield_elixir_label_board_games_lab",
+    "template": "../template/label_lab.json",
+    "textures": {
+        "colorMap": "shield_elixir_label_board_games.png",
+        "revealMap": "shield_elixir_reveal_board_games.png,bc4"
+    }
+}

@@ -1,0 +1,7 @@
+{
+    "name": "shield_elixir_label_profit_sharing_zm",
+    "template": "../template/label_zm.json",
+    "textures": {
+        "colorMap": "shield_elixir_label_profit_sharing.png"
+    }
+}

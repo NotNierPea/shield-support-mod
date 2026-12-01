@@ -1,0 +1,8 @@
+{
+    "name": "shield_elixir_label_crate_power_lab",
+    "template": "../template/label_lab.json",
+    "textures": {
+        "colorMap": "shield_elixir_label_crate_power.png",
+        "revealMap": "shield_elixir_reveal_crate_power.png,bc4"
+    }
+}

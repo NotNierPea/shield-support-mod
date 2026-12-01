@@ -1,0 +1,8 @@
+{
+    "name": "shield_elixir_label_idle_eyes_lab",
+    "template": "../template/label_lab.json",
+    "textures": {
+        "colorMap": "shield_elixir_label_idle_eyes.png",
+        "revealMap": "shield_elixir_reveal_idle_eyes.png,bc4"
+    }
+}

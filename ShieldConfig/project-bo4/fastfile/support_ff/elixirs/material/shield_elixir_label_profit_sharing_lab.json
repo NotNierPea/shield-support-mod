@@ -1,0 +1,8 @@
+{
+    "name": "shield_elixir_label_profit_sharing_lab",
+    "template": "../template/label_lab.json",
+    "textures": {
+        "colorMap": "shield_elixir_label_profit_sharing.png",
+        "revealMap": "shield_elixir_reveal_profit_sharing.png,bc4"
+    }
+}

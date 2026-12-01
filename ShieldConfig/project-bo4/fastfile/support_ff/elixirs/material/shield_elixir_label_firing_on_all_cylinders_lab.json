@@ -1,0 +1,8 @@
+{
+    "name": "shield_elixir_label_firing_on_all_cylinders_lab",
+    "template": "../template/label_lab.json",
+    "textures": {
+        "colorMap": "shield_elixir_label_firing_on_all_cylinders.png",
+        "revealMap": "shield_elixir_reveal_firing_on_all_cylinders.png,bc4"
+    }
+}

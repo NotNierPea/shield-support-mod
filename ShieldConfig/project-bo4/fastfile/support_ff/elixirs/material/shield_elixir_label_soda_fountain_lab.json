@@ -1,0 +1,8 @@
+{
+    "name": "shield_elixir_label_soda_fountain_lab",
+    "template": "../template/label_lab.json",
+    "textures": {
+        "colorMap": "shield_elixir_label_soda_fountain.png",
+        "revealMap": "shield_elixir_reveal_soda_fountain.png,bc4"
+    }
+}

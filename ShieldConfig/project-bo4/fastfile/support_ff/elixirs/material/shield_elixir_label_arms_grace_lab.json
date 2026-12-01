@@ -1,0 +1,8 @@
+{
+    "name": "shield_elixir_label_arms_grace_lab",
+    "template": "../template/label_lab.json",
+    "textures": {
+        "colorMap": "shield_elixir_label_arms_grace.png",
+        "revealMap": "shield_elixir_reveal_arms_grace.png,bc4"
+    }
+}
