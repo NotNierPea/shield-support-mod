@@ -186,6 +186,7 @@ local function HookPortraits()
 	end
 	if GetPositionDraftIconByIndex and CoD.ShieldIcons ~= GetPositionDraftIconByIndex then
 		local game = GetPositionDraftIconByIndex
+		CoD.ShieldGameIcons = game
 		CoD.ShieldIcons = function ( characterIndex )
 			return PictureOf( characterIndex, "icon" ) or game( characterIndex )
 		end
@@ -200,8 +201,42 @@ local function PlayerIconOf( clientNum )
 	return pictures and pictures.icon
 end
 
+-- the scoreboard's rows: the icon of the row's player (the game's asks by character, another player's outfit of it showed)
+local function HookScoreboardRows()
+	local class = CoD.ScoreboardRowZM
+	if not class or not class.new or class.shieldIcons then
+		return
+	end
+	class.shieldIcons = true
+	local new = class.new
+	class.new = function ( menu, controller, ... )
+		local row = new( menu, controller, ... )
+		local portrait = row.ZombiesPortrait and row.ZombiesPortrait.Portrait
+		if portrait then
+			local function Apply()
+				local model = row:getModel()
+				local client = model and model.clientNum and ( model.clientNum:get() )
+				local scoreboard = model and model.scoreboard
+				local character = scoreboard and scoreboard.characterIndex and ( scoreboard.characterIndex:get() )
+				if client == nil or character == nil or not CoD.ShieldGameIcons then
+					return
+				end
+				local ours = ClientOutfits[client] and PlayerIconOf( client )
+				if not ours and not ClientOutfits[client] then
+					ours = PictureOf( character, "icon" )
+				end
+				portrait:setImage( RegisterImage( ours or CoD.ShieldGameIcons( character ) ) )
+			end
+			row:linkToElementModel( row, "scoreboard.characterIndex", true, Apply )
+			row:linkToElementModel( row, "clientNum", true, Apply )
+		end
+		return row
+	end
+end
+
 -- subscribed once per HUD, applied again on each notify
 local function WatchPlayerIcons( menu, controller )
+	HookScoreboardRows()
 	if not menu.ShieldPlayerIcons then
 		menu.ShieldPlayerIcons = {}
 		local list = DataSources.ZMPlayerList.getModel( controller )

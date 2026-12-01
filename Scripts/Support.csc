@@ -224,6 +224,9 @@ detour draft<scripts\core\gametypes\frontend_draft.csc>::update_team(localclient
         ShieldLog("^3zm lobby: draft update of local client " + localclientnum + " run as local client 0");
         localclientnum = 0;
     }
+    // the players past the four spots (Zombies/LobbyRows.csc)
+    if(sessionmodeiszombiesgame())
+     level thread ZombiesRows(localclientnum);
     return [[ @draft<scripts\core\gametypes\frontend_draft.csc>::update_team ]](localclientnum, characterselected);
 }
 
@@ -240,25 +243,30 @@ detour draft<scripts\core\gametypes\frontend_draft.csc>::function_e1f85a64(var_8
     if(!sessionmodeiszombiesgame() || !isdefined(data) || !isdefined(data.xuid) || data.xuid == 0)
      return [[ @draft<scripts\core\gametypes\frontend_draft.csc>::function_e1f85a64 ]](var_87c045d1, index, var_3f0e790b);
 
+    client = ZombiesLobbyClient(data.xuid, index);
+    if(client != index)
+     ShieldLog("^3zm lobby: draft slot " + index + " xuid " + data.xuid + " takes lobby client " + (client + 1));
+    index = client;
+    result = [[ @draft<scripts\core\gametypes\frontend_draft.csc>::function_e1f85a64 ]](var_87c045d1, index, var_3f0e790b);
+    if(isdefined(data.var_90ba8f6f))
+     setuimodelvalue(data.var_90ba8f6f, var_87c045d1 [[ @namespace_7da27482<scripts\core_common\character_customization.csc>::function_47cb6b19 ]]());
+    return result;
+}
+
+// a player's place in LobbyClients (from 0): the LobbyClientPose of their xuid, the given one without
+ZombiesLobbyClient(xuid, index)
+{
     poses = getuimodel(getglobaluimodel(), "LobbyClientPose");
     if(isdefined(poses))
     {
         for(k = 0; k < 16; k++)
         {
             pose = getuimodel(poses, k);
-            if(isdefined(pose) && ZombiesSameXuid(getuimodelvalue(pose), data.xuid))
-            {
-                if(k != index)
-                 ShieldLog("^3zm lobby: draft slot " + index + " xuid " + data.xuid + " takes lobby client " + (k + 1));
-                index = k;
-                break;
-            }
+            if(isdefined(pose) && ZombiesSameXuid(getuimodelvalue(pose), xuid))
+             return k;
         }
     }
-    result = [[ @draft<scripts\core\gametypes\frontend_draft.csc>::function_e1f85a64 ]](var_87c045d1, index, var_3f0e790b);
-    if(isdefined(data.var_90ba8f6f))
-     setuimodelvalue(data.var_90ba8f6f, var_87c045d1 [[ @namespace_7da27482<scripts\core_common\character_customization.csc>::function_47cb6b19 ]]());
-    return result;
+    return index;
 }
 
 // the scene of a zombies role (its draftscene, as frontend_draft.csc reads it), undefined without one

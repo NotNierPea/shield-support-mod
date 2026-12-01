@@ -159,22 +159,30 @@ ZombiesOutfitOnSpawned()
     BroadcastZombiesOutfits();
 }
 
-// every player's outfit to every player's HUD (SprayGestureWheel.lua: portraits, scoreboard): client, character, outfit
+// the outfits to the HUDs (SprayGestureWheel.lua: portraits, scoreboard; the Enhancement mod's list): client, character, outfit.
+// This player's to everyone, everyone's to this player (not all to all: with 16 players 256 a spawn)
 BroadcastZombiesOutfits()
 {
     players = getplayers();
     foreach(player in players)
     {
-        if(!isdefined(player.characterindex))
-         continue;
-
-        outfit = 0;
-        if(isdefined(player.shield_outfits) && isdefined(player.shield_outfits[player.characterindex]))
-         outfit = player.shield_outfits[player.characterindex];
-
-        foreach(other in players)
-         other luinotifyevent(#"shield_outfit", 3, player getentitynumber(), player.characterindex, outfit);
+        if(!isbot(player))
+         player SendZombiesOutfit(self);
+        if(!isbot(self) && player != self)
+         self SendZombiesOutfit(player);
     }
+}
+
+SendZombiesOutfit(player)
+{
+    if(!isdefined(player.characterindex))
+     return;
+
+    outfit = 0;
+    if(isdefined(player.shield_outfits) && isdefined(player.shield_outfits[player.characterindex]))
+     outfit = player.shield_outfits[player.characterindex];
+
+    self luinotifyevent(#"shield_outfit", 3, player getentitynumber(), player.characterindex, outfit);
 }
 
 /*
