@@ -409,6 +409,16 @@
         },
         {
             "type": "luafile",
+            "name": "ui/shield/CallingCardWidgets",
+            "path": "Lua\\Frontend\\CallingCardWidgets.luac",
+            "hooks_post": [
+                "x64:4ed0bcba9d999e0f",
+                "x64:46f417a74d9ab424",
+                "x64:57d27ab8e2f7a9d0"
+            ]
+        },
+        {
+            "type": "luafile",
             "name": "ui/shield/CustomChallenges",
             "path": "Lua\\Frontend\\CustomChallenges.luac",
             "hooks_post": [
@@ -3193,6 +3203,13 @@
         {
             "type": "eventstring",
             "name": "shield_callout",
+            "mode": [
+                "zm"
+            ]
+        },
+        {
+            "type": "eventstring",
+            "name": "shield_calling_card",
             "mode": [
                 "zm"
             ]

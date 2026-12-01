@@ -136,8 +136,61 @@ local function IsBlankText( text )
 	return type( text ) ~= "string" or string.find( text, "%S" ) == nil
 end
 
+-- the words for a map this game cannot play, by what is the matter with it
+local MissingMapWords = {
+	get = "MAP NOT INSTALLED",
+	soon = "MAP NOT INSTALLED",
+	unknown = "MAP NOT INSTALLED",
+	restart = "RESTART TO PLAY",
+	broken = "MAP CAN'T LOAD"
+}
+
+-- what a click on such a lobby leads to
+local MissingMapHints = {
+	get = "CLICK TO GET THE MAP IN THE MOD MANAGER",
+	soon = "THIS MAP ISN'T OUT YET",
+	unknown = "YOU DON'T HAVE THIS MAP",
+	restart = "RESTART THE GAME TO PLAY THIS MAP",
+	broken = "CLICK TO SEE IT IN THE MOD MANAGER"
+}
+
+local MissingMapColor = { r = 1, g = 0.8, b = 0.25 }
+
+--[[
+	A map the game's table does not have is a custom map of the host's: nil for one this game has, else what is the matter
+	(the keys of MissingMapWords) and the map as the Mod Manager knows it, nil for one it doesn't.
+]]
+local function MissingMap( map )
+	if type( map ) ~= "string" or map == "" or map == "UNK_MAP0" or string.sub( map, 1, 5 ) == "core_" or BlackoutMapNames[map] ~= nil then
+		return nil
+	end
+
+	-- with no table nothing can be told
+	local maps = CoD.MapUtility.MapsTable
+	if type( maps ) ~= "table" or next( maps ) == nil or maps[CoD.MapUtility.ConvertMapNameToXHash( map )] ~= nil then
+		return nil
+	end
+
+	-- one the client has loaded
+	if ShieldFuncs ~= nil and ShieldFuncs.IsCustomMap ~= nil and ShieldFuncs.IsCustomMap( map ) == true then
+		return nil
+	end
+
+	local row = CoD.Shield.ModManagerMap and CoD.Shield.ModManagerMap( map )
+
+	if row == nil then
+		return "unknown", nil
+	elseif row.status == "get" or row.status == "soon" or row.status == "broken" then
+		return row.status, row
+	end
+
+	-- installed, and not loaded since
+	return "restart", row
+end
+
 -- what a row shows of a lobby: the map and the gametype its host tells, as the game names them. No playlist: a host can change both.
-local function DescribeLobby( mode, map, gametype )
+-- title is the map as the host names it, for a map this game does not have.
+local function DescribeLobby( mode, map, gametype, title )
 	local info = {
 		mode = LobbyModeOf( mode, map ),
 		mapName = "",
@@ -154,7 +207,35 @@ local function DescribeLobby( mode, map, gametype )
 			info.mapName = CoD.MapUtility.GetLocalizedMapValue( map, "mapName", "" )
 		end
 
-		info.image = MapNameToMapImage( map )
+		local missing, known = MissingMap( map )
+
+		if missing == nil then
+			local image = MapNameToMapImage( map )
+
+			-- a map with no picture of its own keeps the one of a lobby with no map
+			if image ~= nil and image ~= "$black" then
+				info.image = image
+			end
+		else
+			info.missing = missing
+
+			-- the previews are in support.ff: there without the map
+			if known ~= nil and #known.previews > 0 then
+				info.image = known.previews[1]
+			end
+
+			if known ~= nil and not IsBlankText( known.title ) then
+				info.mapName = known.title
+			elseif not IsBlankText( title ) then
+				-- no colours of a host's
+				info.mapName = string.gsub( title, "%^%w", "" )
+			end
+
+			-- an older client tells no title
+			if IsBlankText( info.mapName ) or info.mapName == "Blackout" then
+				info.mapName = map
+			end
+		end
 	end
 
 	if IsBlankText( info.mapName ) then
@@ -358,6 +439,8 @@ DataSources.ShieldDWGameServers = DataSourceHelpers.ListSetup( "ShieldDWGameServ
 			local TryMaxClients = tonumber( ServerRowValue( ServerRoot, times_servers, "maxClients" ) ) or 0
 			local TryMode = ServerRowValue( ServerRoot, times_servers, "mode" )
 			local TryMods = ServerRowValue( ServerRoot, times_servers, "mods" )
+			-- the map as its host names it, nil from an older client
+			local TryTitle = ServerRowValue( ServerRoot, times_servers, "mapTitle" ) or ""
 			-- these two too, the ping in ms (-1 no answer) and if it went by the relay
 			local TryPing = tonumber( ServerRowValue( ServerRoot, times_servers, "ping" ) ) or -1
 			local TryPingRelayValue = ServerRowValue( ServerRoot, times_servers, "pingRelay" )
@@ -374,7 +457,7 @@ DataSources.ShieldDWGameServers = DataSourceHelpers.ListSetup( "ShieldDWGameServ
 				HostMods = TryMods
 			end
 
-			local Lobby = DescribeLobby( TryMode, TryGetMap, TryGetGameType )
+			local Lobby = DescribeLobby( TryMode, TryGetMap, TryGetGameType, TryTitle )
 			local Shown = Filter == 0 or ModeNumbers[Lobby.mode] == Filter
 
 			if Shown and Search ~= "" then
@@ -397,6 +480,7 @@ DataSources.ShieldDWGameServers = DataSourceHelpers.ListSetup( "ShieldDWGameServ
 						MaxPlayers = TryMaxClients,
 						ConnectionIP = Engine[@"uint64tostring"](TryLobbyID),
 						MapStatus = TryGetMap,
+						MapTitle = TryTitle,
 						GameTypeStatus = TryGetGameType,
 						Mode = Lobby.mode,
 						Ping = TryPing,
@@ -633,6 +717,9 @@ CoD.ShieldDWGameServerRowList.new = function ( f1_arg0, f1_arg1, f1_arg2, f1_arg
 		end ) )
 	end
 
+	-- what of the maps is installed, for the lobbies of a map this game does not have
+	Engine[@"exec"]( Engine[@"getprimarycontroller"](), "MM_push_mods" )
+
 	LobbyFailedModel():set( 0 )
 	AskForLobbies()
 
@@ -788,7 +875,11 @@ CoD.ShieldDWGameServerRowList.new = function ( f1_arg0, f1_arg1, f1_arg2, f1_arg
 	CardPing:setRGB( PingColor( nil ) )
 	CardPing:setText( "-" )
 
-	Add( NewCaption( CARD_TEXT_LEFT, CARD_TEXT_RIGHT, 646, "CLICK A LOBBY TO JOIN IT", Enum[@"luialignment"][@"lui_alignment_right"] ) )
+	local CardHint = Add( NewCaption( CARD_TEXT_LEFT, CARD_TEXT_RIGHT, 646, "CLICK A LOBBY TO JOIN IT", Enum[@"luialignment"][@"lui_alignment_right"] ) )
+
+	-- a map this game does not have, on the line of the gametype
+	local CardMissing = Add( NewText( CARD_TEXT_RIGHT - 280, CARD_TEXT_RIGHT, 321, 20, "notosans_bold", Enum[@"luialignment"][@"lui_alignment_right"] ) )
+	CardMissing:setRGB( MissingMapColor.r, MissingMapColor.g, MissingMapColor.b )
 
 	-- the thin frame of the game around the card
 	local CardFrame = LUI.UIImage.new( 0, 0, CARD_LEFT - 1, CARD_RIGHT + 1, 0, 0, -1, CARD_BOTTOM + 1 )
@@ -825,7 +916,18 @@ CoD.ShieldDWGameServerRowList.new = function ( f1_arg0, f1_arg1, f1_arg2, f1_arg
 			CardGametype:setText( LobbyModeNames[mode] or "" )
 		end
 
-		CardTitle:setText( row.CurrentMapTranslated or "Lobby" )
+		CardTitle:setText( ShortenText( row.CurrentMapTranslated or "Lobby", 28 ) )
+
+		if row.MapMissing ~= nil then
+			CardMissing:setText( MissingMapWords[row.MapMissing] )
+			CardHint:setRGB( MissingMapColor.r, MissingMapColor.g, MissingMapColor.b )
+			CardHint:setText( MissingMapHints[row.MapMissing] )
+		else
+			CardMissing:setText( "" )
+			CardHint:setRGB( 0.55, 0.55, 0.55 )
+			CardHint:setText( "CLICK A LOBBY TO JOIN IT" )
+		end
+
 		CardHost:setText( row.HostedUser or "-" )
 		CardPlayers:setText( PlayersLabel( row.Players, row.MaxPlayers ) )
 		SetFillBar( CardFill, CARD_PLAYERS_LEFT, CARD_TEXT_RIGHT - CARD_PLAYERS_LEFT, row.Players, row.MaxPlayers )
@@ -929,9 +1031,44 @@ CoD.ShieldDWGameServerRowList.new = function ( f1_arg0, f1_arg1, f1_arg2, f1_arg
 		return f5_local0
 	end )
 
+	-- A map this game does not have is not joined: the match could not load. True when it was one: the player is told,
+	-- and gets the Mod Manager for a map of its.
+	local function RefuseMissingMap( menu, controller, map, name )
+		-- as it is now: the map may be installed since the rows were made
+		local missing, known = MissingMap( map )
+		if missing == nil then
+			return false
+		end
+
+		name = ShortenText( known and known.title or name or map, 28 )
+		PlaySoundAlias( "uin_unavailable_click" )
+
+		if missing == "get" then
+			CoD.ShowServerToast( "You don't have " .. name .. ". Install it, then restart the game." )
+		elseif missing == "soon" then
+			CoD.ShowServerToast( name .. " isn't out yet." )
+		elseif missing == "restart" then
+			CoD.ShowServerToast( "Restart the game to play " .. name .. "." )
+		elseif missing == "broken" then
+			CoD.ShowServerToast( name .. " can't load: " .. ( known.problem or "unknown" ) )
+		else
+			CoD.ShowServerToast( "You don't have the map " .. name .. "." )
+		end
+
+		if missing == "get" or missing == "broken" then
+			CoD.Shield.OpenModManagerMap( menu, controller, map )
+		end
+
+		return true
+	end
+
 	-- element is the current datasource being clicked..
 	f1_arg0:AddButtonCallbackFunction( Servers, f1_arg1, Enum[@"luibutton"][@"lui_key_xba_pscross"], "ui_confirm", function ( element, menu, controller, model )
 		if IsGamepad( controller ) or IsMouseOrKeyboard( controller ) then
+			if RefuseMissingMap( menu, controller, element.CurrentMap, element.CurrentMapTranslated ) then
+				return true
+			end
+
 			PlaySoundAlias("uin_toggle_generic")
 			CoD.EnhPrintInfo("Server Game Connect", element.CurrentLobbyID)
 			CoD.ShowServerToast("Joining to Lobby " .. element.CurrentLobbyID .. "...")
@@ -1120,6 +1257,10 @@ CoD.ShieldGameServerRow.new = function ( f1_arg0, f1_arg1, f1_arg2, f1_arg3, f1_
 	Gametype:setRGB( 0.68, 0.68, 0.68 )
 	Gametype:setLetterSpacing( 1 )
 
+	-- a map this game does not have, at the end of the line of the gametype
+	local MapMissing = Add( NewText( 400, 570, 37, 16, "notosans_bold", Enum[@"luialignment"][@"lui_alignment_right"] ) )
+	MapMissing:setRGB( MissingMapColor.r, MissingMapColor.g, MissingMapColor.b )
+
 	local HostedBy = Add( NewText( 590, 790, 8, 22, "ttmussels_regular" ) )
 	HostedBy:setRGB( ColorSet.T8__OFF__WHITE.r, ColorSet.T8__OFF__WHITE.g, ColorSet.T8__OFF__WHITE.b )
 
@@ -1150,13 +1291,15 @@ CoD.ShieldGameServerRow.new = function ( f1_arg0, f1_arg1, f1_arg2, f1_arg3, f1_
 		end
 
 		local Lobby = DescribeLobby( CoD.ModelUtility.GetSelfModelPathValue( self, "Mode" ), CoD.ModelUtility.GetSelfModelPathValue( self, "MapStatus" ),
-			CoD.ModelUtility.GetSelfModelPathValue( self, "GameTypeStatus" ) )
+			CoD.ModelUtility.GetSelfModelPathValue( self, "GameTypeStatus" ), CoD.ModelUtility.GetSelfModelPathValue( self, "MapTitle" ) )
 		local color = LobbyModeColors[Lobby.mode] or LobbyModeColors.mp
 
 		-- what the card and the join read of the row in focus
 		self.CurrentMapTranslated = Lobby.mapName
 		self.CurrentGameTypeTranslated = Lobby.gametypeName
 		self.CurrentMapImage = Lobby.image
+		self.CurrentMap = CoD.ModelUtility.GetSelfModelPathValue( self, "MapStatus" )
+		self.MapMissing = Lobby.missing
 		self.CurrentSessionMode = ToUpper( Lobby.mode )
 		self.LobbyMode = Lobby.mode
 		self.CurrentLobbyID = CoD.ModelUtility.GetSelfModelPathValue( self, "ConnectionIP" )
@@ -1177,7 +1320,8 @@ CoD.ShieldGameServerRow.new = function ( f1_arg0, f1_arg1, f1_arg2, f1_arg3, f1_
 		SetPreviewImage( Thumb, Lobby.image, ROW_THUMB_WIDTH, ROW_HEIGHT )
 		Thumb:setAlpha( 1 )
 
-		ServerName:setText( Lobby.mapName )
+		ServerName:setText( ShortenText( Lobby.mapName, 36 ) )
+		MapMissing:setText( Lobby.missing and MissingMapWords[Lobby.missing] or "" )
 
 		if Lobby.gametypeName ~= "" then
 			Gametype:setText( ToUpper( Lobby.gametypeName ) )

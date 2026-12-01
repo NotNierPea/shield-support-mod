@@ -12,16 +12,16 @@ CoD.ShieldInitLuaFile()
 	Calling cards of our own: the support fastfile's gamedata/shield/calling_cards.csv (background id, image, name,
 	description, mode, map, stat). shield-client (custom_calling_cards.cpp) adds them to the game's backgrounds, so they are
 	real calling cards, and keeps them locked until their map's GSC sets their stat (Engine.IsEmblemBackgroundLocked).
-	- the zombies challenges (Barracks): a fourth tile, Custom, after Dark Ops, opens a page of our zombies cards (the
-	  game's card grid and profiler); confirm on an unlocked card makes it the player's calling card
+	- the zombies challenges (Barracks): a fourth tile, Custom, after Dark Ops, opens the game's challenges page (the
+	  Expert's, Challenges_Expert) with a tab of our zombies cards only, the animated ones animated in its tiles; confirm
+	  on an unlocked card makes it the player's calling card
 	- the calling card picker's zombies cards have ours after the game's
-	- an animated card is a widget named as its image, CoD[@"<image>"], as the game's (SetCallingCardForWidget)
+	- the animated ones' widgets are CallingCardWidgets.lua's
 ]]
 local CARD_TABLE = "gamedata/shield/calling_cards.csv"
 local CONFIRM = Enum[@"luibutton"][@"lui_key_xba_pscross"]
-local BACK = Enum[@"luibutton"][@"lui_key_xbb_pscircle"]
--- the widgets of our animated cards by their image's name (the table's image column)
-local CARD_WIDGETS = {}
+-- the Custom category's picture: the game's of the achievement zm_orange_secret (core_ui's)
+local CATEGORY_IMAGE = @"hash_52E5013FC07F12A5"
 
 local function Log( text )
 	Engine[@"printinfo"]( 0, "[shield] calling cards: " .. text .. "\n" )
@@ -41,8 +41,7 @@ local function CardImage( id )
 	return image
 end
 
--- the cards of a mode ("zm", nil: all) that are backgrounds; an animated one's widget is put where the menus look for it,
--- CoD[<the background's image>] (SetCallingCardForWidget), under the very value the backgrounds table gives
+-- the cards of a mode ("zm") that are backgrounds
 local function ReadCards( mode )
 	local cards = {}
 	local rows = tonumber( Engine[@"gettablerowcount"]( CARD_TABLE ) ) or 0
@@ -50,13 +49,8 @@ local function ReadCards( mode )
 	for row = 0, rows - 1, 1 do
 		local id = tonumber( Cell( row, 0 ) )
 
-		if id ~= nil and ( mode == nil or Cell( row, 4 ) == mode ) then
+		if id ~= nil and Cell( row, 4 ) == mode then
 			local image = CardImage( id )
-			local widget = CARD_WIDGETS[Cell( row, 1 ) or ""]
-
-			if image ~= nil and widget ~= nil then
-				CoD[image] = widget
-			end
 
 			if image ~= nil then
 				table.insert( cards, { id = id, image = image } )
@@ -98,14 +92,18 @@ local function CardItem( controller, card )
 			statFractionText = Engine[@"hash_4F9F1239CFD921FE"]( @"hash_631CF0F51CCA3A27", done, 1 ),
 			xp = 0,
 			isLocked = locked,
-			isWZ = false
+			isWZ = false,
+			trialLocked = false
 		},
 		properties = {
 			isMastery = false,
 			isDarkOps = false,
 			category = "custom",
 			targetVal = 1,
-			shieldCard = true
+			globalChallenge = false,
+			ctChallenge = false,
+			isPrestige = false,
+			isRank = false
 		}
 	}
 end
@@ -144,85 +142,78 @@ end
 
 ---------------------------
 
--- zm_park's Giddy Park Main Quest: its background and the ferris wheel turning, on the card's 960x240 as the game's animated cards
-local PARK_WHEEL_MS = 90
-local PARK_WHEEL = {
-	@"shield_cc_zm_park_quest_wheel_00", @"shield_cc_zm_park_quest_wheel_01", @"shield_cc_zm_park_quest_wheel_02",
-	@"shield_cc_zm_park_quest_wheel_03", @"shield_cc_zm_park_quest_wheel_04", @"shield_cc_zm_park_quest_wheel_05",
-	@"shield_cc_zm_park_quest_wheel_06", @"shield_cc_zm_park_quest_wheel_07", @"shield_cc_zm_park_quest_wheel_08",
-	@"shield_cc_zm_park_quest_wheel_09", @"shield_cc_zm_park_quest_wheel_10", @"shield_cc_zm_park_quest_wheel_11"
-}
+-- the Custom tile's page: the game's zombies challenges page (LUI.createMenu.Challenges_Expert) with our tab alone, the tab's
+-- widget the game's grid of cards (CoD.ChallengesStickerbook) on our cards
+local MENU = "Challenges_Expert"
+local TAB_SOURCE = "ShieldChallengesTabs"
 
-CoD.ShieldCallingCardZmParkQuest = InheritFrom( LUI.UIElement )
-CoD.ShieldCallingCardZmParkQuest.__defaultWidth = 960
-CoD.ShieldCallingCardZmParkQuest.__defaultHeight = 240
-CoD.ShieldCallingCardZmParkQuest.new = function ( menu, controller, left, right, leftOffset, rightOffset, top, bottom, topOffset, bottomOffset )
-	local self = LUI.UIElement.new( left, right, leftOffset, rightOffset, top, bottom, topOffset, bottomOffset )
-	self:setClass( CoD.ShieldCallingCardZmParkQuest )
-	self.id = "ShieldCallingCardZmParkQuest"
-	self.soundSet = "default"
+DataSources[TAB_SOURCE] = DataSourceHelpers.ListSetup( TAB_SOURCE, function ()
+	return { {
+		models = {
+			-- (calling cards)
+			name = @"hash_3ED22CCD3920E18B",
+			tabWidget = "CoD.ShieldChallengesStickerbook",
+			tabIcon = "",
+			tabCategory = "custom",
+			available = true
+		},
+		properties = {
+			tabId = "custom",
+			selectIndex = true
+		}
+	} }
+end, true )
 
-	local Background = LUI.UIImage.new( 0, 0, 0, 960, 0, 0, 0, 240 )
-	Background:setImage( RegisterImage( @"shield_cc_zm_park_quest_bg" ) )
-	self:addElement( Background )
-	self.Background = Background
+-- the picker's model, notified when a card is equipped
+local EQUIPPED_MODEL = "hudItems.evalEquippedCard"
 
-	local frames = {}
-	for index, name in ipairs( PARK_WHEEL ) do
-		frames[index] = RegisterImage( name )
+-- the picker's marker of the equipped card (CallingCards_CardWidgetInternal's), on the tile's corner
+local function AddEquippedMarker( inside, controller )
+	local tick = LUI.UIImage.new( 1, 1, -35, 9, 0, 0, -9, 35 )
+	tick:setAlpha( 0 )
+	tick:setZoom( 4 )
+	tick:setImage( RegisterImage( @"uie_ui_menu_cac_equipped_marker_tick" ) )
+	inside:addElement( tick )
+	inside.EquippedMarkerTick = tick
+
+	local function Update()
+		tick:setAlpha( CoD.ChallengesUtility.IsCallingCardEquipped( inside ) and 1 or 0 )
 	end
+	tick:linkToElementModel( inside, "iconId", true, Update )
+	tick:subscribeToModel( Engine[@"getmodelforcontroller"]( controller )[EQUIPPED_MODEL], Update, false )
+end
 
-	local Wheel = LUI.UIImage.new( 0, 0, 640, 900, 0, 0, -10, 250 )
-	Wheel:setImage( frames[1] )
-	self:addElement( Wheel )
-	self.Wheel = Wheel
-
-	local frame = 1
-	local Timer = LUI.UITimer.newElementTimer( PARK_WHEEL_MS, false, function ()
-		frame = frame % #frames + 1
-		Wheel:setImage( frames[frame] )
+-- the game's tile, its still picture covered by the game's card frame: an animated card's widget, under the lock's overlay
+local function NewTile( menu, controller, ... )
+	local self = CoD.Challenges_CallingCardWidget.new( menu, controller, ... )
+	local inside = self.NoiseTiledBacking
+	local card = CoD.CallingCards_FrameWidget.new( menu, controller, 0, 1, 1, -1, 0, 0.71, 2, -2 )
+	card:linkToElementModel( inside, nil, false, function ( model )
+		card:setModel( model, controller )
 	end )
-	self:addElement( Timer )
-	self.Timer = Timer
-
-	LUI.OverrideFunction_CallOriginalSecond( self, "close", function ( element )
-		element.Timer:close()
+	card:addElementBefore( inside.CardIconLockOverlay )
+	inside.ShieldCard = card
+	AddEquippedMarker( inside, controller )
+	LUI.OverrideFunction_CallOriginalSecond( inside, "close", function ()
+		card:close()
+		inside.EquippedMarkerTick:close()
 	end )
-
 	return self
 end
 
--- the game's name for a widget card is its image's: the table's image column (a hash)
-CoD[@"shield_cc_zm_park_quest"] = CoD.ShieldCallingCardZmParkQuest
-CARD_WIDGETS.shield_cc_zm_park_quest = CoD.ShieldCallingCardZmParkQuest
+local function NewStickerbook( menu, controller, ... )
+	CoD.BaseUtility.InitControllerModelIfNotSet( controller, EQUIPPED_MODEL, 0 )
+	local self = CoD.ChallengesStickerbook.new( menu, controller, ... )
 
----------------------------
+	-- no master card: an empty element in its place, the game's code asks for it by name
+	self.MasterCallingCardWidget:close()
+	self.MasterCallingCardWidget = LUI.UIElement.new()
+	self.MasterCallingCardWidget.id = "MasterCallingCardWidget"
 
--- the Custom page: the game's card grid and profiler (CoD.ChallengesStickerbook's), without a master card
-CoD.ShieldCustomStickerbook = InheritFrom( LUI.UIElement )
-CoD.ShieldCustomStickerbook.__defaultWidth = 1725
-CoD.ShieldCustomStickerbook.__defaultHeight = 780
-CoD.ShieldCustomStickerbook.new = function ( menu, controller, left, right, leftOffset, rightOffset, top, bottom, topOffset, bottomOffset )
-	local self = LUI.UIElement.new( left, right, leftOffset, rightOffset, top, bottom, topOffset, bottomOffset )
-	self:setClass( CoD.ShieldCustomStickerbook )
-	self.id = "ShieldCustomStickerbook"
-	self.soundSet = "ChooseDecal"
-	self.onlyChildrenFocusable = true
-	self.anyChildUsesUpdateState = true
-
-	local CardGrid = LUI.UIList.new( menu, controller, 20, 0, nil, true, false, false, false )
-	CardGrid:setLeftRight( 0, 0, 15, 1135 )
-	CardGrid:setTopBottom( 0, 0, 19, 583 )
-	CardGrid:setWidgetType( CoD.Challenges_CallingCardWidget )
-	CardGrid:setHorizontalCount( 3 )
-	CardGrid:setVerticalCount( 4 )
-	CardGrid:setSpacing( 20 )
-	CardGrid:setAlignment( Enum[@"luialignment"][@"lui_alignment_left"] )
-	CardGrid:setDataSource( "ShieldCustomCallingCards" )
-	CardGrid:registerEventHandler( "list_item_gain_focus", function ( element, event )
-		SetElementModelToFocusedElementModel( controller, self, element, "CallingCardProfiler" )
-	end )
-	CardGrid:registerEventHandler( "gain_focus", function ( element, event )
+	local grid = self.CardGrid
+	grid:setWidgetType( CoD.ShieldChallengesTile )
+	grid:setDataSource( "ShieldCustomCallingCards" )
+	grid:registerEventHandler( "gain_focus", function ( element, event )
 		local result = nil
 		if element.gainFocus then
 			result = element:gainFocus( event )
@@ -233,166 +224,90 @@ CoD.ShieldCustomStickerbook.new = function ( menu, controller, left, right, left
 		return result
 	end )
 	-- an unlocked card becomes the calling card (the picker's way)
-	menu:AddButtonCallbackFunction( CardGrid, controller, CONFIRM, "ui_confirm", function ( element, menu, controller, model )
-		if not IsElementInState( element, "Locked" ) then
+	menu:AddButtonCallbackFunction( grid, controller, CONFIRM, "ui_confirm", function ( element, menu, controller, model )
+		if not CoD.ModelUtility.IsSelfModelValueTrue( element, controller, "isLocked" ) then
 			CallingCards_SetPlayerBackground( menu, element, controller )
+			ForceNotifyModel( controller, EQUIPPED_MODEL )
 			PlaySoundSetSound( self, "action" )
 			menu.shieldBackgroundSet = true
 			return true
 		end
 	end, function ( element, menu, controller )
-		if not IsElementInState( element, "Locked" ) then
+		if not CoD.ModelUtility.IsSelfModelValueTrue( element, controller, "isLocked" ) then
 			CoD.Menu.SetButtonLabel( menu, CONFIRM, @"menu/select", nil, "ui_confirm" )
 			return true
-		else
-			return false
 		end
+		return false
 	end, false )
-	self:addElement( CardGrid )
-	self.CardGrid = CardGrid
-
-	local TitleBG = CoD.Challenges_FrameWidget_TitleBackground.new( menu, controller, 0, 0, 1177, 1710, 0, 0, 1, 769 )
-	TitleBG.HeaderStripeBot:setAlpha( 0.5 )
-	self:addElement( TitleBG )
-	self.TitleBG = TitleBG
-
-	local CallingCardProfiler = CoD.Challenges_CallingCardProfiler.new( menu, controller, 0, 0, 1181, 1706, 0, 0, 20, 750 )
-	CallingCardProfiler:linkToElementModel( CardGrid, nil, false, function ( model )
-		CallingCardProfiler:setModel( model, controller )
-	end )
-	self:addElement( CallingCardProfiler )
-	self.CallingCardProfiler = CallingCardProfiler
-
-	CardGrid.id = "CardGrid"
-	CallingCardProfiler.id = "CallingCardProfiler"
-	self.__defaultFocus = CardGrid
-	LUI.OverrideFunction_CallOriginalSecond( self, "close", self.__onClose )
 
 	return self
 end
 
-CoD.ShieldCustomStickerbook.__onClose = function ( self )
-	self.CallingCardProfiler:close()
-	self.CardGrid:close()
-	self.TitleBG:close()
-end
-
--- the page, as the game's Dark Ops one (ChallengesDarkOps)
--- the game's classes the page is made of: read with the challenges (the game's requires; two by their paths here)
-local function PageReady()
-	if not CoD.GenericMenuFrame then
-		require( "ui/uieditor/widgets/backgroundframes/genericmenuframe" )
+-- true when the menu's files are read
+local function HookMenu()
+	local create = LUI.createMenu[MENU]
+	if not create or not CoD.ChallengesStickerbook or not CoD.Challenges_CallingCardWidget or not CoD.CallingCards_FrameWidget then
+		return false
 	end
-	if not CoD.Challenges_CallingCardProfiler then
-		require( "ui/uieditor/widgets/challenges/challenges_callingcardprofiler" )
+	if create == CoD.ShieldChallengesCreate then
+		return true
 	end
 
-	for _, name in ipairs( { "GenericMenuFrame", "Challenges_CallingCardProfiler", "Challenges_CallingCardWidget", "Challenges_FrameWidget_TitleBackground" } ) do
-		if not CoD[name] then
-			Log( "the Custom page can't open: no CoD." .. name )
-			return false
+	CoD.ShieldChallengesTile = InheritFrom( CoD.Challenges_CallingCardWidget )
+	CoD.ShieldChallengesTile.new = NewTile
+	CoD.ShieldChallengesStickerbook = InheritFrom( CoD.ChallengesStickerbook )
+	CoD.ShieldChallengesStickerbook.new = NewStickerbook
+
+	CoD.ShieldChallengesCreate = function ( controller, userData )
+		local custom = type( userData ) == "table" and userData.shieldCustom
+		-- (the tab sets the category the other pages open on)
+		local model = custom and Engine[@"getglobalmodel"]().challengeCategory
+		local category = model and model:get()
+
+		local self = create( controller, userData )
+		if not self or not custom then
+			return self
 		end
+
+		self.FETabBar.Tabs.grid:setDataSource( TAB_SOURCE )
+		self.MenuFrame.CommonHeader.subtitle.StageTitle:setText( "CUSTOM" )
+
+		LUI.OverrideFunction_CallOriginalFirst( self, "close", function ( element )
+			if category ~= nil then
+				SetGlobalModelValue( "challengeCategory", category )
+			end
+			-- a calling card set here goes to the profile when leaving (CallingCards_GoBack's way)
+			if element.shieldBackgroundSet then
+				if not IsLive() then
+					Engine[@"commitprofilechanges"]( controller )
+				else
+					CoD.CraftUtility.UploadPublicProfile( nil, controller )
+				end
+			end
+		end )
+
+		return self
 	end
+	LUI.createMenu[MENU] = CoD.ShieldChallengesCreate
 
 	return true
 end
 
-CoD.ShieldChallengesCustom = InheritFrom( CoD.Menu )
-LUI.createMenu.ShieldChallengesCustom = function ( controller, userData )
-	local self = CoD.Menu.NewForUIEditor( "ShieldChallengesCustom", controller )
-	local menu = self
-	self:setClass( CoD.ShieldChallengesCustom )
-	self.soundSet = "ChooseDecal"
-	self:setOwner( controller )
-	self:setLeftRight( 0, 1, 0, 0 )
-	self:setTopBottom( 0, 1, 0, 0 )
-	self:playSound( "menu_open", controller )
-	self.anyChildUsesUpdateState = true
-
-	local Backing = LUI.UIImage.new( 0, 1, 0, 0, 0, 1, 0, 0 )
-	Backing:setRGB( 0, 0, 0 )
-	Backing:setAlpha( 0.9 )
-	self:addElement( Backing )
-	self.Backing = Backing
-
-	local Stickers = CoD.ShieldCustomStickerbook.new( menu, controller, 0.5, 0.5, -861, 864, 0.5, 0.5, -391, 391 )
-	self:addElement( Stickers )
-	self.Stickers = Stickers
-
-	local MenuFrame = CoD.GenericMenuFrame.new( menu, controller, 0, 1, 0, 0, 0, 1, 0, 0 )
-	MenuFrame.CommonHeader.subtitle.StageTitle:setText( "CUSTOM" )
-	MenuFrame:subscribeToGlobalModel( controller, "LobbyRoot", "lobbyTitle", function ( model )
-		local title = model:get()
-		if title ~= nil then
-			MenuFrame.CommonHeader.subtitle.subtitle:setText( Engine[@"hash_4F9F1239CFD921FE"]( title ) )
-		end
-	end )
-	self:addElement( MenuFrame )
-	self.MenuFrame = MenuFrame
-
-	-- the player's card at the top (the Dark Ops page's), when its class was read
-	if CoD.CommonIdentityWidgetStreamlinedSafeAreaContainer then
-		local Identity = CoD.CommonIdentityWidgetStreamlinedSafeAreaContainer.new( menu, controller, 0, 0, 0, 1920, 0, 0, 0, 1080 )
-		Identity:registerEventHandler( "menu_loaded", function ( element, event )
-			local result = nil
-			if element.menuLoaded then
-				result = element:menuLoaded( event )
-			elseif element.super.menuLoaded then
-				result = element.super:menuLoaded( event )
-			end
-			SizeToSafeArea( element, controller )
-			if not result then
-				result = element:dispatchEventToChildren( event )
-			end
-			return result
-		end )
-		self:addElement( Identity )
-		self.Identity = Identity
+local function OpenPage( self, controller )
+	-- (read with the Expert tab's own page otherwise)
+	if not HookMenu() then
+		require( "ui/uieditor/menus/challenges/challenges_expert" )
+		require( "ui/uieditor/widgets/challenges/challengesstickerbook" )
+	end
+	if not HookMenu() then
+		Log( "the Custom page can't open: the challenges page isn't there" )
+		return
 	end
 
-	menu:AddButtonCallbackFunction( self, controller, BACK, nil, function ( element, menu, controller, model )
-		GoBack( self, controller )
-		return true
-	end, function ( element, menu, controller )
-		CoD.Menu.SetButtonLabel( menu, BACK, @"menu/back", nil, nil )
-		return true
-	end, false )
-
-	-- a calling card set here goes to the profile when leaving (CoD.CraftUtility.BlackMarketResultsOnClose's way)
-	LUI.OverrideFunction_CallOriginalFirst( self, "close", function ( element )
-		if element.shieldBackgroundSet then
-			if not IsLive() then
-				Engine[@"commitprofilechanges"]( controller )
-			else
-				CoD.CraftUtility.UploadPublicProfile( nil, controller )
-			end
-		end
-	end )
-
-	Stickers.id = "Stickers"
-	MenuFrame:setModel( self.buttonModel, controller )
-	if CoD.isPC then
-		MenuFrame.id = "MenuFrame"
-	end
-	self:processEvent( {
-		name = "menu_loaded",
-		controller = controller
+	PlaySoundAlias( "uin_toggle_generic" )
+	OpenOverlay( self, MENU, controller, {
+		shieldCustom = true
 	} )
-	self.__defaultFocus = Stickers
-	if CoD.isPC and (IsKeyboard( controller ) or self.ignoreCursor) then
-		self:restoreState( controller )
-	end
-	LUI.OverrideFunction_CallOriginalSecond( self, "close", self.__onClose )
-
-	return self
-end
-
-CoD.ShieldChallengesCustom.__onClose = function ( self )
-	self.Stickers:close()
-	self.MenuFrame:close()
-	if self.Identity then
-		self.Identity:close()
-	end
 end
 
 ---------------------------
@@ -418,7 +333,7 @@ local function AddCustomTile( self, menu, controller )
 	self:setLeftRight( 0.5, 0.5, -row / 2, row / 2 )
 
 	local Custom = CoD.ChallengesSummaryCategory.new( menu, controller, 0, 0, x, x + TILE_WIDTH, 0.5, 0.5, -112.5, 112.5 )
-	Custom.SummaryCategory.Icon:setImage( RegisterImage( @"shield_challenges_custom" ) )
+	Custom.SummaryCategory.Icon:setImage( RegisterImage( CATEGORY_IMAGE ) )
 	Custom.SummaryCategory.Name:setText( "CUSTOM" )
 	Custom:setModel( CustomStatsModel( controller, items ), controller )
 	Custom:registerEventHandler( "gain_focus", function ( element, event )
@@ -432,10 +347,7 @@ local function AddCustomTile( self, menu, controller )
 		return result
 	end )
 	menu:AddButtonCallbackFunction( Custom, controller, CONFIRM, "ui_confirm", function ( element, menu, controller, model )
-		if PageReady() then
-			PlaySoundAlias( "uin_toggle_generic" )
-			OpenOverlay( self, "ShieldChallengesCustom", controller )
-		end
+		OpenPage( self, controller )
 		return true
 	end, function ( element, menu, controller )
 		CoD.Menu.SetButtonLabel( menu, CONFIRM, @"menu/select", nil, "ui_confirm" )
@@ -490,19 +402,10 @@ local function HookPicker()
 	end
 end
 
--- the widgets in place for an equipped card drawn before any of our lists
-local widgetsRegistered = false
-local function RegisterWidgets()
-	if not widgetsRegistered and CoD.ChallengesUtility and CoD.ChallengesUtility.GetBackgroundByID then
-		widgetsRegistered = true
-		ReadCards( nil )
-	end
-end
-
 local function Install()
 	HookSummary()
 	HookPicker()
-	RegisterWidgets()
+	HookMenu()
 end
 
 if CoD.isFrontend then

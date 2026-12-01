@@ -67,6 +67,51 @@ ZM1337OnSpawned()
      self.health = self.var_66cb03ad;
 }
 
+/*
+    The 1337 calling card (gamedata/shield/calling_cards.csv): a main quest completed on it on any of the game's maps. Each
+    map has one quest that records it, and zm_sq.gsc records them all here, for the players it counts for: the stat of the
+    difficulty unlocks the card (shield-client's), CallingCardToast.lua shows it.
+*/
+detour zm_stats<scripts\zm_common\zm_stats.gsc>::function_9288c79b(stat_name, value)
+{
+    self [[ @zm_stats<scripts\zm_common\zm_stats.gsc>::function_9288c79b ]](stat_name, value);
+
+    if(stat_name === #"main_quest_completed" && ZM1337QuestCounts())
+    {
+        ShieldLog("^21337 difficulty: main quest completed");
+        self thread ZM1337CardToast();
+    }
+}
+
+// whether a main quest of this match is one the card wants, and the game records it
+ZM1337QuestCounts()
+{
+    if(!ZM1337Is() || !ZM1337IsGameMap() || !level.onlinegame)
+     return false;
+
+    return !(isdefined(level.zm_disable_recording_stats) && level.zm_disable_recording_stats);
+}
+
+ZM1337IsGameMap()
+{
+    foreach(map in array("zm_zodt8", "zm_towers", "zm_escape", "zm_office", "zm_mansion", "zm_red", "zm_white", "zm_orange"))
+    {
+        if(level.script === map)
+         return true;
+    }
+
+    return false;
+}
+
+// a moment later: the outro's fade is over
+ZM1337CardToast()
+{
+    self endon(#"disconnect");
+
+    wait 3;
+    self luinotifyevent(#"shield_calling_card", 1, 838);
+}
+
 // weak armor: it takes more damage, what it lets through isn't more
 detour zm_armor<scripts\zm_common\zm_armor.gsc>::damage(n_damage, mod_type, e_attacker)
 {

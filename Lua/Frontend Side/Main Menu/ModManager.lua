@@ -505,6 +505,33 @@ local function MapRow( entry, installed )
 	return row
 end
 
+-- for the lobby browser: a map as the Mod Manager knows it (its title, previews, status, problem), nil for one it does not
+CoD.Shield.ModManagerMap = function ( id )
+	local entry = nil
+	for _, listed in ipairs( MapsCatalog ) do
+		if listed.id == id then
+			entry = listed
+		end
+	end
+
+	local installed = ModState.maps[id]
+	if entry == nil and installed == nil then
+		return nil
+	end
+
+	return MapRow( entry, installed )
+end
+
+-- the Mod Manager over a menu, with that map picked
+CoD.Shield.OpenModManagerMap = function ( menu, controller, id )
+	ModState.tab = "maps"
+	ModState.filter = "all"
+	ModState.search = ""
+	ModState.selected.maps = id
+
+	OpenOverlay( menu, "ShieldModManager", controller )
+end
+
 local function ModRow( entry, installed )
 	local release = ReleaseOf( entry )
 	local row = {
