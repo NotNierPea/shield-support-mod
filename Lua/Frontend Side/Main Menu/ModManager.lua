@@ -226,6 +226,18 @@ local ModsCatalog = {
 		asset = "fnaf",
 		restart = true,
 		link = "github.com/NotNierPea/shield-MM-mods/releases/download/release/fnaf_1.0.0.zip"
+	},
+	{
+		folder = "astro_homunculus",
+		title = "Astro Homunculus",
+		modes = { "zm" },
+		author = "peawhatever",
+		icon = "mod_manager_astro",
+		previews = { "mm_prev_astro_1", "mm_prev_astro_2" },
+		desc = "Astro bot as the Homunculus. in zombies.",
+		asset = "astro_homunculus",
+		restart = true,
+		link = "github.com/NotNierPea/shield-MM-mods/releases/download/release/astro_homunculus_1.0.0.zip"
 	}
 }
 
@@ -731,6 +743,10 @@ local MM_ROW_THUMB_WIDTH = 107
 local MM_ROW_TEXT_LEFT = 127
 local MM_ROW_STATUS_LEFT = 660
 local MM_MAX_TAGS = 3
+local MM_ARROW_WIDTH = 44
+local MM_ARROW_HEIGHT = 72
+-- in the middle of the picture
+local MM_ARROW_TOP = ( MM_CARD_IMAGE_HEIGHT - MM_ARROW_HEIGHT ) / 2
 
 local function SetButtonWords( button, words )
 	button.MiddleText:setText( words )
@@ -1102,6 +1118,8 @@ CoD.ShieldModManagerBody.new = function ( f1_arg0, f1_arg1, f1_arg2, f1_arg3, f1
 		FadeInPicture()
 
 		Card.Accent:setRGB( color.r, color.g, color.b )
+		self.PreviewLeft.FocusFrame:setRGB( color.r, color.g, color.b )
+		self.PreviewRight.FocusFrame:setRGB( color.r, color.g, color.b )
 		Card.Accent:setAlpha( 1 )
 
 		for index, pill in ipairs( Card.Pills ) do
@@ -1357,13 +1375,24 @@ CoD.ShieldModManagerBody.new = function ( f1_arg0, f1_arg1, f1_arg2, f1_arg3, f1
 		FadeInPicture()
 	end
 
-	self.PreviewLeft = AddButton( "PreviewLeft", "<", MM_CARD_LEFT + 16, MM_CARD_LEFT + 76, 135, 195, function ()
-		TurnPreview( -1 )
-	end )
+	-- (not the game's button: its focus glow is made for 200 wide, on these it spilled over the card)
+	local function AddArrow( id, left, step )
+		local arrow = CoD.ShieldModManagerArrow.new( f1_arg0, f1_arg1, 0, 0, left, left + MM_ARROW_WIDTH, 0, 0, MM_ARROW_TOP, MM_ARROW_TOP + MM_ARROW_HEIGHT )
+		arrow.Arrow:setZRot( step > 0 and 180 or 0 )
+		arrow:linkToElementModel( self, nil, false, function ( model )
+			arrow:setModel( model, f1_arg1 )
+		end )
+		self:addElement( arrow )
+		arrow.id = id
+		self[id] = arrow
+		table.insert( self.Buttons, arrow )
+		UI.OnBrowserButton( f1_arg0, f1_arg1, arrow, function ()
+			TurnPreview( step )
+		end )
+	end
 
-	self.PreviewRight = AddButton( "PreviewRight", ">", MM_CARD_RIGHT - 76, MM_CARD_RIGHT - 16, 135, 195, function ()
-		TurnPreview( 1 )
-	end )
+	AddArrow( "PreviewLeft", MM_CARD_LEFT + 12, -1 )
+	AddArrow( "PreviewRight", MM_CARD_RIGHT - 12 - MM_ARROW_WIDTH, 1 )
 
 	AddButton( "ReloadButton", "RELOAD MODS", MM_CARD_HALF + 6, MM_CARD_RIGHT, 752, 800, function ()
 		PlaySoundAlias( "uin_paint_image_flip_toggle" )
@@ -1444,6 +1473,86 @@ CoD.ShieldModManagerBody.__onClose = function ( f9_arg0 )
 	end
 	f9_arg0.CardImage:close()
 	f9_arg0.Rows:close()
+end
+
+---------------------------
+
+-- an arrow on the card's picture: the game's chevron (it points left, turned for the right) on a dark box
+
+-- what of an arrow changes with the focus
+local ManagerArrowFocusParts = {
+	{ "Back", function ( element, focus ) element:setAlpha( focus and 0.85 or 0.5 ) end },
+	{ "FocusFrame", function ( element, focus ) element:setAlpha( focus and 1 or 0 ) end },
+	{ "Arrow", function ( element, focus ) element:setAlpha( focus and 1 or 0.65 ) end }
+}
+
+local function ManagerArrowClip( focus, duration )
+	return function ( self, event )
+		return CoD.Shield.BrowserUI.FocusClip( ManagerArrowFocusParts, focus, duration )( self, event )
+	end
+end
+
+CoD.ShieldModManagerArrow = InheritFrom( LUI.UIElement )
+CoD.ShieldModManagerArrow.__defaultWidth = MM_ARROW_WIDTH
+CoD.ShieldModManagerArrow.__defaultHeight = MM_ARROW_HEIGHT
+CoD.ShieldModManagerArrow.new = function ( f1_arg0, f1_arg1, f1_arg2, f1_arg3, f1_arg4, f1_arg5, f1_arg6, f1_arg7, f1_arg8, f1_arg9 )
+	local self = LUI.UIElement.new( f1_arg2, f1_arg3, f1_arg4, f1_arg5, f1_arg6, f1_arg7, f1_arg8, f1_arg9 )
+	self:setClass( CoD.ShieldModManagerArrow )
+	self.id = "ShieldModManagerArrow"
+	self.soundSet = "default"
+	f1_arg0:addElementToPendingUpdateStateList( self )
+
+	local Back = LUI.UIImage.new( 0, 1, 0, 0, 0, 1, 0, 0 )
+	Back:setRGB( 0, 0, 0 )
+	Back:setAlpha( 0.5 )
+	self:addElement( Back )
+	self.Back = Back
+
+	local FocusFrame = LUI.UIImage.new( 0, 1, -4, 4, 0, 1, -4, 4 )
+	FocusFrame:setAlpha( 0 )
+	FocusFrame:setImage( RegisterImage( @"uie_ui_menu_store_focus_frame" ) )
+	FocusFrame:setMaterial( LUI.UIImage.GetCachedMaterial( @"uie_nineslice_add" ) )
+	FocusFrame:setShaderVector( 0, 0, 0, 0, 0 )
+	FocusFrame:setupNineSliceShader( 10, 10 )
+	self:addElement( FocusFrame )
+	self.FocusFrame = FocusFrame
+
+	local Arrow = LUI.UIImage.new( 0.5, 0.5, -8, 8, 0.5, 0.5, -16, 16 )
+	Arrow:setAlpha( 0.65 )
+	Arrow:setImage( RegisterImage( @"uie_ui_menu_social_common_arrow" ) )
+	self:addElement( Arrow )
+	self.Arrow = Arrow
+
+	LUI.OverrideFunction_CallOriginalSecond( self, "close", self.__onClose )
+
+	if PostLoadFunc then
+		PostLoadFunc( self, f1_arg1, f1_arg0 )
+	end
+
+	return self
+end
+
+CoD.ShieldModManagerArrow.__resetProperties = function ( f1_arg0 )
+	for _, part in ipairs( ManagerArrowFocusParts ) do
+		local element = f1_arg0[part[1]]
+		element:completeAnimation()
+		part[2]( element, false )
+	end
+end
+
+CoD.ShieldModManagerArrow.__clipsPerState = {
+	DefaultState = {
+		DefaultClip = ManagerArrowClip( false ),
+		Focus = ManagerArrowClip( true ),
+		GainFocus = ManagerArrowClip( true, 120 ),
+		LoseFocus = ManagerArrowClip( false, 120 )
+	}
+}
+
+CoD.ShieldModManagerArrow.__onClose = function ( f1_arg0 )
+	for _, part in ipairs( ManagerArrowFocusParts ) do
+		f1_arg0[part[1]]:close()
+	end
 end
 
 ---------------------------
