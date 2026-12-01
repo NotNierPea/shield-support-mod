@@ -3,7 +3,7 @@
     "templateModel": "../templates/xmodel_rigid.json",
     "templateMesh": "../templates/xmodelmesh_rigid.json",
     "gltf": "../characters/homelander/homelander_legs.gltf",
-    "skeleton": "../skeletons/homelander_body.json",
+    "skeleton": "../skeletons/mp_legs.json",
     "hitboxes": "skeleton",
     "materials": {
         "homelander_belt": "materials/homelander_belt_mat.json",

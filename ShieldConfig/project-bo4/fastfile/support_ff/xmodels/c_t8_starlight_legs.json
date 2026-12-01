@@ -3,7 +3,7 @@
     "templateModel": "../templates/xmodel_rigid.json",
     "templateMesh": "../templates/xmodelmesh_rigid.json",
     "gltf": "../characters/starlight/starlight_legs.gltf",
-    "skeleton": "../skeletons/starlight_body.json",
+    "skeleton": "../skeletons/mp_legs.json",
     "hitboxes": "skeleton",
     "materials": {
         "starlight_boots": "materials/starlight_boots_mat.json",

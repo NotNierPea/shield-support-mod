@@ -3,7 +3,7 @@
     "templateModel": "../templates/xmodel_rigid.json",
     "templateMesh": "../templates/xmodelmesh_rigid.json",
     "gltf": "../characters/blacknoir/blacknoir_legs.gltf",
-    "skeleton": "../skeletons/blacknoir_body.json",
+    "skeleton": "../skeletons/mp_legs.json",
     "hitboxes": "skeleton",
     "materials": {
         "blacknoir_back_knife": "materials/blacknoir_back_knife_mat.json",

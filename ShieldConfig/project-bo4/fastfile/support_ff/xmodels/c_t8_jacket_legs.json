@@ -3,7 +3,7 @@
     "templateModel": "../templates/xmodel_rigid.json",
     "templateMesh": "../templates/xmodelmesh_rigid.json",
     "gltf": "../characters/jacket/jacket_legs.gltf",
-    "skeleton": "../skeletons/mp_body.json",
+    "skeleton": "../skeletons/mp_legs.json",
     "hitboxes": "skeleton",
     "materials": {
         "jacket_accessories": "materials/jacket_accessories_mat.json",

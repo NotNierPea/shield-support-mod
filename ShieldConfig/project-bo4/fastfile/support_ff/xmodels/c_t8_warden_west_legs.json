@@ -3,7 +3,7 @@
     "templateModel": "../templates/xmodel_rigid.json",
     "templateMesh": "../templates/xmodelmesh_rigid.json",
     "gltf": "../characters/warden/warden_west_legs.gltf",
-    "skeleton": "../skeletons/warden_body.json",
+    "skeleton": "../skeletons/mp_legs.json",
     "hitboxes": "skeleton",
     "materials": {
         "warden_west_badge": "materials/warden_west_badge_mat.json",

@@ -204,12 +204,14 @@ local function Enh_GetEditModeActionsShieldWZBots( f53_arg0, f53_arg1 )
 
 			-- set more engine limit
 			if GetNum >= 1 and Engine[@"currentsessionmode"]() == Enum[@"emodes"][@"mode_warzone"] then
-				Engine[@"setdvar"]("shield_com_clients", GetNum + 10)
-				Engine[@"setlobbymaxclients"](Enum[@"lobbytype"][@"lobby_type_game"], GetNum + 10) 
-				Engine[@"setlobbymaxclients"](Enum[@"lobbytype"][@"lobby_type_private"], GetNum + 10)
-				Engine[@"setlobbymaxclients"](Engine[@"getprimarycontroller"](), GetNum + 10)
-				Dvar[@"hash_4FF45B41C6046F8"]:set(GetNum + 10)
-				Engine[@"setmodelvalue"](Engine[@"createmodel"]( Engine[@"createmodel"]( Engine[@"getglobalmodel"](), "PartyPrivacy" ), "maxPlayers" ), GetNum + 10)
+				-- (an older client has room for the game's 62 only)
+				local Clients = math.min( GetNum + 10, math.max( 62, Engine[@"getdvarint"]("shield_max_clients") or 0 ) )
+				Engine[@"setdvar"]("shield_com_clients", Clients)
+				Engine[@"setlobbymaxclients"](Enum[@"lobbytype"][@"lobby_type_game"], Clients) 
+				Engine[@"setlobbymaxclients"](Enum[@"lobbytype"][@"lobby_type_private"], Clients)
+				Engine[@"setlobbymaxclients"](Engine[@"getprimarycontroller"](), Clients)
+				Dvar[@"hash_4FF45B41C6046F8"]:set(Clients)
+				Engine[@"setmodelvalue"](Engine[@"createmodel"]( Engine[@"createmodel"]( Engine[@"getglobalmodel"](), "PartyPrivacy" ), "maxPlayers" ), Clients)
 			else
 				Engine[@"setdvar"]("shield_com_clients", 0)
 				Engine[@"setlobbymaxclients"](Enum[@"lobbytype"][@"lobby_type_game"], 0) 

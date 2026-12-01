@@ -2099,7 +2099,7 @@
   {
    "bufferView": 1,
    "componentType": 5126,
-   "count": 2954,
+   "count": 3391,
    "type": "VEC3",
    "min": [
     -8.183534622192383,
@@ -2107,39 +2107,39 @@
     -8.406253814697266
    ],
    "max": [
-    4.733063697814941,
-    49.8642692565918,
+    6.903162002563477,
+    53.97026443481445,
     9.132294654846191
    ]
   },
   {
    "bufferView": 2,
    "componentType": 5126,
-   "count": 2954,
+   "count": 3391,
    "type": "VEC3"
   },
   {
    "bufferView": 3,
    "componentType": 5126,
-   "count": 2954,
+   "count": 3391,
    "type": "VEC2"
   },
   {
    "bufferView": 4,
    "componentType": 5121,
-   "count": 2954,
+   "count": 3391,
    "type": "VEC4"
   },
   {
    "bufferView": 5,
    "componentType": 5126,
-   "count": 2954,
+   "count": 3391,
    "type": "VEC4"
   },
   {
    "bufferView": 6,
    "componentType": 5125,
-   "count": 10545,
+   "count": 12288,
    "type": "SCALAR"
   },
   {
@@ -2198,72 +2198,72 @@
   {
    "buffer": 0,
    "byteOffset": 6592,
-   "byteLength": 35448,
+   "byteLength": 40692,
    "target": 34962
   },
   {
    "buffer": 0,
-   "byteOffset": 42040,
-   "byteLength": 35448,
+   "byteOffset": 47284,
+   "byteLength": 40692,
    "target": 34962
   },
   {
    "buffer": 0,
-   "byteOffset": 77488,
-   "byteLength": 23632,
+   "byteOffset": 87976,
+   "byteLength": 27128,
    "target": 34962
   },
   {
    "buffer": 0,
-   "byteOffset": 101120,
-   "byteLength": 11816,
+   "byteOffset": 115104,
+   "byteLength": 13564,
    "target": 34962
   },
   {
    "buffer": 0,
-   "byteOffset": 112936,
-   "byteLength": 47264,
+   "byteOffset": 128668,
+   "byteLength": 54256,
    "target": 34962
   },
   {
    "buffer": 0,
-   "byteOffset": 160200,
-   "byteLength": 42180,
+   "byteOffset": 182924,
+   "byteLength": 49152,
    "target": 34963
   },
   {
    "buffer": 0,
-   "byteOffset": 202380,
+   "byteOffset": 232076,
    "byteLength": 9288,
    "target": 34962
   },
   {
    "buffer": 0,
-   "byteOffset": 211668,
+   "byteOffset": 241364,
    "byteLength": 9288,
    "target": 34962
   },
   {
    "buffer": 0,
-   "byteOffset": 220956,
+   "byteOffset": 250652,
    "byteLength": 6192,
    "target": 34962
   },
   {
    "buffer": 0,
-   "byteOffset": 227148,
+   "byteOffset": 256844,
    "byteLength": 3096,
    "target": 34962
   },
   {
    "buffer": 0,
-   "byteOffset": 230244,
+   "byteOffset": 259940,
    "byteLength": 12384,
    "target": 34962
   },
   {
    "buffer": 0,
-   "byteOffset": 242628,
+   "byteOffset": 272324,
    "byteLength": 8184,
    "target": 34963
   }
@@ -2299,7 +2299,7 @@
  ],
  "buffers": [
   {
-   "byteLength": 250812,
+   "byteLength": 280508,
    "uri": "misty_legs.bin"
   }
  ]

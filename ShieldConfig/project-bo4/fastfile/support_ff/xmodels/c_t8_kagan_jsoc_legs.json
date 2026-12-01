@@ -3,7 +3,7 @@
     "templateModel": "../templates/xmodel_rigid.json",
     "templateMesh": "../templates/xmodelmesh_rigid.json",
     "gltf": "../characters/kagan/kagan_jsoc_legs.gltf",
-    "skeleton": "../skeletons/mp_body.json",
+    "skeleton": "../skeletons/mp_legs.json",
     "hitboxes": "skeleton",
     "materials": {
         "kagan_17300f3d": "materials/kagan_17300f3d_mat.json",

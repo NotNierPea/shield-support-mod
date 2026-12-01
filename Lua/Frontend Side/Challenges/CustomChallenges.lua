@@ -201,6 +201,32 @@ local function NewTile( menu, controller, ... )
 	return self
 end
 
+-- the Dark Ops page's category panel (Challenges_CallingCardProfiler_DarkOps): its picture, title and text, under the game's
+-- progress bar
+local function AddCategoryPanel( profiler )
+	local icon = LUI.UIImage.new( 0.5, 0.5, -105, 105, 0, 0, 336, 546 )
+	icon:setImage( RegisterImage( CATEGORY_IMAGE ) )
+	profiler:addElement( icon )
+
+	local title = LUI.UIText.new( 0, 1, 16, -16, 0, 0, 562, 598 )
+	title:setRGB( ColorSet.T8__OFF__WHITE.r, ColorSet.T8__OFF__WHITE.g, ColorSet.T8__OFF__WHITE.b )
+	title:setText( "CUSTOM CALLING CARDS" )
+	title:setTTF( "ttmussels_regular" )
+	title:setLetterSpacing( 4 )
+	title:setAlignment( Enum[@"luialignment"][@"lui_alignment_left"] )
+	title:setAlignment( Enum[@"luialignment"][@"hash_E821F0ECFF8D1C7"] )
+	profiler:addElement( title )
+
+	local description = LUI.UIText.new( 0, 1, 18, -18, 0, 0, 605, 623 )
+	description:setRGB( ColorSet.T8__OFF__GRAY.r, ColorSet.T8__OFF__GRAY.g, ColorSet.T8__OFF__GRAY.b )
+	description:setText( "These are for client's calling cards only, not related to vanilla's." )
+	description:setTTF( "dinnext_regular" )
+	description:setLetterSpacing( 1 )
+	description:setAlignment( Enum[@"luialignment"][@"lui_alignment_left"] )
+	description:setAlignment( Enum[@"luialignment"][@"lui_alignment_top"] )
+	profiler:addElement( description )
+end
+
 local function NewStickerbook( menu, controller, ... )
 	CoD.BaseUtility.InitControllerModelIfNotSet( controller, EQUIPPED_MODEL, 0 )
 	local self = CoD.ChallengesStickerbook.new( menu, controller, ... )
@@ -209,6 +235,8 @@ local function NewStickerbook( menu, controller, ... )
 	self.MasterCallingCardWidget:close()
 	self.MasterCallingCardWidget = LUI.UIElement.new()
 	self.MasterCallingCardWidget.id = "MasterCallingCardWidget"
+
+	AddCategoryPanel( self.CallingCardProfiler )
 
 	local grid = self.CardGrid
 	grid:setWidgetType( CoD.ShieldChallengesTile )

@@ -1,0 +1,320 @@
+{
+    "name": "#hash_26b7b4e976cd83bb",
+    "header": "bb83cd76e9b4b72600000000000000000059e15b80010000a85ae15b80010000205de15b80010000905de15b80010000d860e15b800100006867e15b80010000e067e15b80010000387de15b8001000000000000000000000000000000000000000000000000000000000000000000000000000000000000a043947080010000c08aa47080010000007478708001000060c6a47080010000b0a59d7080010000a0dba37080010000103bb07080010000c0709770800100002075e15b80010000f8a93f4d8001000008000000bd441b409cb69a3fe4cb283fe21ece3e6b85843e32aa303ebf8f113e5d69943dfd44d73e000080400000803f0000803e000080400000803f000000400000003ff119a6c04365a4c10cf62142163b82414365a4412e0e7242c80000000000000000000000000000000000000000000000a4e5834200000000090000020407000b01000000",
+    "boneNames": [
+        "tag_origin",
+        "j_mainroot",
+        "j_hip_le",
+        "j_hip_ri",
+        "j_hiptwist_le",
+        "j_knee_le",
+        "j_knee_ri",
+        "j_ankle_le",
+        "j_ankle_ri",
+        "j_ball_le",
+        "j_ball_ri",
+        "j_hipbackpush_le",
+        "j_hipbackpush_ri",
+        "j_hipfrontraise_le",
+        "j_hipfrontraise_ri",
+        "tag_hiphalfrot_le",
+        "tag_hiphalfrot_ri",
+        "j_hiptwist_ri",
+        "j_knee_bulge_le",
+        "j_knee_bulge_ri"
+    ],
+    "boneNameIndices": [
+        {
+            "name": "j_hip_le",
+            "index": 2
+        },
+        {
+            "name": "j_hip_ri",
+            "index": 3
+        },
+        {
+            "name": "j_mainroot",
+            "index": 1
+        },
+        {
+            "name": "tag_origin",
+            "index": 0
+        },
+        {
+            "name": "j_knee_le",
+            "index": 5
+        },
+        {
+            "name": "j_knee_ri",
+            "index": 6
+        },
+        {
+            "name": "j_ankle_le",
+            "index": 7
+        },
+        {
+            "name": "j_ankle_ri",
+            "index": 8
+        },
+        {
+            "name": "j_ball_le",
+            "index": 9
+        },
+        {
+            "name": "j_ball_ri",
+            "index": 10
+        },
+        {
+            "name": "j_hiptwist_le",
+            "index": 4
+        }
+    ],
+    "parentList": "01010202030302020202010101010101030203",
+    "quats": "645bebb6b5867398030080000040a4bc40a4bcffff03000001000000000000000100000000009b3c0100000000009b3cd83719000000000028c8260000000080010000000040a534010000000040a5340100000000000000010000000000000001000000000000000100000000000000030080000040a4bc40a4bcffff03000001000000000000000100000000009b3c0100000000009b3c",
+    "trans": "2462a0bfd083b1387de914420000c03700000000480ba0400000e0b700000000ac0ca0c0d0f77b40000000000000000000ac8241007b07bd00e0b03b63df82c1000000b400000000d0a582410000803500000000d0a582c1000000b500000000d291d2400000803400000000d091d2c0000000b400000000000080b600000000cff7fb3f000080b600000000cff7fbbf00000000000000b5cff77b40000080b600000000cff77bc00000c03700000000dbf93c400000e0b700000000dbf93cc0d0f77bc0000000b40000000063df8241000000340000000063df82c1000000b40000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "partClassification": "00060e0d0e100f121112110b0b0b0b0b0b0b0b0b",
+    "baseMat": "0000000000000000000000000000803f000000000000000000000000000000405d510abfa58ce9be4b8ce9be3c510a3f2462a0bfd083b1387de9144200000040216ffdbe354501bf2745013f1e6ffdbe3262a0bffa0ba0407de91442000000403545013f216ffdbe1e6ffd3e2745013f1b62a0bffa0ba0c07ce9144200000040216ffdbe354501bf2745013f1e6ffdbe5d6faabf020ca040cd2a054200000040c153e9be40690abf33690a3fc053e9be7c51cebfe2df9f40fc2ea741fcffff3f40690a3fc153e9bec053e93e33690a3f2a26cabfda0ba0c03ffaa641fcffff3f19002ebf60ac473e88ac473e21002e3f380c8cc0fadf9f40a4af99400000004060ac47be19002ebf21002ebf88ac473e6d018bc0bf0ba0c0b0dc9840000000408bf534bf5044953c4845953c95f5343f30fc993f08e09f40de37a83f00000040504495bc8bf534bf95f534bf4845953c5c279e3fb10ba0c014eca43f000000405d510abfa58ce9be4b8ce9be3c510a3f3c62a0bf95fafb3f7ae91442000000405d510abfa58ce9be4b8ce9be3c510a3f1762a0bf09f5fbbf7ee91442000000405d510abfa58ce9be4b8ce9be3c510a3f4c62a0bf32f97b4078e91442000000405d510abfa58ce9be4b8ce9be3c510a3f0562a0bf6cf67bc081e9144200000040216ffdbe354501bf2745013f1e6ffdbe1f62a0bf3efb3c407fe91442000000403545013f216ffdbe1e6ffd3e2745013f2e62a0bf78f83cc07ae91442000000403545013f216ffdbe1e6ffd3e2745013f456faabff20ba0c0cc2a054200000040c153e9be40690abf33690a3fc053e9be4126cabf1a0ca04041faa641fcffff3f40690a3fc153e9bec053e93e33690a3f2a26cabfda0ba0c03ffaa641fcffff3f",
+    "boneInfo": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000861da2c03a32d9c088cd03c1ea3b6740d68ce440d9cc034144fe39bfc0a9353e0000afb8b43207430000000000000000c16191c06c8c68c0475c9941186b8a407ad98240475c194120d5debd4034693e72e4fc4200000000124199c19c6c8ac054d882c0000000003d609140bc8e6840124119c12074de3d600f69be47a3fc42000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000b75125bfd0ff6ec08c612fc056b58a4103e46c40bd395c40c88a054140f386bcc460b33ec877d04200000000f0878ac12fe36cc062365cc0a0fe2a3fa0006f4002642f40fb2f05c1405c873c8049b3beb277d04200000000854138c0cc6faac0bcd02ac09cd62941925eb740e486f83f768c774060ec4e3e2835babe3bcba24200000000069129c1a66cb6c0c75bf6bfd57635403725aa40cbd22b40a26678c0f07644be9e93c23ec38ba1420000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "unkC0": "03368980fff13fdb0000feff000000000000000000000000000000000000000000000000000000000000000000000000",
+    "meshes": [
+        "#hash_252a2ec96ed4823f",
+        "#hash_4037362ecc6ea7aa",
+        "#hash_c23e50c5b0e3d3d",
+        "#hash_4152587e556ef6f0",
+        "#hash_7b2162a8b10cf795",
+        "#hash_3d1374fd71099d0c",
+        "#hash_6289d16d36be8ae0",
+        "#hash_2df1e17d8ec56c3a"
+    ],
+    "meshMaterials": [
+        {
+            "entry": "0f00000000000000e075e15b800100005876e15b80010000",
+            "materials": [
+                "#hash_552204fee4878d92",
+                "#hash_51a45a80840a6f64",
+                "#hash_172b4fa53d9770ae",
+                "#hash_5ab7dc5079a68a18",
+                "#hash_3f9dbbe420c950c2",
+                "#hash_88420340735bf57",
+                "#hash_17d6ac8ada178901",
+                "#hash_f700df24f480db4",
+                "#hash_5b3548c5674f2cd",
+                "#hash_1cc0de362a7795a",
+                "#hash_3650f6ad07a39093",
+                "#hash_55eaf82491835fdc",
+                "#hash_2a2c3605b24788de",
+                "#hash_bdf1bb55cd64082",
+                "#hash_1ac0b35d6a77ae7"
+            ],
+            "himipInvSqRadii": "e0fd773c891e073cff6f0b3ce025773c08242b3dae3e8d3b8512ce3c28ef8c3c867f333bfa9ec43b70b7273d0ffb663c00000000103c5a3c7545943d"
+        },
+        {
+            "entry": "11000000000000009876e15b800100002077e15b80010000",
+            "materials": [
+                "#hash_552204fee4878d92",
+                "#hash_51a45a80840a6f64",
+                "#hash_172b4fa53d9770ae",
+                "#hash_5ab7dc5079a68a18",
+                "#hash_3f9dbbe420c950c2",
+                "#hash_88420340735bf57",
+                "#hash_17d6ac8ada178901",
+                "#hash_4410fedc43fe23e5",
+                "#hash_f700df24f480db4",
+                "#hash_5b3548c5674f2cd",
+                "#hash_1cc0de362a7795a",
+                "#hash_3650f6ad07a39093",
+                "#hash_55eaf82491835fdc",
+                "#hash_4c48cec3e35844f4",
+                "#hash_2a2c3605b24788de",
+                "#hash_bdf1bb55cd64082",
+                "#hash_1ac0b35d6a77ae7"
+            ],
+            "himipInvSqRadii": "5661893c2c260b3c77a1093c7f8c733c3f3c2c3dedc8903bba63ee3c4d5a1e3c2ba5873c1929693cbc23343c7bea243dfab49b3c118f963d0000000028f7543cd984763d"
+        },
+        {
+            "entry": "12000000000000006877e15b80010000f877e15b80010000",
+            "materials": [
+                "#hash_552204fee4878d92",
+                "#hash_51a45a80840a6f64",
+                "#hash_172b4fa53d9770ae",
+                "#hash_5ab7dc5079a68a18",
+                "#hash_3f9dbbe420c950c2",
+                "#hash_88420340735bf57",
+                "#hash_17d6ac8ada178901",
+                "#hash_4410fedc43fe23e5",
+                "#hash_f700df24f480db4",
+                "#hash_5b3548c5674f2cd",
+                "#hash_1cc0de362a7795a",
+                "#hash_3650f6ad07a39093",
+                "#hash_55eaf82491835fdc",
+                "#hash_4c48cec3e35844f4",
+                "#hash_2a2c3605b24788de",
+                "#hash_bdf1bb55cd64082",
+                "#hash_1fd22c3a3dead177",
+                "#hash_1ac0b35d6a77ae7"
+            ],
+            "himipInvSqRadii": "7b2d923c792c1c3cf05e093c3aed8f3ca8dd2e3dbff0933bdc6ccb3c3419d43dd93c8e3c4880033d68cba83ccb76243da36d9f3c9877413e00000000ff43613cc4a2523e9106ca3d"
+        },
+        {
+            "entry": "15000000000000004078e15b80010000e878e15b80010000",
+            "materials": [
+                "#hash_552204fee4878d92",
+                "#hash_51a45a80840a6f64",
+                "#hash_172b4fa53d9770ae",
+                "#hash_5ab7dc5079a68a18",
+                "#hash_3f9dbbe420c950c2",
+                "#hash_88420340735bf57",
+                "#hash_17d6ac8ada178901",
+                "#hash_4410fedc43fe23e5",
+                "#hash_f700df24f480db4",
+                "#hash_5b3548c5674f2cd",
+                "#hash_1cc0de362a7795a",
+                "#hash_3650f6ad07a39093",
+                "#hash_55eaf82491835fdc",
+                "#hash_4c48cec3e35844f4",
+                "#hash_2a2c3605b24788de",
+                "#hash_49b94ebd26c23f15",
+                "#hash_bdf1bb55cd64082",
+                "#hash_1fd22c3a3dead177",
+                "#hash_f4776f48fdd01c7",
+                "#hash_25f28ba0ce0a03b2",
+                "#hash_1ac0b35d6a77ae7"
+            ],
+            "himipInvSqRadii": "6988973ce62d223cf522093c5b089b3cdf71423d1776973b8736be3c0e9b123e477a9c3c96c1033d7265be3c04ba2d3d2b4da83c388f4c3e000000009486113eb9f28b3cd52e4d3e92396e3edf00174046acc23d"
+        },
+        {
+            "entry": "17000000000000004079e15b80010000f879e15b80010000",
+            "materials": [
+                "#hash_552204fee4878d92",
+                "#hash_51a45a80840a6f64",
+                "#hash_172b4fa53d9770ae",
+                "#hash_5ab7dc5079a68a18",
+                "#hash_3f9dbbe420c950c2",
+                "#hash_88420340735bf57",
+                "#hash_17d6ac8ada178901",
+                "#hash_4410fedc43fe23e5",
+                "#hash_f700df24f480db4",
+                "#hash_5b3548c5674f2cd",
+                "#hash_1cc0de362a7795a",
+                "#hash_3650f6ad07a39093",
+                "#hash_55eaf82491835fdc",
+                "#hash_4c48cec3e35844f4",
+                "#hash_7fa4cca0e7c5bed",
+                "#hash_244f5dd0cf1520de",
+                "#hash_2a2c3605b24788de",
+                "#hash_49b94ebd26c23f15",
+                "#hash_bdf1bb55cd64082",
+                "#hash_1fd22c3a3dead177",
+                "#hash_f4776f48fdd01c7",
+                "#hash_25f28ba0ce0a03b2",
+                "#hash_1ac0b35d6a77ae7"
+            ],
+            "himipInvSqRadii": "0d94973c456f273ca234093cfa1f9c3c1249493dd0a0973b6e31b53c1bd33d3effa0a73c772d0f3d8404f03c20ab303d5ea8b33c2d234e3e171612402bb61a400000000090b54a3ecfcea23c833f363e07d77d3ee6164d4052fdf73d"
+        },
+        {
+            "entry": "1900000000000000587ae15b80010000207be15b80010000",
+            "materials": [
+                "#hash_552204fee4878d92",
+                "#hash_51a45a80840a6f64",
+                "#hash_172b4fa53d9770ae",
+                "#hash_5ab7dc5079a68a18",
+                "#hash_3f9dbbe420c950c2",
+                "#hash_88420340735bf57",
+                "#hash_17d6ac8ada178901",
+                "#hash_4410fedc43fe23e5",
+                "#hash_f700df24f480db4",
+                "#hash_5b3548c5674f2cd",
+                "#hash_1cc0de362a7795a",
+                "#hash_3650f6ad07a39093",
+                "#hash_55eaf82491835fdc",
+                "#hash_4c48cec3e35844f4",
+                "#hash_7fa4cca0e7c5bed",
+                "#hash_20f58e59fc33165a",
+                "#hash_499912be5fd38a6a",
+                "#hash_244f5dd0cf1520de",
+                "#hash_2a2c3605b24788de",
+                "#hash_49b94ebd26c23f15",
+                "#hash_bdf1bb55cd64082",
+                "#hash_1fd22c3a3dead177",
+                "#hash_f4776f48fdd01c7",
+                "#hash_25f28ba0ce0a03b2",
+                "#hash_1ac0b35d6a77ae7"
+            ],
+            "himipInvSqRadii": "6425a33ca981273ca234093ccb8d9c3c8e0d4f3d8fd1973b9538ac3cd9f9843e6622a93c35fc0e3d258c0b3d20ab303d0973c13cda604c3e3cb31140f7b6723f7537113e8e7a1a4000000000bdbd513ea8fdd23cac313f3e07d77d3e410d62408e16033e"
+        },
+        {
+            "entry": "1900000000000000587ae15b80010000847be15b80010000",
+            "materials": [
+                "#hash_552204fee4878d92",
+                "#hash_51a45a80840a6f64",
+                "#hash_172b4fa53d9770ae",
+                "#hash_5ab7dc5079a68a18",
+                "#hash_3f9dbbe420c950c2",
+                "#hash_88420340735bf57",
+                "#hash_17d6ac8ada178901",
+                "#hash_4410fedc43fe23e5",
+                "#hash_f700df24f480db4",
+                "#hash_5b3548c5674f2cd",
+                "#hash_1cc0de362a7795a",
+                "#hash_3650f6ad07a39093",
+                "#hash_55eaf82491835fdc",
+                "#hash_4c48cec3e35844f4",
+                "#hash_7fa4cca0e7c5bed",
+                "#hash_20f58e59fc33165a",
+                "#hash_499912be5fd38a6a",
+                "#hash_244f5dd0cf1520de",
+                "#hash_2a2c3605b24788de",
+                "#hash_49b94ebd26c23f15",
+                "#hash_bdf1bb55cd64082",
+                "#hash_1fd22c3a3dead177",
+                "#hash_f4776f48fdd01c7",
+                "#hash_25f28ba0ce0a03b2",
+                "#hash_1ac0b35d6a77ae7"
+            ],
+            "himipInvSqRadii": "a11fa63caa81273ca034093ce0e3a03c7de44f3d89d1973b05e3ab3cc16f953e6622a93c7e79123d00c0223d20ab303d5d8dc13c72374c3e6cbc11408fdd893f01518e3e9bac1a4000000000b70d493eb3c0e63c1cd63d3e0ed77d3e3d0d62404e7df93d"
+        },
+        {
+            "entry": "1c00000000000000e87be15b80010000c87ce15b80010000",
+            "materials": [
+                "#hash_552204fee4878d92",
+                "#hash_552204fee4878d92",
+                "#hash_51a45a80840a6f64",
+                "#hash_172b4fa53d9770ae",
+                "#hash_5ab7dc5079a68a18",
+                "#hash_3f9dbbe420c950c2",
+                "#hash_88420340735bf57",
+                "#hash_17d6ac8ada178901",
+                "#hash_4410fedc43fe23e5",
+                "#hash_f700df24f480db4",
+                "#hash_5b3548c5674f2cd",
+                "#hash_1cc0de362a7795a",
+                "#hash_3650f6ad07a39093",
+                "#hash_55eaf82491835fdc",
+                "#hash_4c48cec3e35844f4",
+                "#hash_7fa4cca0e7c5bed",
+                "#hash_20f58e59fc33165a",
+                "#hash_499912be5fd38a6a",
+                "#hash_244f5dd0cf1520de",
+                "#hash_49b94ebd26c23f15",
+                "#hash_bdf1bb55cd64082",
+                "#hash_1fd22c3a3dead177",
+                "#hash_f4776f48fdd01c7",
+                "#hash_25f28ba0ce0a03b2",
+                "#hash_1ac0b35d6a77ae7",
+                "#hash_6e266fcb6199cec",
+                "#hash_6db7afcb613a03a",
+                "#hash_6393ec88ff8fed39"
+            ],
+            "himipInvSqRadii": "af71a93cfbe39d3cdae93e3cda95073cc0f8ac3c6d8d443db6bf913b4ef2b93cad038d3e4fe7aa3c5483133d7528153d8e415f3d5801c53c8984513e3bbc1140c2eb893f482a8a3ed3ab1a40e613473ed784f03c4921323e6e34723e082d51408c8cef3d000000000000000000000000"
+        }
+    ],
+    "numCollSurfs": 0,
+    "numCollmaps": 0,
+    "collSurfs": [],
+    "collmaps": [],
+    "submodels": [],
+    "lossless": true,
+    "numSubmodels": 0,
+    "numLods": 8,
+    "numBones": 11
+}

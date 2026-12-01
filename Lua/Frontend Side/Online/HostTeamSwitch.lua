@@ -479,45 +479,167 @@ local function OwnXuid()
 	return tostring( Engine[@"getxuid64"]( Engine[@"getprimarycontroller"]() ) )
 end
 
--- a client of the host's lobby's xuid as text, nil when not found
-local function ClientXuid( clientNum )
-	local module = HostModule()
-	local clients = Engine[@"lobbygetsessionclients"]( module, Engine[@"lobbygetcontrollinglobbysession"]( module ) )
-	if type( clients ) ~= "table" or type( clients.sessionClients ) ~= "table" then
-		return nil
-	end
-	for _, client in ipairs( clients.sessionClients ) do
-		if client.clientNum == clientNum then
-			return tostring( client.xuid )
-		end
-	end
-	return nil
-end
-
 -- the zombies characters each player picked themselves (sent to the host), by xuid as text
 local Chosen = {}
 
--- the host's own player to its forced zombies character, when the lobby has another
-local function ForceOwnCharacter()
-	local forced = OwnForced()
-	if forced <= 0 or Engine[@"isingame"]() or Engine[@"currentsessionmode"]() ~= Enum[@"emodes"][@"mode_zombies"] then
-		return
+--[[
+	The host's lobby with its characters, from one list of the players: the engine makes that list anew each time it is
+	asked for, and the game's own check of the lobby (InitializeLobby) asks for it some six times a player. With 40
+	players a third of a second each time one joined, with 65 half a second.
+]]
+local function CharacterOf( client )
+	local draft = client.characterDraft
+	return type( draft ) == "table" and draft.characterIndex or nil
+end
+
+-- who a character is: one person of the story only once, whichever crew's
+local function PersonOf( lobby, index )
+	if index == nil then
+		return false
 	end
+	if lobby.persons[index] == nil then
+		local info = Engine[@"getpositionrolebundleinfo"]( Enum[@"emodes"][@"mode_zombies"], index )
+		lobby.persons[index] = info and info[@"hash_13795D31807EAF6F"] or false
+	end
+	return lobby.persons[index]
+end
+
+local function CountCharacter( lobby, index, count )
+	if index ~= nil then
+		lobby.taken[index] = ( lobby.taken[index] or 0 ) + count
+		local person = PersonOf( lobby, index )
+		if person then
+			lobby.people[person] = ( lobby.people[person] or 0 ) + count
+		end
+	end
+end
+
+local function NewLobby( selection )
 	local module = HostModule()
 	local session = Engine[@"lobbygetcontrollinglobbysession"]( module )
-	if not Engine[@"islobbyhost"]( session ) then
+	local list = Engine[@"lobbygetsessionclients"]( module, session )
+	if type( list ) ~= "table" or type( list.sessionClients ) ~= "table" then
+		return nil
+	end
+
+	local lobby = { selection = selection, session = session, clients = list.sessionClients, cast = {}, ofCast = {}, taken = {}, people = {}, persons = {}, most = {} }
+	lobby.map = type( selection.GetCurrentMap ) == "function" and selection.GetCurrentMap() or nil
+	if type( lobby.map ) == "table" and type( lobby.map.zmCharacters ) == "table" then
+		for _, cast in pairs( lobby.map.zmCharacters ) do
+			if type( cast ) == "table" and cast.characterIndex and cast.characterIndex ~= selection.InvalidCharacterIndex then
+				table.insert( lobby.cast, cast.characterIndex )
+				lobby.ofCast[cast.characterIndex] = true
+			end
+		end
+	end
+	for _, client in ipairs( lobby.clients ) do
+		CountCharacter( lobby, CharacterOf( client ), 1 )
+	end
+	return lobby
+end
+
+-- the game's rule (Lobby.CharacterSelection.CharacterIsValid): as many of a character as the gametype allows, a person once
+local function IsFree( lobby, client, index )
+	if lobby.most[index] == nil then
+		lobby.most[index] = lobby.selection.GetMaxUniqueRolesPerTeam( client.clientNum, index ) or 0
+	end
+	local own = CharacterOf( client )
+	if lobby.most[index] - ( lobby.taken[index] or 0 ) + ( own == index and 1 or 0 ) <= 0 then
+		return false
+	end
+	if not lobby.map then
+		return true
+	end
+	if not lobby.ofCast[index] then
+		return false
+	end
+	local person = PersonOf( lobby, index )
+	return not person or ( lobby.people[person] or 0 ) - ( PersonOf( lobby, own ) == person and 1 or 0 ) <= 0
+end
+
+--[[
+	One of the cast, taken by another player: the game's rule, while one of the cast is free. With all of them taken it
+	may be taken again: the players left out had none at all, and the host gave them "none" again each time the lobby
+	changed.
+	Outside the cast only a character the player forced: the host's own player its forced one, another player the one it
+	sent itself (a leftover pick, Voyage's Scarlett on Tag der Toten, stayed for hosts and others alike).
+]]
+local function IsAllowed( lobby, client, index )
+	if index == nil or index == lobby.selection.InvalidCharacterIndex then
+		return false
+	end
+	if IsFree( lobby, client, index ) then
+		return true
+	end
+	if lobby.ofCast[index] then
+		for _, cast in ipairs( lobby.cast ) do
+			if cast ~= index and IsFree( lobby, client, cast ) then
+				return false
+			end
+		end
+		return true
+	end
+
+	local xuid = tostring( client.xuid )
+	if xuid == OwnXuid() then
+		if OwnForced() ~= index then
+			return false
+		end
+	elseif Chosen[xuid] ~= index then
+		return false
+	end
+	for _, hero in ipairs( Engine[@"getherolist"]( Enum[@"emodes"][@"mode_zombies"] ) or {} ) do
+		if hero.bodyIndex == index then
+			return true
+		end
+	end
+	return false
+end
+
+local function GiveCharacter( lobby, client, index )
+	Engine[@"lobbyhostforceclientcharacterselection"]( lobby.session, client.xuid, { characterIndex = index }, 0 )
+	CountCharacter( lobby, CharacterOf( client ), -1 )
+	CountCharacter( lobby, index, 1 )
+	client.characterDraft = { characterIndex = index }
+end
+
+-- a random one of the cast, of those taken the least
+local function PickCharacter( lobby, client )
+	local picks, least = {}, nil
+	for _, cast in ipairs( lobby.cast ) do
+		if IsAllowed( lobby, client, cast ) then
+			local count = lobby.taken[cast] or 0
+			if least == nil or count < least then
+				picks = {}
+				least = count
+			end
+			if count == least then
+				table.insert( picks, cast )
+			end
+		end
+	end
+	if #picks == 0 then
+		return nil
+	end
+	return picks[math.random( 1, #picks )]
+end
+
+local function IsHostingZombies()
+	return not Engine[@"isingame"]() and Engine[@"currentsessionmode"]() == Enum[@"emodes"][@"mode_zombies"]
+end
+
+-- the host's own player to its forced zombies character, when the lobby has another
+local function ForceOwnCharacter( lobby )
+	local forced = OwnForced()
+	if forced <= 0 or not IsHostingZombies() or not Engine[@"islobbyhost"]( lobby.session ) then
 		return
 	end
-	local own = tostring( Engine[@"getxuid64"]( Engine[@"getprimarycontroller"]() ) )
-	local clients = Engine[@"lobbygetsessionclients"]( module, session )
-	if type( clients ) ~= "table" or type( clients.sessionClients ) ~= "table" then
-		return
-	end
-	for _, client in ipairs( clients.sessionClients ) do
-		local draft = client.characterDraft
-		if tostring( client.xuid ) == own and type( draft ) == "table" and draft.characterIndex ~= forced then
-			Engine[@"lobbyhostforceclientcharacterselection"]( session, client.xuid, { characterIndex = forced }, 0 )
-			Note( "own forced zombies character put on: " .. tostring( draft.characterIndex ) .. " -> " .. forced )
+	local own = OwnXuid()
+	for _, client in ipairs( lobby.clients ) do
+		local index = CharacterOf( client )
+		if tostring( client.xuid ) == own and type( client.characterDraft ) == "table" and index ~= forced then
+			GiveCharacter( lobby, client, forced )
+			Note( "own forced zombies character put on: " .. tostring( index ) .. " -> " .. forced )
 		end
 	end
 end
@@ -531,7 +653,7 @@ local function IsGuestXuid( xuid )
 		return false
 	end
 	local text = tostring( xuid )
-	local own = tostring( Engine[@"getxuid64"]( Engine[@"getprimarycontroller"]() ) )
+	local own = OwnXuid()
 	return #text == 20 and #own == 20 and text ~= own and string.sub( text, 1, 4 ) == "x64:" and string.sub( text, 5, 6 ) ~= "00"
 		and string.sub( text, 7, 18 ) == string.sub( own, 7, 18 )
 end
@@ -542,21 +664,8 @@ end
 	character nobody has.
 ]]
 local GuestNoted = {}
-local function ForceGuestCharacters( selection )
-	if Engine[@"isingame"]() or Engine[@"currentsessionmode"]() ~= Enum[@"emodes"][@"mode_zombies"] then
-		return
-	end
-	local module = HostModule()
-	local session = Engine[@"lobbygetcontrollinglobbysession"]( module )
-	if not Engine[@"islobbyhost"]( session ) then
-		return
-	end
-	local clients = Engine[@"lobbygetsessionclients"]( module, session )
-	if type( clients ) ~= "table" or type( clients.sessionClients ) ~= "table" then
-		return
-	end
-	local map = type( selection.GetCurrentMap ) == "function" and selection.GetCurrentMap() or nil
-	if type( map ) ~= "table" or type( map.zmCharacters ) ~= "table" then
+local function ForceGuestCharacters( lobby )
+	if not IsHostingZombies() or not Engine[@"islobbyhost"]( lobby.session ) or #lobby.cast == 0 then
 		return
 	end
 
@@ -566,33 +675,34 @@ local function ForceGuestCharacters( selection )
 	if forced > 0 then
 		taken[forced] = 1
 	end
-	for _, client in ipairs( clients.sessionClients ) do
-		local draft = client.characterDraft
-		local index = type( draft ) == "table" and draft.characterIndex or nil
+	for _, client in ipairs( lobby.clients ) do
+		local index = CharacterOf( client )
 		if IsGuestXuid( client.xuid ) then
-			table.insert( guests, { xuid = client.xuid, index = index } )
+			table.insert( guests, client )
 		elseif type( index ) == "number" and index > 0 then
 			taken[index] = ( taken[index] or 0 ) + 1
 		end
 	end
 
-	for _, guest in ipairs( guests ) do
-		local index = guest.index
-		if type( index ) ~= "number" or index <= 0 or index == selection.InvalidCharacterIndex or taken[index] then
+	for _, client in ipairs( guests ) do
+		local before = CharacterOf( client )
+		local index = before
+		if type( index ) ~= "number" or index <= 0 or index == lobby.selection.InvalidCharacterIndex or taken[index] then
 			local pick = nil
-			for _, cast in pairs( map.zmCharacters ) do
-				if type( cast ) == "table" and type( cast.characterIndex ) == "number" and not taken[cast.characterIndex] then
-					pick = cast.characterIndex
+			for _, cast in ipairs( lobby.cast ) do
+				if not taken[cast] then
+					pick = cast
 					break
 				end
 			end
 			if pick then
-				Engine[@"lobbyhostforceclientcharacterselection"]( session, guest.xuid, { characterIndex = pick }, 0 )
-				Chosen[tostring( guest.xuid )] = pick
+				local xuid = tostring( client.xuid )
+				GiveCharacter( lobby, client, pick )
+				Chosen[xuid] = pick
 				index = pick
-				if GuestNoted[tostring( guest.xuid )] ~= pick then
-					GuestNoted[tostring( guest.xuid )] = pick
-					Note( "splitscreen guest " .. tostring( guest.xuid ) .. " given its own zombies character: " .. tostring( guest.index ) .. " -> " .. pick )
+				if GuestNoted[xuid] ~= pick then
+					GuestNoted[xuid] = pick
+					Note( "splitscreen guest " .. xuid .. " given its own zombies character: " .. tostring( before ) .. " -> " .. pick )
 				end
 			end
 		end
@@ -602,89 +712,41 @@ local function ForceGuestCharacters( selection )
 	end
 end
 
--- the map's cast, its character indices
-local function CastOf( selection )
-	local map = type( selection.GetCurrentMap ) == "function" and selection.GetCurrentMap() or nil
-	local list = {}
-	if map and map.zmCharacters then
-		for _, cast in pairs( map.zmCharacters ) do
-			if cast.characterIndex and cast.characterIndex ~= selection.InvalidCharacterIndex then
-				table.insert( list, cast.characterIndex )
-			end
-		end
-	end
-	return list
-end
-
--- who is in the host's lobby with which character, as text
+-- who is in the host's lobby with which character, as text; and that in numbers
 local Told = ""
-local function CharactersState()
-	local module = HostModule()
-	local session = Engine[@"lobbygetcontrollinglobbysession"]( module )
-	local clients = Engine[@"lobbygetsessionclients"]( module, session )
-	if type( clients ) ~= "table" or type( clients.sessionClients ) ~= "table" then
-		return nil
-	end
-	local text = tostring( session ) .. " " .. tostring( Engine[@"lobbygetmap"]() ) .. " " .. tostring( OwnForced() )
-	local players, without = 0, 0
-	for _, client in ipairs( clients.sessionClients ) do
-		local draft = client.characterDraft
-		local index = type( draft ) == "table" and draft.characterIndex or nil
-		text = text .. "," .. tostring( client.xuid ) .. ":" .. tostring( index )
-		players = players + 1
+local function CharactersState( lobby )
+	local parts = { tostring( lobby.session ), tostring( Engine[@"lobbygetmap"]() ), tostring( OwnForced() ) }
+	local without = 0
+	for _, client in ipairs( lobby.clients ) do
+		local index = CharacterOf( client )
+		table.insert( parts, tostring( client.xuid ) .. ":" .. tostring( index ) )
 		if index == nil or index == 0 then
 			without = without + 1
 		end
 	end
-	return text, players .. " players, " .. without .. " without a character"
+	return table.concat( parts, "," ), #lobby.clients .. " players, " .. without .. " without a character"
 end
 
 local function WrapCharacterSelection( selection )
 	if type( selection ) ~= "table" or type( selection.CharacterIsValid ) ~= "function" or selection.shieldForced then
 		return
 	end
+	if type( selection.GetMaxUniqueRolesPerTeam ) ~= "function" or type( table.concat ) ~= "function" then
+		Note( "the character selection of the game is not as expected, nothing done" )
+		return
+	end
 	local isValid = selection.CharacterIsValid
 	selection.CharacterIsValid = function ( clientNum, characterIndex )
-		if isValid( clientNum, characterIndex ) then
-			return true
+		if Engine[@"currentsessionmode"]() ~= Enum[@"emodes"][@"mode_zombies"] then
+			return isValid( clientNum, characterIndex )
 		end
-		if characterIndex == nil or characterIndex == selection.InvalidCharacterIndex or Engine[@"currentsessionmode"]() ~= Enum[@"emodes"][@"mode_zombies"] then
-			return false
-		end
-		--[[
-			One of the cast, taken by another player: the game's rule, while one of the cast is free. With all of them taken it
-			may be taken again: the players left out had none at all, and the host gave them "none" again each time the lobby
-			changed. (Nothing kept between the calls: an error in the game's part, not caught here, left such a flag set.)
-		]]
-		local ofCast, free = false, false
-		for _, cast in ipairs( CastOf( selection ) ) do
-			if cast == characterIndex then
-				ofCast = true
-			elseif not free and isValid( clientNum, cast ) then
-				free = true
+		local lobby = NewLobby( selection )
+		for _, client in ipairs( lobby and lobby.clients or {} ) do
+			if client.clientNum == clientNum then
+				return IsAllowed( lobby, client, characterIndex )
 			end
 		end
-		if ofCast then
-			return not free
-		end
-		--[[
-			Outside the cast only a character the player forced: the host's own player its forced one, another player the
-			one it sent itself (a leftover pick, Voyage's Scarlett on Tag der Toten, stayed for hosts and others alike).
-		]]
-		local xuid = ClientXuid( clientNum )
-		if xuid == OwnXuid() then
-			if OwnForced() ~= characterIndex then
-				return false
-			end
-		elseif xuid == nil or Chosen[xuid] ~= characterIndex then
-			return false
-		end
-		for _, hero in ipairs( Engine[@"getherolist"]( Enum[@"emodes"][@"mode_zombies"] ) or {} ) do
-			if hero.bodyIndex == characterIndex then
-				return true
-			end
-		end
-		return false
+		return isValid( clientNum, characterIndex )
 	end
 	selection.shieldForced = true
 	Note( "forced zombies characters let through the character selection" )
@@ -694,31 +756,46 @@ local function WrapCharacterSelection( selection )
 		being left (going back and forward hosts a new game lobby) or be put back by InitializeLobby, and the ready-up
 		screen kept the map's cast character (seen in the log: "lobby pick 3 -> 104" sent, still 3 after). After every
 		InitializeLobby and every pick received, the host's own player gets the forced one.
-		It runs on every lobby state message, and has the engine make the whole client list again some ten times a player:
-		only when a player, a character or the map isn't what it was after the last time.
+		It runs on every lobby state message: only when a player, a character or the map isn't what it was after the last
+		time.
 	]]
 	local initialize = selection.InitializeLobby
 	if type( initialize ) == "function" then
 		local checked = nil
 		selection.InitializeLobby = function ( ... )
-			local zombies = not Engine[@"isingame"]() and Engine[@"currentsessionmode"]() == Enum[@"emodes"][@"mode_zombies"]
-			local state = zombies and CharactersState() or nil
-			if state ~= nil and state == checked then
+			if not IsHostingZombies() then
+				return initialize( ... )
+			end
+			local lobby = NewLobby( selection )
+			if lobby == nil then
 				return
 			end
-			local result = initialize( ... )
-			ForceOwnCharacter()
-			ForceGuestCharacters( selection )
+			if CharactersState( lobby ) == checked then
+				return
+			end
+			for _, client in ipairs( lobby.clients ) do
+				local index = CharacterOf( client )
+				if not IsAllowed( lobby, client, index ) and selection.GetClientNumForXUID( client.xuid ) ~= LuaDefine.INVALID_CLIENT_INDEX then
+					local pick = PickCharacter( lobby, client ) or selection.InvalidCharacterIndex
+					if pick ~= index then
+						GiveCharacter( lobby, client, pick )
+					end
+				end
+			end
+			ForceOwnCharacter( lobby )
+			ForceGuestCharacters( lobby )
+
+			-- (as the engine has it now)
+			local after = NewLobby( selection )
 			local told = nil
 			checked = nil
-			if zombies then
-				checked, told = CharactersState()
+			if after ~= nil then
+				checked, told = CharactersState( after )
 			end
 			if told ~= nil and told ~= Told then
 				Told = told
 				Note( told )
 			end
-			return result
 		end
 	end
 	local received = selection.OnClientSelectionReceived
@@ -730,14 +807,17 @@ local function WrapCharacterSelection( selection )
 				Note( "zombies pick received: " .. tostring( event.xuid ) .. " -> " .. tostring( event.characterData.characterIndex ) )
 			end
 			-- a guest's own 0 (its side keeps sending one) would only take its character away again
-			if type( event ) == "table" and IsGuestXuid( event.xuid ) and type( event.characterData ) == "table" and
-				( event.characterData.characterIndex == nil or event.characterData.characterIndex <= 0 ) then
-				ForceGuestCharacters( selection )
-				return
+			local guestNone = type( event ) == "table" and IsGuestXuid( event.xuid ) and type( event.characterData ) == "table" and
+				( event.characterData.characterIndex == nil or event.characterData.characterIndex <= 0 )
+			local result = nil
+			if not guestNone then
+				result = received( event, ... )
 			end
-			local result = received( event, ... )
-			ForceOwnCharacter()
-			ForceGuestCharacters( selection )
+			local lobby = IsHostingZombies() and NewLobby( selection ) or nil
+			if lobby ~= nil then
+				ForceOwnCharacter( lobby )
+				ForceGuestCharacters( lobby )
+			end
 			return result
 		end
 	end

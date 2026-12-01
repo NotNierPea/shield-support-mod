@@ -425,12 +425,17 @@ ZombiesPublishSpots()
     out = createuimodel(getglobaluimodel(), "ShieldDraftSpotRole");
     changed = 0;
     line = "";
+    done = [];
     foreach(character in level.draftcharacters)
     {
         data = isdefined(character) ? character.var_d781e2e4 : undefined;
         if(!isdefined(data) || !ZombiesHasRole(character) || !isdefined(data.params) || !isdefined(data.params.scene))
          continue;
         type = data.var_435f68bc.charactertype;
+        // (more players than characters: a second one of a character set its place back and forth, changed every time)
+        if(isdefined(done[type]))
+         continue;
+        done[type] = 1;
         role = ZombiesSceneRole(data.params.scene);
         model = createuimodel(out, "" + type);
         if(getuimodelvalue(model) !== role)
