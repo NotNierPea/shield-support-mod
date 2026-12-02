@@ -1,0 +1,10 @@
+{
+    "name": "shield_key_crawl_out",
+    "gltf": "../weapons/shield_key/key_mp_zm_anims.gltf",
+    "animation": "vm_uplink_ball_crawl_out",
+    "framerate": 30,
+    "loop": false,
+    "additive": true,
+    "bones": "animated",
+    "notifies": []
+}

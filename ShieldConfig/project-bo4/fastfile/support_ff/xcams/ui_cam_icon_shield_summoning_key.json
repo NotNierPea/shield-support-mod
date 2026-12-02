@@ -1,0 +1,67 @@
+{
+    "name": "ui_cam_icon_shield_summoning_key",
+    "hideHud": true,
+    "looping": false,
+    "hideLocalPlayerModel": false,
+    "useFirstPersonPlayerModel": false,
+    "disableNearDof": true,
+    "autoMotionBlur": true,
+    "easeAnimationsOut": false,
+    "frames": 2,
+    "frameRate": 30,
+    "rotationOffsetInv": "-0 -0 -0 1",
+    "offset": "0.0154 -0.0251 0",
+    "rightStickRotateOffset": "0 0 0",
+    "rightStickRotateMaxDegrees": "0 0",
+    "freeCursorParallax": 0,
+    "targetModel": {
+        "name": "tag_weapon",
+        "frames": [
+            {
+                "offset": "0 0 0",
+                "quat": "0 0 0 1"
+            },
+            {
+                "offset": "0 0 0",
+                "quat": "0 0 0 1"
+            }
+        ]
+    },
+    "cameras": [
+        {
+            "name": "cam_icon",
+            "index": 0,
+            "apertureType": 1,
+            "farZ": 118.1102,
+            "unk1c": 1048576000,
+            "frames": [
+                {
+                    "frame": 0,
+                    "origin": "0 19.8941 -0",
+                    "quat": "-0 0 -0.70710677 0.70710677",
+                    "fov": 29.0689,
+                    "focalLength": 27,
+                    "focalDistance": 99.1481,
+                    "fStop": 1.2
+                },
+                {
+                    "frame": 1,
+                    "origin": "0 15.3527 -0",
+                    "quat": "-0 0 -0.70710677 0.70710677",
+                    "fov": 29.0689,
+                    "focalLength": 27,
+                    "focalDistance": 69.8578,
+                    "fStop": 1.2
+                }
+            ]
+        }
+    ],
+    "cameraSwitches": [],
+    "frameNames": {
+        "paintjobpreview": 0,
+        "variantpreview": 1
+    },
+    "notifies": [],
+    "startupNotifies": [],
+    "shutdownNotifies": []
+}

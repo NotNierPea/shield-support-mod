@@ -1,0 +1,205 @@
+{
+    "asset": {
+        "version": "2.0",
+        "generator": "build_sentinel.py"
+    },
+    "scene": 0,
+    "scenes": [
+        {
+            "nodes": [
+                0
+            ]
+        }
+    ],
+    "nodes": [
+        {
+            "name": "mc_earth_icon",
+            "mesh": 0
+        }
+    ],
+    "meshes": [
+        {
+            "name": "sentinel",
+            "primitives": [
+                {
+                    "attributes": {
+                        "POSITION": 0,
+                        "NORMAL": 1,
+                        "TEXCOORD_0": 2
+                    },
+                    "indices": 3,
+                    "material": 0
+                },
+                {
+                    "attributes": {
+                        "POSITION": 0,
+                        "NORMAL": 1,
+                        "TEXCOORD_0": 2
+                    },
+                    "indices": 4,
+                    "material": 1
+                },
+                {
+                    "attributes": {
+                        "POSITION": 0,
+                        "NORMAL": 1,
+                        "TEXCOORD_0": 2
+                    },
+                    "indices": 5,
+                    "material": 2
+                },
+                {
+                    "attributes": {
+                        "POSITION": 0,
+                        "NORMAL": 1,
+                        "TEXCOORD_0": 2
+                    },
+                    "indices": 6,
+                    "material": 3
+                },
+                {
+                    "attributes": {
+                        "POSITION": 0,
+                        "NORMAL": 1,
+                        "TEXCOORD_0": 2
+                    },
+                    "indices": 7,
+                    "material": 4
+                }
+            ]
+        }
+    ],
+    "materials": [
+        {
+            "name": "hash_410b29e62d3bb01d"
+        },
+        {
+            "name": "hash_dd466701c3486a6"
+        },
+        {
+            "name": "hash_6a687a90d48593c4"
+        },
+        {
+            "name": "hash_671d3639ceb8426b"
+        },
+        {
+            "name": "hash_dd465701c3484f3"
+        }
+    ],
+    "buffers": [
+        {
+            "uri": "mc_earth_icon.bin",
+            "byteLength": 1786864
+        }
+    ],
+    "bufferViews": [
+        {
+            "buffer": 0,
+            "byteOffset": 0,
+            "byteLength": 449016,
+            "target": 34962
+        },
+        {
+            "buffer": 0,
+            "byteOffset": 449016,
+            "byteLength": 449016,
+            "target": 34962
+        },
+        {
+            "buffer": 0,
+            "byteOffset": 898032,
+            "byteLength": 299344,
+            "target": 34962
+        },
+        {
+            "buffer": 0,
+            "byteOffset": 1197376,
+            "byteLength": 185016,
+            "target": 34963
+        },
+        {
+            "buffer": 0,
+            "byteOffset": 1382392,
+            "byteLength": 180480,
+            "target": 34963
+        },
+        {
+            "buffer": 0,
+            "byteOffset": 1562872,
+            "byteLength": 9288,
+            "target": 34963
+        },
+        {
+            "buffer": 0,
+            "byteOffset": 1572160,
+            "byteLength": 145176,
+            "target": 34963
+        },
+        {
+            "buffer": 0,
+            "byteOffset": 1717336,
+            "byteLength": 69528,
+            "target": 34963
+        }
+    ],
+    "accessors": [
+        {
+            "bufferView": 0,
+            "componentType": 5126,
+            "count": 37418,
+            "type": "VEC3",
+            "min": [
+                -25.169422149658203,
+                -7.969753265380859,
+                -1.8170448541641235
+            ],
+            "max": [
+                -0.0005436184001155198,
+                7.937811374664307,
+                2.1720168590545654
+            ]
+        },
+        {
+            "bufferView": 1,
+            "componentType": 5126,
+            "count": 37418,
+            "type": "VEC3"
+        },
+        {
+            "bufferView": 2,
+            "componentType": 5126,
+            "count": 37418,
+            "type": "VEC2"
+        },
+        {
+            "bufferView": 3,
+            "componentType": 5125,
+            "count": 46254,
+            "type": "SCALAR"
+        },
+        {
+            "bufferView": 4,
+            "componentType": 5125,
+            "count": 45120,
+            "type": "SCALAR"
+        },
+        {
+            "bufferView": 5,
+            "componentType": 5125,
+            "count": 2322,
+            "type": "SCALAR"
+        },
+        {
+            "bufferView": 6,
+            "componentType": 5125,
+            "count": 36294,
+            "type": "SCALAR"
+        },
+        {
+            "bufferView": 7,
+            "componentType": 5125,
+            "count": 17382,
+            "type": "SCALAR"
+        }
+    ]
+}

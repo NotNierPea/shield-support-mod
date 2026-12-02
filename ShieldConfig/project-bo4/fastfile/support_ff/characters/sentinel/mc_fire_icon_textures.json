@@ -1,0 +1,26 @@
+{
+    "hash_410b29e62d3bb01d": {
+        "colorMap": "C:\\Users\\yesma\\Documents\\GitHub\\BO4 Custom Maps\\Sentinel Artifact (BO4)\\_dump\\variants\\icon_textures\\255828288ff3b6b0.png",
+        "specColorMap": "C:\\Users\\yesma\\Documents\\GitHub\\BO4 Custom Maps\\Sentinel Artifact (BO4)\\_dump\\variants\\icon_textures\\255818288ff39b80.png"
+    },
+    "hash_671d3639ceb8426b": {
+        "colorMap": "C:\\Users\\yesma\\Documents\\GitHub\\BO4 Custom Maps\\Sentinel Artifact (BO4)\\_dump\\variants\\icon_textures\\50e481f5cef704da.png",
+        "specColorMap": "C:\\Users\\yesma\\Documents\\GitHub\\BO4 Custom Maps\\Sentinel Artifact (BO4)\\_dump\\variants\\icon_textures\\50e471f5cef6e9aa.png",
+        "emissiveMap": "C:\\Users\\yesma\\Documents\\GitHub\\BO4 Custom Maps\\Core\\images\\shield_sentinel_mc_fire_handle_e.png"
+    },
+    "hash_6a687a90d48593c4": {
+        "colorMap": "C:\\Users\\yesma\\Documents\\GitHub\\BO4 Custom Maps\\Sentinel Artifact (BO4)\\_dump\\variants\\icon_textures\\5a7273f19fa4758f.png",
+        "specColorMap": "C:\\Users\\yesma\\Documents\\GitHub\\BO4 Custom Maps\\Sentinel Artifact (BO4)\\_dump\\variants\\icon_textures\\5a7263f19fa45a5f.png",
+        "emissiveMap": "C:\\Users\\yesma\\Documents\\GitHub\\BO4 Custom Maps\\Core\\images\\shield_sentinel_mc_fire_gem_e.png"
+    },
+    "hash_dd465701c3484f3": {
+        "colorMap": "C:\\Users\\yesma\\Documents\\GitHub\\BO4 Custom Maps\\Sentinel Artifact (BO4)\\_dump\\variants\\icon_textures\\2daecc60edc9592.png",
+        "specColorMap": "C:\\Users\\yesma\\Documents\\GitHub\\BO4 Custom Maps\\Sentinel Artifact (BO4)\\_dump\\variants\\icon_textures\\2dafcc60edcb0c2.png",
+        "emissiveMap": "C:\\Users\\yesma\\Documents\\GitHub\\BO4 Custom Maps\\Core\\images\\shield_sentinel_mc_fire_metal_02_e.png"
+    },
+    "hash_dd466701c3486a6": {
+        "colorMap": "C:\\Users\\yesma\\Documents\\GitHub\\BO4 Custom Maps\\Sentinel Artifact (BO4)\\_dump\\variants\\icon_textures\\1eba6fc61f2f686b.png",
+        "specColorMap": "C:\\Users\\yesma\\Documents\\GitHub\\BO4 Custom Maps\\Sentinel Artifact (BO4)\\_dump\\variants\\icon_textures\\1eba7fc61f2f839b.png",
+        "emissiveMap": "C:\\Users\\yesma\\Documents\\GitHub\\BO4 Custom Maps\\Core\\images\\shield_sentinel_mc_fire_metal_01_e.png"
+    }
+}

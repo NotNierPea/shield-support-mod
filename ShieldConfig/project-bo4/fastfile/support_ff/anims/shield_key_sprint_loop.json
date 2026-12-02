@@ -1,0 +1,10 @@
+{
+    "name": "shield_key_sprint_loop",
+    "gltf": "../weapons/shield_key/key_mp_anims.gltf",
+    "animation": "shield_key_sprint_loop",
+    "framerate": 30,
+    "loop": true,
+    "additive": true,
+    "bones": "animated",
+    "notifies": []
+}

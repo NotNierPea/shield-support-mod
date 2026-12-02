@@ -1,0 +1,34 @@
+{
+    "itemlist": [
+        {
+            "hash_10406dafcb01f4f3:hash_36f55b2e": 100,
+            "hash_2d119058c1d67cfe:hash_a6762160": "scriptbundle&launcher_standard_t8_item",
+            "hash_4e5c5193029e351e:hash_3f8c08e3": "scriptbundle&ammo_type_rocket_item",
+            "hash_5c8772902039a76d:hash_a0fb9a37": 200,
+            "hash_74770d66bf7310b8:hash_7cdc7c94": -1
+        },
+        {
+            "hash_2d119058c1d67cfe:hash_a6762160": "scriptbundle&special_summoningkey_t8_item",
+            "hash_10406dafcb01f4f3:hash_36f55b2e": 50,
+            "hash_5c8772902039a76d:hash_a0fb9a37": 100,
+            "hash_74770d66bf7310b8:hash_7cdc7c94": -1
+        },
+        {
+            "hash_2d119058c1d67cfe:hash_a6762160": "scriptbundle&melee_sentinel_t8_item",
+            "hash_10406dafcb01f4f3:hash_36f55b2e": 50,
+            "hash_5c8772902039a76d:hash_a0fb9a37": 100,
+            "hash_74770d66bf7310b8:hash_7cdc7c94": -1
+        }
+    ],
+    "hash_10c6cc011716f6f3:hash_3d685b35": 0,
+    "hash_1741259eb7a93e1c:hash_922067c4": "scriptbundle",
+    "hash_19415bb05581ef84:hash_7fb0967b": 200.0,
+    "hash_279439ef7bfa9c2d:hash_c90c8b5c": "itemspawnlist",
+    "hash_2c9ba67d00c8143d:hash_345eba59": 3,
+    "hash_365bb054619477dd:hash_ca330541": 0,
+    "hash_3ddace39cf864a1f:hash_9b009839": -1,
+    "hash_42d149b1b6c12f78:hash_dc7ffbef": 1,
+    "hash_44bcadba8e631b86:hash_c571857e": "shield_guns_launchers_dlc1",
+    "hash_52f6794d847196d7:hash_fde72c94": 100.0,
+    "hash_58f2e6213df3c8d9:hash_dc91e192": 0
+}

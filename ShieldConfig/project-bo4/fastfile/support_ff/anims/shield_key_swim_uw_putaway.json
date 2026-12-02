@@ -1,0 +1,10 @@
+{
+    "name": "shield_key_swim_uw_putaway",
+    "gltf": "../weapons/shield_key/key_mp_zm_anims.gltf",
+    "animation": "vm_uplink_ball_swim_uw_putaway",
+    "framerate": 30,
+    "loop": false,
+    "additive": true,
+    "bones": "animated",
+    "notifies": []
+}

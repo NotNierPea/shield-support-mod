@@ -1,0 +1,22 @@
+{
+    "name": "sentinel_eye_mat",
+    "template": "../templates/material_model.json",
+    "textures": {
+        "aoMap": "#hash_255834288ff3cb14",
+        "normalMap": "#hash_255835288ff3ccc7",
+        "glossMap": "#hash_25582c288ff3bd7c",
+        "colorMap": "#hash_255828288ff3b6b0",
+        "specColorMap": "#hash_255818288ff39b80"
+    },
+    "values": {
+        "colorTint": [
+            1,
+            1,
+            1
+        ],
+        "glossRange": [
+            0,
+            17
+        ]
+    }
+}

@@ -1,0 +1,19 @@
+{
+    "name": "wpn_t8_shield_sentinel_dormant_view",
+    "templateModel": "../templates/xmodel_rigid.json",
+    "templateMesh": "../templates/xmodelmesh_rigid.json",
+    "gltf": "../characters/sentinel/mc_dormant_view.gltf",
+    "skeleton": "../characters/sentinel/mc_dormant_view_skeleton.json",
+    "bone": "tag_weapon",
+    "normals": "obj",
+    "hitboxes": "mesh",
+    "materials": {
+        "sentinel_mc_dormant_410b29e6": "materials/sentinel_mc_dormant_410b29e6_mat.json",
+        "sentinel_mc_dormant_671d3639": "materials/sentinel_mc_dormant_671d3639_mat.json",
+        "sentinel_mc_dormant_6a687a90": "materials/sentinel_mc_dormant_6a687a90_mat.json",
+        "sentinel_mc_dormant_dd465701": "materials/sentinel_mc_dormant_dd465701_mat.json",
+        "sentinel_mc_dormant_dd466701": "materials/sentinel_mc_dormant_dd466701_mat.json"
+    },
+    "collision": "none",
+    "camoUv": true
+}

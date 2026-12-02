@@ -70,14 +70,6 @@ DedicatedEndMatch()
     }
 }
 
-// a dedicated server runs a match's end (final killcam, Best Play) without its frame cap, which sped them up (shield-client dedicated.cpp count_frame)
-DedicatedUncapAtEnd()
-{
-    setDvar(#"shield_dedicated_uncapped", 0);
-    level waittill(#"game_ended");
-    setDvar(#"shield_dedicated_uncapped", 1);
-}
-
 // a dedicated server's bots through a multiplayer match (shield-client dedicated.cpp sets shield_dedicated_bots, also mid-match)
 DedicatedBots()
 {

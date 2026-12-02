@@ -1,0 +1,11 @@
+{
+    "about": "other builds' items in support_elixirs' table (build_elixirs.py keeps them): the Sentinel Artifact (Sentinel Artifact (BO4)/tools/build_sentinel.py), the Summoning Key (Summoning Key (BO4)/tools/build_key_mp.py)",
+    "items": [
+        "unlockables/melee_sentinel_t8.json",
+        "unlockables/special_summoningkey_t8.json"
+    ],
+    "images": [
+        "sentinel_artifact_icon",
+        "summoning_key_icon"
+    ]
+}

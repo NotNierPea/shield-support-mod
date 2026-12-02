@@ -1,0 +1,22 @@
+{
+    "name": "sentinel_mc_awakening_2b0851c6_mat",
+    "template": "../templates/material_model.json",
+    "textures": {
+        "aoMap": "#hash_50e475f5cef6f076",
+        "normalMap": "#hash_50e476f5cef6f229",
+        "glossMap": "#hash_50e47df5cef6fe0e",
+        "colorMap": "#hash_50e481f5cef704da",
+        "specColorMap": "#hash_50e471f5cef6e9aa"
+    },
+    "values": {
+        "colorTint": [
+            1,
+            1,
+            1
+        ],
+        "glossRange": [
+            0,
+            17
+        ]
+    }
+}

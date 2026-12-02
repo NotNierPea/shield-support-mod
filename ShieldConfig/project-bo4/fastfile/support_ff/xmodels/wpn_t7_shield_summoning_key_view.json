@@ -1,0 +1,29 @@
+{
+    "name": "wpn_t7_shield_summoning_key_view",
+    "templateModel": "../templates/xmodel_rigid.json",
+    "templateMesh": "../templates/xmodelmesh_rigid.json",
+    "gltf": "../weapons/summoning_key/key_view.gltf",
+    "materials": {
+        "mtl_p7_zm_zod_summoning_key_shell_inner": "#mc/mtl_p7_zm_zod_summoning_key_shell_inner",
+        "mtl_p7_zm_zod_summoning_key_shell_outer": "#mc/mtl_p7_zm_zod_summoning_key_shell_outer",
+        "mtl_p7_zm_zod_summoning_key_shell_outer_decal_a": "#mc/mtl_p7_zm_zod_summoning_key_shell_outer_decal_a",
+        "mtl_p7_zm_zod_summoning_key_shell_outer_decal_b": "#mc/mtl_p7_zm_zod_summoning_key_shell_outer_decal_b",
+        "mtl_p7_zm_zod_summoning_key_shell_outer_decal_c": "#mc/mtl_p7_zm_zod_summoning_key_shell_outer_decal_c",
+        "mtl_p7_zm_zod_summoning_key_disk": "#mc/mtl_p7_zm_zod_summoning_key_disk",
+        "mtl_p7_zm_zod_summoning_key_01_disk_01": "#mc/mtl_p7_zm_zod_summoning_key_01_disk_01",
+        "mtl_p7_zm_zod_summoning_key_blade": "#mc/mtl_p7_zm_zod_summoning_key_blade",
+        "mtl_p7_zm_zod_summoning_key_01_disk_02": "#mc/mtl_p7_zm_zod_summoning_key_01_disk_02",
+        "mtl_p7_zm_zod_summoning_key_01_disk_03": "#mc/mtl_p7_zm_zod_summoning_key_01_disk_03",
+        "mtl_p7_zm_zod_summoning_key_01_disk_04": "#mc/mtl_p7_zm_zod_summoning_key_01_disk_04",
+        "mtl_p7_zm_zod_summoning_key_01_disk_05": "#mc/mtl_p7_zm_zod_summoning_key_01_disk_05",
+        "mtl_p7_zm_zod_summoning_key_01_disk_06": "#mc/mtl_p7_zm_zod_summoning_key_01_disk_06",
+        "mtl_p7_zm_zod_summoning_key_01_disk_01_glow": "#mc/mtl_p7_zm_zod_summoning_key_01_disk_01_glow",
+        "mtl_p7_zm_zod_summoning_key_01_disk_02_glow": "#mc/mtl_p7_zm_zod_summoning_key_01_disk_02_glow",
+        "mtl_p7_zm_zod_summoning_key_01_disk_03_glow": "#mc/mtl_p7_zm_zod_summoning_key_01_disk_03_glow",
+        "mtl_p7_zm_zod_summoning_key_01_disk_04_glow": "#mc/mtl_p7_zm_zod_summoning_key_01_disk_04_glow",
+        "mtl_p7_zm_zod_summoning_key_01_disk_05_glow": "#mc/mtl_p7_zm_zod_summoning_key_01_disk_05_glow",
+        "mtl_p7_zm_zod_summoning_key_01_disk_06_glow": "#mc/mtl_p7_zm_zod_summoning_key_01_disk_06_glow"
+    },
+    "collision": "none",
+    "camoUv": true
+}

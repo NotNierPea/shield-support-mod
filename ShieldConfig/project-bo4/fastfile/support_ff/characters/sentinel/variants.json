@@ -1,0 +1,75 @@
+{
+    "about": "the Sentinel Artifact's Mastercrafts (build_sentinel_mc.py): build_sentinel.py's weapon() lays them into the variant lists after the base one",
+    "variants": [
+        {
+            "key": "dormant",
+            "name": "shield/sentinel_mc/dormant",
+            "view": "wpn_t8_shield_sentinel_dormant_view",
+            "world": "wpn_t8_shield_sentinel_dormant_world",
+            "image": "shield_sentinel_mc_dormant"
+        },
+        {
+            "key": "awakening",
+            "name": "shield/sentinel_mc/awakening",
+            "view": "wpn_t8_shield_sentinel_awakening_view",
+            "world": "wpn_t8_shield_sentinel_awakening_world",
+            "image": "shield_sentinel_mc_awakening"
+        },
+        {
+            "key": "mind",
+            "name": "shield/sentinel_mc/mind",
+            "view": "wpn_t8_shield_sentinel_mind_view",
+            "world": "wpn_t8_shield_sentinel_mind_world",
+            "image": "shield_sentinel_mc_mind"
+        },
+        {
+            "key": "ix",
+            "name": "shield/sentinel_mc/ix",
+            "view": "wpn_t8_shield_sentinel_ix_view",
+            "world": "wpn_t8_shield_sentinel_ix_world",
+            "image": "shield_sentinel_mc_ix"
+        },
+        {
+            "key": "dotn",
+            "name": "shield/sentinel_mc/dotn",
+            "view": "wpn_t8_shield_sentinel_dotn_view",
+            "world": "wpn_t8_shield_sentinel_dotn_world",
+            "image": "shield_sentinel_mc_dotn"
+        },
+        {
+            "key": "ancient",
+            "name": "shield/sentinel_mc/ancient",
+            "view": "wpn_t8_shield_sentinel_ancient_view",
+            "world": "wpn_t8_shield_sentinel_ancient_world",
+            "image": "shield_sentinel_mc_ancient"
+        },
+        {
+            "key": "earth",
+            "name": "shield/sentinel_mc/earth",
+            "view": "wpn_t8_shield_sentinel_earth_view",
+            "world": "wpn_t8_shield_sentinel_earth_world",
+            "image": "shield_sentinel_mc_earth"
+        },
+        {
+            "key": "water",
+            "name": "shield/sentinel_mc/water",
+            "view": "wpn_t8_shield_sentinel_water_view",
+            "world": "wpn_t8_shield_sentinel_water_world",
+            "image": "shield_sentinel_mc_water"
+        },
+        {
+            "key": "electric",
+            "name": "shield/sentinel_mc/electric",
+            "view": "wpn_t8_shield_sentinel_electric_view",
+            "world": "wpn_t8_shield_sentinel_electric_world",
+            "image": "shield_sentinel_mc_electric"
+        },
+        {
+            "key": "fire",
+            "name": "shield/sentinel_mc/fire",
+            "view": "wpn_t8_shield_sentinel_fire_view",
+            "world": "wpn_t8_shield_sentinel_fire_world",
+            "image": "shield_sentinel_mc_fire"
+        }
+    ]
+}

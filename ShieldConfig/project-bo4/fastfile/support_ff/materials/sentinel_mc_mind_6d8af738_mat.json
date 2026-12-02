@@ -1,0 +1,22 @@
+{
+    "name": "sentinel_mc_mind_6d8af738_mat",
+    "template": "../templates/material_model.json",
+    "textures": {
+        "aoMap": "#hash_5a7277f19fa47c5b",
+        "normalMap": "#hash_5a7276f19fa47aa8",
+        "glossMap": "#hash_5a726ff19fa46ec3",
+        "colorMap": "#hash_f1dc2ecf6f5013cc",
+        "specColorMap": "#hash_5a7263f19fa45a5f"
+    },
+    "values": {
+        "colorTint": [
+            1,
+            1,
+            1
+        ],
+        "glossRange": [
+            0,
+            17
+        ]
+    }
+}

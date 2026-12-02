@@ -88,6 +88,26 @@ local function IsShieldCamoFilter()
 	return DataSources.WeaponOptions.getCurrentFilterItem() == SHIELD_CAMO_FILTER
 end
 
+-- melee weapons of ours with reactive camos: the game hides the Reactive category for weapons that can't get headshots (melee, launchers)
+local ReactiveMelee = { "melee_sentinel_t8" }
+
+if CoD.WeaponOptionsUtility and CoD.WeaponOptionsUtility.WeaponCannotGetHeadshots and not CoD.WeaponOptionsUtility.shieldReactiveMelee then
+	local GameCannotGetHeadshots = CoD.WeaponOptionsUtility.WeaponCannotGetHeadshots
+
+	CoD.WeaponOptionsUtility.shieldReactiveMelee = true
+	CoD.WeaponOptionsUtility.WeaponCannotGetHeadshots = function ( mode, itemIndex )
+		if type( itemIndex ) == "number" and itemIndex > CoD.CACUtility.EmptyItemIndex then
+			local ref = Engine[@"getitemref"]( itemIndex )
+			for _, name in ipairs( ReactiveMelee ) do
+				if ref == name then
+					return false
+				end
+			end
+		end
+		return GameCannotGetHeadshots( mode, itemIndex )
+	end
+end
+
 -- the game's tabs, then ours
 if DataSources.WeaponOptionsGroups and not DataSources.WeaponOptionsGroups.shieldTab then
 	local GamePrepareGroups = DataSources.WeaponOptionsGroups.prepare

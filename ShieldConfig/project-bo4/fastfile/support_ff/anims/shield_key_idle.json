@@ -1,0 +1,10 @@
+{
+    "name": "shield_key_idle",
+    "gltf": "../weapons/shield_key/key_mp_zm_anims.gltf",
+    "animation": "vm_uplink_ball_idle",
+    "framerate": 30,
+    "loop": true,
+    "additive": true,
+    "bones": "animated",
+    "notifies": []
+}

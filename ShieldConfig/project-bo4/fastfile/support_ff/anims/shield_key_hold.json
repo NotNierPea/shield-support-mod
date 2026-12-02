@@ -1,0 +1,10 @@
+{
+    "name": "shield_key_hold",
+    "gltf": "../weapons/shield_key/key_mp_anims.gltf",
+    "animation": "shield_key_hold",
+    "framerate": 30,
+    "loop": false,
+    "additive": true,
+    "bones": "animated",
+    "notifies": []
+}

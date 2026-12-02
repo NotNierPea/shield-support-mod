@@ -1,0 +1,10 @@
+{
+    "name": "shield_key_melee_in",
+    "gltf": "../weapons/shield_key/key_mp_anims.gltf",
+    "animation": "shield_key_melee_in",
+    "framerate": 30,
+    "loop": false,
+    "additive": true,
+    "bones": "animated",
+    "notifies": []
+}

@@ -1,0 +1,43 @@
+{
+    "name": "wpn_t8_shield_sentinel_ancient_world",
+    "templateModel": "../templates/xmodel_rigid.json",
+    "templateMesh": "../templates/xmodelmesh_rigid.json",
+    "gltf": "../characters/sentinel/mc_ancient_world_lod0.gltf",
+    "skeleton": "../characters/sentinel/mc_ancient_world_skeleton.json",
+    "bone": "tag_weapon",
+    "normals": "obj",
+    "hitboxes": "mesh",
+    "materials": {
+        "hash_4ac809e24a30c4b1": "#hash_4ac809e24a30c4b1",
+        "sentinel_mc_ancient_55dae935": "materials/sentinel_mc_ancient_55dae935_mat.json",
+        "sentinel_mc_ancient_5cd0d3ae": "materials/sentinel_mc_ancient_5cd0d3ae_mat.json",
+        "sentinel_mc_ancient_7e1d9331": "materials/sentinel_mc_ancient_7e1d9331_mat.json",
+        "sentinel_mc_ancient_7e1d9631": "materials/sentinel_mc_ancient_7e1d9631_mat.json",
+        "sentinel_mc_ancient_55dae935_glow": "materials/sentinel_mc_ancient_55dae935_glow_mat.json"
+    },
+    "collision": "none",
+    "camoUv": true,
+    "lods": [
+        {
+            "gltf": "../characters/sentinel/mc_ancient_world_lod1.gltf"
+        },
+        {
+            "gltf": "../characters/sentinel/mc_ancient_world_lod2.gltf"
+        },
+        {
+            "gltf": "../characters/sentinel/mc_ancient_world_lod3.gltf"
+        },
+        {
+            "gltf": "../characters/sentinel/mc_ancient_world_lod4.gltf"
+        },
+        {
+            "gltf": "../characters/sentinel/mc_ancient_world_lod5.gltf"
+        },
+        {
+            "gltf": "../characters/sentinel/mc_ancient_world_lod6.gltf"
+        },
+        {
+            "gltf": "../characters/sentinel/mc_ancient_world_lod7.gltf"
+        }
+    ]
+}

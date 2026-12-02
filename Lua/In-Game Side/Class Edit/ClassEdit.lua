@@ -242,6 +242,39 @@ local function LoadShieldCamos()
 	end
 end
 
+-- weapons with no stats row (ours: the Sentinel Artifact) have no weapon level or prestige: as the frontend's ProgressionFixes
+local function GuardWeaponStats()
+	local cac = CoD.CACUtility
+	if not cac or not cac.GetWeaponPLevel or cac.ShieldStatsGuard then
+		return
+	end
+	local function HasWeaponStats( controller, itemIndex )
+		local stats = CoD.PlayerStatsUtility and CoD.PlayerStatsUtility.GetStorageBufferForPlayer( controller )
+		if not stats or type( itemIndex ) ~= "number" or itemIndex <= cac.EmptyItemIndex then
+			return true
+		end
+		local ref = Engine[@"hash_7B98952F69D937F9"]( itemIndex )
+		return ref ~= nil and ref ~= @"hash_0" and stats.ranked_item_stats[ref] ~= nil
+	end
+	local GamePLevel = cac.GetWeaponPLevel
+	cac.GetWeaponPLevel = function ( controller, itemIndex )
+		if not HasWeaponStats( controller, itemIndex ) then
+			return 0
+		end
+		return GamePLevel( controller, itemIndex )
+	end
+	local GameLevelMax = cac.IsWeaponLevelMax
+	if GameLevelMax then
+		cac.IsWeaponLevelMax = function ( controller, itemIndex, mode )
+			if not HasWeaponStats( controller, itemIndex ) then
+				return false
+			end
+			return GameLevelMax( controller, itemIndex, mode )
+		end
+	end
+	cac.ShieldStatsGuard = true
+end
+
 local EditorLoaded = false
 
 local function LoadEditor()
@@ -259,6 +292,7 @@ local function LoadEditor()
 	end
 
 	LoadShieldCamos()
+	GuardWeaponStats()
 
 	EditorLoaded = true
 	return true

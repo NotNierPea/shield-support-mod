@@ -1,0 +1,487 @@
+{
+    "name": "ui_cam_cac_shield_summoning_key",
+    "hideHud": true,
+    "looping": false,
+    "hideLocalPlayerModel": false,
+    "useFirstPersonPlayerModel": false,
+    "disableNearDof": true,
+    "autoMotionBlur": true,
+    "easeAnimationsOut": true,
+    "frames": 32,
+    "frameRate": 30,
+    "rotationOffsetInv": "-0 -0 -0 1",
+    "offset": "0.0154 -0.0251 0",
+    "rightStickRotateOffset": "0 0 0",
+    "rightStickRotateMaxDegrees": "30 60",
+    "freeCursorParallax": 0,
+    "targetModel": {
+        "name": "tag_weapon",
+        "frames": [
+            {
+                "offset": "0 0 0",
+                "quat": "0 0 0 1"
+            },
+            {
+                "offset": "0 0 0",
+                "quat": "0 0 0 1"
+            },
+            {
+                "offset": "0 0 0",
+                "quat": "0 0 0 1"
+            },
+            {
+                "offset": "0 0 0",
+                "quat": "0 0 0 1"
+            },
+            {
+                "offset": "0 0 0",
+                "quat": "0 0 0 1"
+            },
+            {
+                "offset": "0 0 0",
+                "quat": "0 0 0 1"
+            },
+            {
+                "offset": "0 0 0",
+                "quat": "0 0 0 1"
+            },
+            {
+                "offset": "0 0 0",
+                "quat": "0 0 0 1"
+            },
+            {
+                "offset": "0 0 0",
+                "quat": "0 0 0 1"
+            },
+            {
+                "offset": "0 0 0",
+                "quat": "0 0 0 1"
+            },
+            {
+                "offset": "0 0 0",
+                "quat": "0 0 0 1"
+            },
+            {
+                "offset": "0 0 0",
+                "quat": "0 0 0 1"
+            },
+            {
+                "offset": "0 0 0",
+                "quat": "0 0 0 1"
+            },
+            {
+                "offset": "0 0 0",
+                "quat": "0 0 0 1"
+            },
+            {
+                "offset": "0 0 0",
+                "quat": "0 0 0 1"
+            },
+            {
+                "offset": "0 0 0",
+                "quat": "0 0 0 1"
+            },
+            {
+                "offset": "0 0 0",
+                "quat": "0 0 0 1"
+            },
+            {
+                "offset": "0 0 0",
+                "quat": "0 0 0 1"
+            },
+            {
+                "offset": "0 0 0",
+                "quat": "0 0 0 1"
+            },
+            {
+                "offset": "0 0 0",
+                "quat": "0 0 0 1"
+            },
+            {
+                "offset": "0 0 0",
+                "quat": "0 0 0 1"
+            },
+            {
+                "offset": "0 0 0",
+                "quat": "0 0 0 1"
+            },
+            {
+                "offset": "0 0 0",
+                "quat": "0 0 0 1"
+            },
+            {
+                "offset": "0 0 0",
+                "quat": "0 0 0 1"
+            },
+            {
+                "offset": "0 0 0",
+                "quat": "0 0 0 1"
+            },
+            {
+                "offset": "0 0 0",
+                "quat": "0 0 0 1"
+            },
+            {
+                "offset": "0 0 0",
+                "quat": "0 0 0 1"
+            },
+            {
+                "offset": "0 0 0",
+                "quat": "0 0 0 1"
+            },
+            {
+                "offset": "0 0 0",
+                "quat": "0 0 0 1"
+            },
+            {
+                "offset": "0 0 0",
+                "quat": "0 0 0 1"
+            },
+            {
+                "offset": "0 0 0",
+                "quat": "0 0 0 1"
+            },
+            {
+                "offset": "0 0 0",
+                "quat": "0 0 0 1"
+            }
+        ]
+    },
+    "cameras": [
+        {
+            "name": "cam_cac",
+            "index": 0,
+            "apertureType": 1,
+            "farZ": 3937.0078,
+            "unk1c": 1048576000,
+            "frames": [
+                {
+                    "frame": 0,
+                    "origin": "0 91.7774 -6.6343",
+                    "quat": "0 0 -0.70710677 0.70710677",
+                    "fov": 24.6782,
+                    "focalLength": 32,
+                    "focalDistance": 120.3238,
+                    "fStop": 1.2
+                },
+                {
+                    "frame": 1,
+                    "origin": "0 91.7774 -6.6343",
+                    "quat": "0 0 -0.70710677 0.70710677",
+                    "fov": 24.6782,
+                    "focalLength": 32,
+                    "focalDistance": 120.3238,
+                    "fStop": 1.2
+                },
+                {
+                    "frame": 2,
+                    "origin": "0 91.7774 -6.6343",
+                    "quat": "0 0 -0.70710677 0.70710677",
+                    "fov": 24.6782,
+                    "focalLength": 32,
+                    "focalDistance": 120.3238,
+                    "fStop": 1.2
+                },
+                {
+                    "frame": 3,
+                    "origin": "0 91.7774 -6.6343",
+                    "quat": "0 0 -0.70710677 0.70710677",
+                    "fov": 24.6782,
+                    "focalLength": 32,
+                    "focalDistance": 120.3238,
+                    "fStop": 1.2
+                },
+                {
+                    "frame": 4,
+                    "origin": "0 91.7774 -6.6343",
+                    "quat": "0 0 -0.70710677 0.70710677",
+                    "fov": 24.6782,
+                    "focalLength": 32,
+                    "focalDistance": 120.3238,
+                    "fStop": 1.2
+                },
+                {
+                    "frame": 5,
+                    "origin": "0 91.7774 -6.6343",
+                    "quat": "0 0 -0.70710677 0.70710677",
+                    "fov": 24.6782,
+                    "focalLength": 32,
+                    "focalDistance": 120.3238,
+                    "fStop": 1.2
+                },
+                {
+                    "frame": 6,
+                    "origin": "0 91.7774 -6.6343",
+                    "quat": "0 0 -0.70710677 0.70710677",
+                    "fov": 24.6782,
+                    "focalLength": 32,
+                    "focalDistance": 120.3238,
+                    "fStop": 1.2
+                },
+                {
+                    "frame": 7,
+                    "origin": "0 91.7774 -6.6343",
+                    "quat": "0 0 -0.70710677 0.70710677",
+                    "fov": 24.6782,
+                    "focalLength": 32,
+                    "focalDistance": 120.3238,
+                    "fStop": 1.2
+                },
+                {
+                    "frame": 8,
+                    "origin": "0 91.7774 -6.6343",
+                    "quat": "0 0 -0.70710677 0.70710677",
+                    "fov": 24.6782,
+                    "focalLength": 32,
+                    "focalDistance": 120.3238,
+                    "fStop": 1.2
+                },
+                {
+                    "frame": 9,
+                    "origin": "0 91.7774 -6.6343",
+                    "quat": "0 0 -0.70710677 0.70710677",
+                    "fov": 24.6782,
+                    "focalLength": 32,
+                    "focalDistance": 120.3238,
+                    "fStop": 1.2
+                },
+                {
+                    "frame": 10,
+                    "origin": "0 91.7774 -6.6343",
+                    "quat": "0 0 -0.70710677 0.70710677",
+                    "fov": 24.6782,
+                    "focalLength": 32,
+                    "focalDistance": 120.3238,
+                    "fStop": 1.2
+                },
+                {
+                    "frame": 11,
+                    "origin": "0 91.7774 -6.6343",
+                    "quat": "0 0 -0.70710677 0.70710677",
+                    "fov": 24.6782,
+                    "focalLength": 32,
+                    "focalDistance": 120.3238,
+                    "fStop": 1.2
+                },
+                {
+                    "frame": 12,
+                    "origin": "0 91.7774 -6.6343",
+                    "quat": "0 0 -0.70710677 0.70710677",
+                    "fov": 24.6782,
+                    "focalLength": 32,
+                    "focalDistance": 120.3238,
+                    "fStop": 1.2
+                },
+                {
+                    "frame": 13,
+                    "origin": "0 91.7774 -6.6343",
+                    "quat": "0 0 -0.70710677 0.70710677",
+                    "fov": 24.6782,
+                    "focalLength": 32,
+                    "focalDistance": 120.3238,
+                    "fStop": 1.2
+                },
+                {
+                    "frame": 14,
+                    "origin": "0 91.7774 -6.6343",
+                    "quat": "0 0 -0.70710677 0.70710677",
+                    "fov": 24.6782,
+                    "focalLength": 32,
+                    "focalDistance": 120.3238,
+                    "fStop": 1.2
+                },
+                {
+                    "frame": 15,
+                    "origin": "0 91.7774 -6.6343",
+                    "quat": "0 0 -0.70710677 0.70710677",
+                    "fov": 24.6782,
+                    "focalLength": 32,
+                    "focalDistance": 120.3238,
+                    "fStop": 1.2
+                },
+                {
+                    "frame": 16,
+                    "origin": "0 91.7774 -6.6343",
+                    "quat": "0 0 -0.70710677 0.70710677",
+                    "fov": 24.6782,
+                    "focalLength": 32,
+                    "focalDistance": 120.3238,
+                    "fStop": 1.2
+                },
+                {
+                    "frame": 17,
+                    "origin": "0 91.7774 -6.6343",
+                    "quat": "0 0 -0.70710677 0.70710677",
+                    "fov": 24.6782,
+                    "focalLength": 32,
+                    "focalDistance": 120.3238,
+                    "fStop": 1.2
+                },
+                {
+                    "frame": 18,
+                    "origin": "0 91.7774 -6.6343",
+                    "quat": "0 0 -0.70710677 0.70710677",
+                    "fov": 24.6782,
+                    "focalLength": 32,
+                    "focalDistance": 120.3238,
+                    "fStop": 1.2
+                },
+                {
+                    "frame": 19,
+                    "origin": "0 91.7774 -6.6343",
+                    "quat": "0 0 -0.70710677 0.70710677",
+                    "fov": 24.6782,
+                    "focalLength": 32,
+                    "focalDistance": 120.3238,
+                    "fStop": 1.2
+                },
+                {
+                    "frame": 20,
+                    "origin": "0 91.7774 -6.6343",
+                    "quat": "0 0 -0.70710677 0.70710677",
+                    "fov": 24.6782,
+                    "focalLength": 32,
+                    "focalDistance": 120.3238,
+                    "fStop": 1.2
+                },
+                {
+                    "frame": 21,
+                    "origin": "0 91.7774 -6.6343",
+                    "quat": "0 0 -0.70710677 0.70710677",
+                    "fov": 24.6782,
+                    "focalLength": 32,
+                    "focalDistance": 120.3238,
+                    "fStop": 1.2
+                },
+                {
+                    "frame": 22,
+                    "origin": "0 91.7774 -6.6343",
+                    "quat": "0 0 -0.70710677 0.70710677",
+                    "fov": 24.6782,
+                    "focalLength": 32,
+                    "focalDistance": 120.3238,
+                    "fStop": 1.2
+                },
+                {
+                    "frame": 23,
+                    "origin": "0 91.7774 -6.6343",
+                    "quat": "0 0 -0.70710677 0.70710677",
+                    "fov": 24.6782,
+                    "focalLength": 32,
+                    "focalDistance": 120.3238,
+                    "fStop": 1.2
+                },
+                {
+                    "frame": 24,
+                    "origin": "0 91.7774 -6.6343",
+                    "quat": "0 0 -0.70710677 0.70710677",
+                    "fov": 24.6782,
+                    "focalLength": 32,
+                    "focalDistance": 120.3238,
+                    "fStop": 1.2
+                },
+                {
+                    "frame": 25,
+                    "origin": "0 91.7774 -6.6343",
+                    "quat": "0 0 -0.70710677 0.70710677",
+                    "fov": 24.6782,
+                    "focalLength": 32,
+                    "focalDistance": 120.3238,
+                    "fStop": 1.2
+                },
+                {
+                    "frame": 26,
+                    "origin": "0 91.7774 -6.6343",
+                    "quat": "0 0 -0.70710677 0.70710677",
+                    "fov": 24.6782,
+                    "focalLength": 32,
+                    "focalDistance": 120.3238,
+                    "fStop": 1.2
+                },
+                {
+                    "frame": 27,
+                    "origin": "0 91.7774 -6.6343",
+                    "quat": "0 0 -0.70710677 0.70710677",
+                    "fov": 24.6782,
+                    "focalLength": 32,
+                    "focalDistance": 120.3238,
+                    "fStop": 1.2
+                },
+                {
+                    "frame": 28,
+                    "origin": "0 91.7774 -6.6343",
+                    "quat": "0 0 -0.70710677 0.70710677",
+                    "fov": 24.6782,
+                    "focalLength": 32,
+                    "focalDistance": 120.3238,
+                    "fStop": 1.2
+                },
+                {
+                    "frame": 29,
+                    "origin": "0 91.7774 -6.6343",
+                    "quat": "0 0 -0.70710677 0.70710677",
+                    "fov": 24.6782,
+                    "focalLength": 32,
+                    "focalDistance": 120.3238,
+                    "fStop": 1.2
+                },
+                {
+                    "frame": 30,
+                    "origin": "0 91.7774 -6.6343",
+                    "quat": "0 0 -0.70710677 0.70710677",
+                    "fov": 24.6782,
+                    "focalLength": 32,
+                    "focalDistance": 120.3238,
+                    "fStop": 1.2
+                },
+                {
+                    "frame": 31,
+                    "origin": "0 91.7774 -6.6343",
+                    "quat": "0 0 -0.70710677 0.70710677",
+                    "fov": 24.6782,
+                    "focalLength": 32,
+                    "focalDistance": 120.3238,
+                    "fStop": 1.2
+                }
+            ]
+        }
+    ],
+    "cameraSwitches": [],
+    "frameNames": {
+        "select01": 0,
+        "attach": 1,
+        "select_suppressor": 2,
+        "select_extbarrel_suppressor": 3,
+        "damage": 4,
+        "extbarrel": 5,
+        "extclip": 6,
+        "fastreload": 7,
+        "fmj": 8,
+        "grip": 9,
+        "tracerless": 10,
+        "quickdraw": 11,
+        "rf": 12,
+        "stalker": 13,
+        "steadyaim": 14,
+        "suppressed": 15,
+        "acog": 16,
+        "reflex": 17,
+        "ir": 18,
+        "dualoptic": 19,
+        "holo": 20,
+        "reddot": 21,
+        "left": 22,
+        "top": 23,
+        "right": 24,
+        "gunsmith01": 25,
+        "gunsmith_extbarrel": 26,
+        "gunsmith_suppressor": 27,
+        "gunsmith_extbarrel_suppressor": 28,
+        "paintshop_preview_left": 29,
+        "paintshop_preview_top": 30,
+        "paintshop_preview_right": 31
+    },
+    "notifies": [],
+    "startupNotifies": [],
+    "shutdownNotifies": []
+}

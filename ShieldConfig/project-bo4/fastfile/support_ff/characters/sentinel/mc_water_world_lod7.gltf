@@ -1,0 +1,323 @@
+{
+    "asset": {
+        "version": "2.0",
+        "generator": "build_sentinel.py"
+    },
+    "scene": 0,
+    "scenes": [
+        {
+            "nodes": [
+                0
+            ]
+        }
+    ],
+    "nodes": [
+        {
+            "name": "mc_water_world_lod7",
+            "mesh": 0
+        }
+    ],
+    "meshes": [
+        {
+            "name": "sentinel",
+            "primitives": [
+                {
+                    "attributes": {
+                        "POSITION": 0,
+                        "NORMAL": 1,
+                        "TEXCOORD_0": 2
+                    },
+                    "indices": 4,
+                    "material": 0
+                },
+                {
+                    "attributes": {
+                        "POSITION": 0,
+                        "NORMAL": 1,
+                        "TEXCOORD_0": 2
+                    },
+                    "indices": 5,
+                    "material": 1
+                },
+                {
+                    "attributes": {
+                        "POSITION": 0,
+                        "NORMAL": 1,
+                        "TEXCOORD_0": 2
+                    },
+                    "indices": 6,
+                    "material": 2
+                },
+                {
+                    "attributes": {
+                        "POSITION": 0,
+                        "NORMAL": 1,
+                        "TEXCOORD_0": 2
+                    },
+                    "indices": 7,
+                    "material": 3
+                },
+                {
+                    "attributes": {
+                        "POSITION": 0,
+                        "NORMAL": 1,
+                        "TEXCOORD_0": 2
+                    },
+                    "indices": 8,
+                    "material": 4
+                },
+                {
+                    "attributes": {
+                        "POSITION": 3,
+                        "NORMAL": 1,
+                        "TEXCOORD_0": 2
+                    },
+                    "indices": 9,
+                    "material": 5
+                },
+                {
+                    "attributes": {
+                        "POSITION": 3,
+                        "NORMAL": 1,
+                        "TEXCOORD_0": 2
+                    },
+                    "indices": 10,
+                    "material": 6
+                },
+                {
+                    "attributes": {
+                        "POSITION": 3,
+                        "NORMAL": 1,
+                        "TEXCOORD_0": 2
+                    },
+                    "indices": 11,
+                    "material": 7
+                },
+                {
+                    "attributes": {
+                        "POSITION": 3,
+                        "NORMAL": 1,
+                        "TEXCOORD_0": 2
+                    },
+                    "indices": 12,
+                    "material": 8
+                }
+            ]
+        }
+    ],
+    "materials": [
+        {
+            "name": "sentinel_eye"
+        },
+        {
+            "name": "sentinel_metal_01"
+        },
+        {
+            "name": "sentinel_gem"
+        },
+        {
+            "name": "sentinel_handle"
+        },
+        {
+            "name": "sentinel_metal_02"
+        },
+        {
+            "name": "sentinel_mc_water_metal_01"
+        },
+        {
+            "name": "sentinel_mc_water_gem"
+        },
+        {
+            "name": "sentinel_mc_water_handle"
+        },
+        {
+            "name": "sentinel_mc_water_metal_02"
+        }
+    ],
+    "buffers": [
+        {
+            "uri": "mc_water_world_lod7.bin",
+            "byteLength": 135068
+        }
+    ],
+    "bufferViews": [
+        {
+            "buffer": 0,
+            "byteOffset": 0,
+            "byteLength": 27300,
+            "target": 34962
+        },
+        {
+            "buffer": 0,
+            "byteOffset": 27300,
+            "byteLength": 27300,
+            "target": 34962
+        },
+        {
+            "buffer": 0,
+            "byteOffset": 54600,
+            "byteLength": 18200,
+            "target": 34962
+        },
+        {
+            "buffer": 0,
+            "byteOffset": 72800,
+            "byteLength": 27300,
+            "target": 34962
+        },
+        {
+            "buffer": 0,
+            "byteOffset": 100100,
+            "byteLength": 360,
+            "target": 34963
+        },
+        {
+            "buffer": 0,
+            "byteOffset": 100460,
+            "byteLength": 7212,
+            "target": 34963
+        },
+        {
+            "buffer": 0,
+            "byteOffset": 107672,
+            "byteLength": 360,
+            "target": 34963
+        },
+        {
+            "buffer": 0,
+            "byteOffset": 108032,
+            "byteLength": 4908,
+            "target": 34963
+        },
+        {
+            "buffer": 0,
+            "byteOffset": 112940,
+            "byteLength": 4824,
+            "target": 34963
+        },
+        {
+            "buffer": 0,
+            "byteOffset": 117764,
+            "byteLength": 7212,
+            "target": 34963
+        },
+        {
+            "buffer": 0,
+            "byteOffset": 124976,
+            "byteLength": 360,
+            "target": 34963
+        },
+        {
+            "buffer": 0,
+            "byteOffset": 125336,
+            "byteLength": 4908,
+            "target": 34963
+        },
+        {
+            "buffer": 0,
+            "byteOffset": 130244,
+            "byteLength": 4824,
+            "target": 34963
+        }
+    ],
+    "accessors": [
+        {
+            "bufferView": 0,
+            "componentType": 5126,
+            "count": 2275,
+            "type": "VEC3",
+            "min": [
+                -9.664690971374512,
+                -4.570539951324463,
+                -1.5381975173950195
+            ],
+            "max": [
+                5.116283893585205,
+                13.775128364562988,
+                1.626080870628357
+            ]
+        },
+        {
+            "bufferView": 1,
+            "componentType": 5126,
+            "count": 2275,
+            "type": "VEC3"
+        },
+        {
+            "bufferView": 2,
+            "componentType": 5126,
+            "count": 2275,
+            "type": "VEC2"
+        },
+        {
+            "bufferView": 3,
+            "componentType": 5126,
+            "count": 2275,
+            "type": "VEC3",
+            "min": [
+                -9.687949180603027,
+                -4.600380897521973,
+                -1.567678689956665
+            ],
+            "max": [
+                5.1462483406066895,
+                13.797748565673828,
+                1.6555582284927368
+            ]
+        },
+        {
+            "bufferView": 4,
+            "componentType": 5125,
+            "count": 90,
+            "type": "SCALAR"
+        },
+        {
+            "bufferView": 5,
+            "componentType": 5125,
+            "count": 1803,
+            "type": "SCALAR"
+        },
+        {
+            "bufferView": 6,
+            "componentType": 5125,
+            "count": 90,
+            "type": "SCALAR"
+        },
+        {
+            "bufferView": 7,
+            "componentType": 5125,
+            "count": 1227,
+            "type": "SCALAR"
+        },
+        {
+            "bufferView": 8,
+            "componentType": 5125,
+            "count": 1206,
+            "type": "SCALAR"
+        },
+        {
+            "bufferView": 9,
+            "componentType": 5125,
+            "count": 1803,
+            "type": "SCALAR"
+        },
+        {
+            "bufferView": 10,
+            "componentType": 5125,
+            "count": 90,
+            "type": "SCALAR"
+        },
+        {
+            "bufferView": 11,
+            "componentType": 5125,
+            "count": 1227,
+            "type": "SCALAR"
+        },
+        {
+            "bufferView": 12,
+            "componentType": 5125,
+            "count": 1206,
+            "type": "SCALAR"
+        }
+    ]
+}

@@ -1,0 +1,20 @@
+{
+    "textures": {
+        "colorMap": "shield_sentinel_mc_fire_metal_02_e.png,resident",
+        "emissiveMap": "shield_sentinel_mc_fire_metal_02_e.png,resident"
+    },
+    "values": {
+        "colorTint": [
+            0.03,
+            0.03,
+            0.03
+        ],
+        "emissiveTint1": [
+            0.03,
+            0.03,
+            0.03
+        ]
+    },
+    "name": "sentinel_mc_fire_metal_02_view_mat",
+    "template": "../templates/sentinel_glow_view.json"
+}

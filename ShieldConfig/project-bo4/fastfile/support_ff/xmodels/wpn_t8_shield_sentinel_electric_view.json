@@ -1,0 +1,23 @@
+{
+    "name": "wpn_t8_shield_sentinel_electric_view",
+    "templateModel": "../templates/xmodel_rigid.json",
+    "templateMesh": "../templates/xmodelmesh_rigid.json",
+    "gltf": "../characters/sentinel/mc_electric_view.gltf",
+    "skeleton": "../characters/sentinel/view_skeleton.json",
+    "bone": "tag_weapon",
+    "normals": "obj",
+    "hitboxes": "mesh",
+    "materials": {
+        "sentinel_eye": "materials/sentinel_eye_mat.json",
+        "sentinel_metal_01": "materials/sentinel_metal_01_mat.json",
+        "sentinel_gem": "materials/sentinel_gem_mat.json",
+        "sentinel_handle": "materials/sentinel_handle_mat.json",
+        "sentinel_metal_02": "materials/sentinel_metal_02_mat.json",
+        "sentinel_mc_electric_gem_view": "materials/sentinel_mc_electric_gem_view_mat.json",
+        "sentinel_mc_electric_handle_view": "materials/sentinel_mc_electric_handle_view_mat.json",
+        "sentinel_mc_electric_metal_01_view": "materials/sentinel_mc_electric_metal_01_view_mat.json",
+        "sentinel_mc_electric_metal_02_view": "materials/sentinel_mc_electric_metal_02_view_mat.json"
+    },
+    "collision": "none",
+    "camoUv": true
+}

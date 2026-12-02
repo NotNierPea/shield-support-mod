@@ -1,0 +1,20 @@
+{
+    "textures": {
+        "colorMap": "#hash_7e35ae3ffbb867a",
+        "emissiveMap": "#hash_7e35ae3ffbb867a"
+    },
+    "values": {
+        "colorTint": [
+            0.03,
+            0.03,
+            0.03
+        ],
+        "emissiveTint1": [
+            0.03,
+            0.03,
+            0.03
+        ]
+    },
+    "name": "sentinel_mc_dotn_448d093f_glow_view_mat",
+    "template": "../templates/sentinel_glow_view.json"
+}

@@ -1,0 +1,22 @@
+{
+    "name": "sentinel_mc_dotn_1fb60cf6_mat",
+    "template": "../templates/material_model.json",
+    "textures": {
+        "aoMap": "#hash_1c72809c512c0b91",
+        "normalMap": "#hash_1c727f9c512c09de",
+        "glossMap": "#hash_1c72789c512bfdf9",
+        "colorMap": "#hash_1c727c9c512c04c5",
+        "specColorMap": "#hash_3a25f0f0aa6b2a26"
+    },
+    "values": {
+        "colorTint": [
+            1,
+            1,
+            1
+        ],
+        "glossRange": [
+            0,
+            17
+        ]
+    }
+}

@@ -1,0 +1,20 @@
+{
+    "textures": {
+        "colorMap": "shield_sentinel_mc_dotn_sym_3f84728c_e.png,resident",
+        "emissiveMap": "shield_sentinel_mc_dotn_sym_3f84728c_e.png,resident"
+    },
+    "values": {
+        "colorTint": [
+            0.15,
+            0.18,
+            0.18
+        ],
+        "emissiveTint1": [
+            0.15,
+            0.18,
+            0.18
+        ]
+    },
+    "name": "sentinel_mc_dotn_3f84728c_glow_view_mat",
+    "template": "../templates/sentinel_glow_view.json"
+}

@@ -1,0 +1,347 @@
+{
+    "asset": {
+        "version": "2.0",
+        "generator": "build_sentinel.py"
+    },
+    "scene": 0,
+    "scenes": [
+        {
+            "nodes": [
+                0
+            ]
+        }
+    ],
+    "nodes": [
+        {
+            "name": "mc_awakening_world_lod7",
+            "mesh": 0
+        }
+    ],
+    "meshes": [
+        {
+            "name": "sentinel",
+            "primitives": [
+                {
+                    "attributes": {
+                        "POSITION": 0,
+                        "NORMAL": 1,
+                        "TEXCOORD_0": 2
+                    },
+                    "indices": 4,
+                    "material": 0
+                },
+                {
+                    "attributes": {
+                        "POSITION": 0,
+                        "NORMAL": 1,
+                        "TEXCOORD_0": 2
+                    },
+                    "indices": 5,
+                    "material": 1
+                },
+                {
+                    "attributes": {
+                        "POSITION": 0,
+                        "NORMAL": 1,
+                        "TEXCOORD_0": 2
+                    },
+                    "indices": 6,
+                    "material": 2
+                },
+                {
+                    "attributes": {
+                        "POSITION": 0,
+                        "NORMAL": 1,
+                        "TEXCOORD_0": 2
+                    },
+                    "indices": 7,
+                    "material": 3
+                },
+                {
+                    "attributes": {
+                        "POSITION": 0,
+                        "NORMAL": 1,
+                        "TEXCOORD_0": 2
+                    },
+                    "indices": 8,
+                    "material": 4
+                },
+                {
+                    "attributes": {
+                        "POSITION": 3,
+                        "NORMAL": 1,
+                        "TEXCOORD_0": 2
+                    },
+                    "indices": 9,
+                    "material": 5
+                },
+                {
+                    "attributes": {
+                        "POSITION": 3,
+                        "NORMAL": 1,
+                        "TEXCOORD_0": 2
+                    },
+                    "indices": 10,
+                    "material": 6
+                },
+                {
+                    "attributes": {
+                        "POSITION": 3,
+                        "NORMAL": 1,
+                        "TEXCOORD_0": 2
+                    },
+                    "indices": 11,
+                    "material": 7
+                },
+                {
+                    "attributes": {
+                        "POSITION": 3,
+                        "NORMAL": 1,
+                        "TEXCOORD_0": 2
+                    },
+                    "indices": 12,
+                    "material": 8
+                },
+                {
+                    "attributes": {
+                        "POSITION": 3,
+                        "NORMAL": 1,
+                        "TEXCOORD_0": 2
+                    },
+                    "indices": 13,
+                    "material": 9
+                }
+            ]
+        }
+    ],
+    "materials": [
+        {
+            "name": "sentinel_mc_awakening_6603fced"
+        },
+        {
+            "name": "sentinel_mc_awakening_69d2e320"
+        },
+        {
+            "name": "sentinel_mc_awakening_5fb5dac6"
+        },
+        {
+            "name": "sentinel_mc_awakening_2b0851c6"
+        },
+        {
+            "name": "sentinel_mc_awakening_9f4c715a"
+        },
+        {
+            "name": "sentinel_mc_awakening_6603fced_glow"
+        },
+        {
+            "name": "sentinel_mc_awakening_69d2e320_glow"
+        },
+        {
+            "name": "sentinel_mc_awakening_5fb5dac6_glow"
+        },
+        {
+            "name": "sentinel_mc_awakening_2b0851c6_glow"
+        },
+        {
+            "name": "sentinel_mc_awakening_9f4c715a_glow"
+        }
+    ],
+    "buffers": [
+        {
+            "uri": "mc_awakening_world_lod7.bin",
+            "byteLength": 135428
+        }
+    ],
+    "bufferViews": [
+        {
+            "buffer": 0,
+            "byteOffset": 0,
+            "byteLength": 27300,
+            "target": 34962
+        },
+        {
+            "buffer": 0,
+            "byteOffset": 27300,
+            "byteLength": 27300,
+            "target": 34962
+        },
+        {
+            "buffer": 0,
+            "byteOffset": 54600,
+            "byteLength": 18200,
+            "target": 34962
+        },
+        {
+            "buffer": 0,
+            "byteOffset": 72800,
+            "byteLength": 27300,
+            "target": 34962
+        },
+        {
+            "buffer": 0,
+            "byteOffset": 100100,
+            "byteLength": 360,
+            "target": 34963
+        },
+        {
+            "buffer": 0,
+            "byteOffset": 100460,
+            "byteLength": 7212,
+            "target": 34963
+        },
+        {
+            "buffer": 0,
+            "byteOffset": 107672,
+            "byteLength": 360,
+            "target": 34963
+        },
+        {
+            "buffer": 0,
+            "byteOffset": 108032,
+            "byteLength": 4908,
+            "target": 34963
+        },
+        {
+            "buffer": 0,
+            "byteOffset": 112940,
+            "byteLength": 4824,
+            "target": 34963
+        },
+        {
+            "buffer": 0,
+            "byteOffset": 117764,
+            "byteLength": 360,
+            "target": 34963
+        },
+        {
+            "buffer": 0,
+            "byteOffset": 118124,
+            "byteLength": 7212,
+            "target": 34963
+        },
+        {
+            "buffer": 0,
+            "byteOffset": 125336,
+            "byteLength": 360,
+            "target": 34963
+        },
+        {
+            "buffer": 0,
+            "byteOffset": 125696,
+            "byteLength": 4908,
+            "target": 34963
+        },
+        {
+            "buffer": 0,
+            "byteOffset": 130604,
+            "byteLength": 4824,
+            "target": 34963
+        }
+    ],
+    "accessors": [
+        {
+            "bufferView": 0,
+            "componentType": 5126,
+            "count": 2275,
+            "type": "VEC3",
+            "min": [
+                -9.667314529418945,
+                -4.566170692443848,
+                -1.5382080078125
+            ],
+            "max": [
+                5.11366081237793,
+                13.779497146606445,
+                1.6260703802108765
+            ]
+        },
+        {
+            "bufferView": 1,
+            "componentType": 5126,
+            "count": 2275,
+            "type": "VEC3"
+        },
+        {
+            "bufferView": 2,
+            "componentType": 5126,
+            "count": 2275,
+            "type": "VEC2"
+        },
+        {
+            "bufferView": 3,
+            "componentType": 5126,
+            "count": 2275,
+            "type": "VEC3",
+            "min": [
+                -9.690572738647461,
+                -4.596011638641357,
+                -1.5676891803741455
+            ],
+            "max": [
+                5.143625259399414,
+                13.802117347717285,
+                1.6555477380752563
+            ]
+        },
+        {
+            "bufferView": 4,
+            "componentType": 5125,
+            "count": 90,
+            "type": "SCALAR"
+        },
+        {
+            "bufferView": 5,
+            "componentType": 5125,
+            "count": 1803,
+            "type": "SCALAR"
+        },
+        {
+            "bufferView": 6,
+            "componentType": 5125,
+            "count": 90,
+            "type": "SCALAR"
+        },
+        {
+            "bufferView": 7,
+            "componentType": 5125,
+            "count": 1227,
+            "type": "SCALAR"
+        },
+        {
+            "bufferView": 8,
+            "componentType": 5125,
+            "count": 1206,
+            "type": "SCALAR"
+        },
+        {
+            "bufferView": 9,
+            "componentType": 5125,
+            "count": 90,
+            "type": "SCALAR"
+        },
+        {
+            "bufferView": 10,
+            "componentType": 5125,
+            "count": 1803,
+            "type": "SCALAR"
+        },
+        {
+            "bufferView": 11,
+            "componentType": 5125,
+            "count": 90,
+            "type": "SCALAR"
+        },
+        {
+            "bufferView": 12,
+            "componentType": 5125,
+            "count": 1227,
+            "type": "SCALAR"
+        },
+        {
+            "bufferView": 13,
+            "componentType": 5125,
+            "count": 1206,
+            "type": "SCALAR"
+        }
+    ]
+}

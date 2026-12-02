@@ -1,0 +1,10 @@
+{
+    "name": "shield_key_throw",
+    "gltf": "../weapons/shield_key/key_mp_zm_anims.gltf",
+    "animation": "vm_uplink_ball_throw",
+    "framerate": 30,
+    "loop": false,
+    "additive": true,
+    "bones": "animated",
+    "notifies": []
+}

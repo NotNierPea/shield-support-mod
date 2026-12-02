@@ -1,0 +1,46 @@
+{
+    "name": "wpn_t8_shield_sentinel_electric_world",
+    "templateModel": "../templates/xmodel_rigid.json",
+    "templateMesh": "../templates/xmodelmesh_rigid.json",
+    "gltf": "../characters/sentinel/mc_electric_world_lod0.gltf",
+    "skeleton": "../characters/sentinel/world_skeleton.json",
+    "bone": "tag_weapon",
+    "normals": "obj",
+    "hitboxes": "mesh",
+    "materials": {
+        "sentinel_eye": "materials/sentinel_eye_mat.json",
+        "sentinel_metal_01": "materials/sentinel_metal_01_mat.json",
+        "sentinel_gem": "materials/sentinel_gem_mat.json",
+        "sentinel_handle": "materials/sentinel_handle_mat.json",
+        "sentinel_metal_02": "materials/sentinel_metal_02_mat.json",
+        "sentinel_mc_electric_gem": "materials/sentinel_mc_electric_gem_mat.json",
+        "sentinel_mc_electric_handle": "materials/sentinel_mc_electric_handle_mat.json",
+        "sentinel_mc_electric_metal_01": "materials/sentinel_mc_electric_metal_01_mat.json",
+        "sentinel_mc_electric_metal_02": "materials/sentinel_mc_electric_metal_02_mat.json"
+    },
+    "collision": "none",
+    "camoUv": true,
+    "lods": [
+        {
+            "gltf": "../characters/sentinel/mc_electric_world_lod1.gltf"
+        },
+        {
+            "gltf": "../characters/sentinel/mc_electric_world_lod2.gltf"
+        },
+        {
+            "gltf": "../characters/sentinel/mc_electric_world_lod3.gltf"
+        },
+        {
+            "gltf": "../characters/sentinel/mc_electric_world_lod4.gltf"
+        },
+        {
+            "gltf": "../characters/sentinel/mc_electric_world_lod5.gltf"
+        },
+        {
+            "gltf": "../characters/sentinel/mc_electric_world_lod6.gltf"
+        },
+        {
+            "gltf": "../characters/sentinel/mc_electric_world_lod7.gltf"
+        }
+    ]
+}

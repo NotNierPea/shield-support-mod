@@ -1,0 +1,47 @@
+{
+    "name": "wpn_t8_shield_sentinel_awakening_world",
+    "templateModel": "../templates/xmodel_rigid.json",
+    "templateMesh": "../templates/xmodelmesh_rigid.json",
+    "gltf": "../characters/sentinel/mc_awakening_world_lod0.gltf",
+    "skeleton": "../characters/sentinel/mc_awakening_world_skeleton.json",
+    "bone": "tag_weapon",
+    "normals": "obj",
+    "hitboxes": "mesh",
+    "materials": {
+        "sentinel_mc_awakening_2b0851c6": "materials/sentinel_mc_awakening_2b0851c6_mat.json",
+        "sentinel_mc_awakening_5fb5dac6": "materials/sentinel_mc_awakening_5fb5dac6_mat.json",
+        "sentinel_mc_awakening_6603fced": "materials/sentinel_mc_awakening_6603fced_mat.json",
+        "sentinel_mc_awakening_69d2e320": "materials/sentinel_mc_awakening_69d2e320_mat.json",
+        "sentinel_mc_awakening_9f4c715a": "materials/sentinel_mc_awakening_9f4c715a_mat.json",
+        "sentinel_mc_awakening_2b0851c6_glow": "materials/sentinel_mc_awakening_2b0851c6_glow_mat.json",
+        "sentinel_mc_awakening_5fb5dac6_glow": "materials/sentinel_mc_awakening_5fb5dac6_glow_mat.json",
+        "sentinel_mc_awakening_6603fced_glow": "materials/sentinel_mc_awakening_6603fced_glow_mat.json",
+        "sentinel_mc_awakening_69d2e320_glow": "materials/sentinel_mc_awakening_69d2e320_glow_mat.json",
+        "sentinel_mc_awakening_9f4c715a_glow": "materials/sentinel_mc_awakening_9f4c715a_glow_mat.json"
+    },
+    "collision": "none",
+    "camoUv": true,
+    "lods": [
+        {
+            "gltf": "../characters/sentinel/mc_awakening_world_lod1.gltf"
+        },
+        {
+            "gltf": "../characters/sentinel/mc_awakening_world_lod2.gltf"
+        },
+        {
+            "gltf": "../characters/sentinel/mc_awakening_world_lod3.gltf"
+        },
+        {
+            "gltf": "../characters/sentinel/mc_awakening_world_lod4.gltf"
+        },
+        {
+            "gltf": "../characters/sentinel/mc_awakening_world_lod5.gltf"
+        },
+        {
+            "gltf": "../characters/sentinel/mc_awakening_world_lod6.gltf"
+        },
+        {
+            "gltf": "../characters/sentinel/mc_awakening_world_lod7.gltf"
+        }
+    ]
+}

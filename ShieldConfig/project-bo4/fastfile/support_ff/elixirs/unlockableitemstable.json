@@ -1087,6 +1087,8 @@
         "elixirs/items/zm_bgb_killing_time.json",
         "elixirs/items/zm_bgb_profit_sharing.json",
         "elixirs/items/zm_bgb_round_robbin.json",
-        "elixirs/items/zm_bgb_self_medication.json"
+        "elixirs/items/zm_bgb_self_medication.json",
+        "unlockables/melee_sentinel_t8.json",
+        "unlockables/special_summoningkey_t8.json"
     ]
 }

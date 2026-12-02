@@ -1,0 +1,18 @@
+{
+    "name": "wpn_t8_shield_sentinel_ix_view",
+    "templateModel": "../templates/xmodel_rigid.json",
+    "templateMesh": "../templates/xmodelmesh_rigid.json",
+    "gltf": "../characters/sentinel/mc_ix_view.gltf",
+    "skeleton": "../characters/sentinel/mc_ix_view_skeleton.json",
+    "bone": "tag_weapon",
+    "normals": "obj",
+    "hitboxes": "mesh",
+    "materials": {
+        "sentinel_mc_ix_77349f31": "materials/sentinel_mc_ix_77349f31_mat.json",
+        "sentinel_mc_ix_7734a031": "materials/sentinel_mc_ix_7734a031_mat.json",
+        "sentinel_mc_ix_7734a131": "materials/sentinel_mc_ix_7734a131_mat.json",
+        "sentinel_mc_ix_7734a231": "materials/sentinel_mc_ix_7734a231_mat.json"
+    },
+    "collision": "none",
+    "camoUv": true
+}

@@ -1,0 +1,22 @@
+{
+    "name": "sentinel_mc_ancient_5cd0d3ae_mat",
+    "template": "../templates/material_model.json",
+    "textures": {
+        "aoMap": "#hash_6d7bba79cfea8c38",
+        "normalMap": "#hash_6d7bbb79cfea8deb",
+        "glossMap": "#hash_6d7bb279cfea7ea0",
+        "colorMap": "#hash_6d7bb679cfea856c",
+        "specColorMap": "#hash_6d7bc679cfeaa09c"
+    },
+    "values": {
+        "colorTint": [
+            1,
+            1,
+            1
+        ],
+        "glossRange": [
+            0,
+            17
+        ]
+    }
+}

@@ -34,6 +34,11 @@ Init()
 {
     ShieldLog("^1Support CSC Loaded!");
 
+    // the Sentinel Artifact's hum and aura while held, MP and Blackout (Core/SentinelArtifact.csc)
+    SentinelArtifactInit();
+    // the Summoning Key's held glow and hum, MP and Blackout (Core/SummoningKey.csc)
+    SummoningKeyInit();
+
     if(SessionModeIsMultiplayerGame())
     {
         // (Support.gsc's, same order)

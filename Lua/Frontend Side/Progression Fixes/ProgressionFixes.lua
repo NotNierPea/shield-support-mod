@@ -71,3 +71,29 @@ CoD.CACUtility.IsProgressionWithWarzoneEnabled = function ( f219_arg0 )
 	--CoD.EnhPrintInfo("Returned True", "IsProgressionWithWarzoneEnabled")
 	return true
 end
+
+-- weapons with no stats row (ours: the Sentinel Artifact) have no weapon level or prestige: prestige 0, never max level
+local function HasWeaponStats( controller, itemIndex )
+	local stats = CoD.PlayerStatsUtility.GetStorageBufferForPlayer( controller )
+	if not stats or type( itemIndex ) ~= "number" or itemIndex <= CoD.CACUtility.EmptyItemIndex then
+		return true
+	end
+	local ref = Engine[@"hash_7B98952F69D937F9"]( itemIndex )
+	return ref ~= nil and ref ~= @"hash_0" and stats.ranked_item_stats[ref] ~= nil
+end
+
+local GameGetWeaponPLevel = CoD.CACUtility.GetWeaponPLevel
+CoD.CACUtility.GetWeaponPLevel = function ( controller, itemIndex )
+	if not HasWeaponStats( controller, itemIndex ) then
+		return 0
+	end
+	return GameGetWeaponPLevel( controller, itemIndex )
+end
+
+local GameIsWeaponLevelMax = CoD.CACUtility.IsWeaponLevelMax
+CoD.CACUtility.IsWeaponLevelMax = function ( controller, itemIndex, mode )
+	if not HasWeaponStats( controller, itemIndex ) then
+		return false
+	end
+	return GameIsWeaponLevelMax( controller, itemIndex, mode )
+end

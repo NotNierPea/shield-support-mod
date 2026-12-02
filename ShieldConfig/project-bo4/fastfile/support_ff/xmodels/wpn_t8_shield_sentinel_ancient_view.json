@@ -1,0 +1,20 @@
+{
+    "name": "wpn_t8_shield_sentinel_ancient_view",
+    "templateModel": "../templates/xmodel_rigid.json",
+    "templateMesh": "../templates/xmodelmesh_rigid.json",
+    "gltf": "../characters/sentinel/mc_ancient_view.gltf",
+    "skeleton": "../characters/sentinel/mc_ancient_view_skeleton.json",
+    "bone": "tag_weapon",
+    "normals": "obj",
+    "hitboxes": "mesh",
+    "materials": {
+        "hash_4ac809e24a30c4b1": "#hash_4ac809e24a30c4b1",
+        "sentinel_mc_ancient_55dae935": "materials/sentinel_mc_ancient_55dae935_mat.json",
+        "sentinel_mc_ancient_5cd0d3ae": "materials/sentinel_mc_ancient_5cd0d3ae_mat.json",
+        "sentinel_mc_ancient_7e1d9331": "materials/sentinel_mc_ancient_7e1d9331_mat.json",
+        "sentinel_mc_ancient_7e1d9631": "materials/sentinel_mc_ancient_7e1d9631_mat.json",
+        "sentinel_mc_ancient_55dae935_glow_view": "materials/sentinel_mc_ancient_55dae935_glow_view_mat.json"
+    },
+    "collision": "none",
+    "camoUv": true
+}

@@ -1,0 +1,20 @@
+{
+    "textures": {
+        "colorMap": "#i_mtl_p8_zm_zod_artifact_mind_metal_02_fire_all_e",
+        "emissiveMap": "#i_mtl_p8_zm_zod_artifact_mind_metal_02_fire_all_e"
+    },
+    "values": {
+        "colorTint": [
+            0.03,
+            0.03,
+            0.03
+        ],
+        "emissiveTint1": [
+            0.03,
+            0.03,
+            0.03
+        ]
+    },
+    "name": "sentinel_glow_metal_02_mat",
+    "template": "../templates/sentinel_glow.json"
+}

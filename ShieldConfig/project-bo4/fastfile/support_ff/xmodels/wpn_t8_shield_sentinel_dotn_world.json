@@ -1,0 +1,56 @@
+{
+    "name": "wpn_t8_shield_sentinel_dotn_world",
+    "templateModel": "../templates/xmodel_rigid.json",
+    "templateMesh": "../templates/xmodelmesh_rigid.json",
+    "gltf": "../characters/sentinel/mc_dotn_world_lod0.gltf",
+    "skeleton": "../characters/sentinel/mc_dotn_world_skeleton.json",
+    "bone": "tag_weapon",
+    "normals": "obj",
+    "hitboxes": "mesh",
+    "materials": {
+        "hash_13675447e5403c6c": "#hash_13675447e5403c6c",
+        "sentinel_mc_dotn_1d7b2277": "materials/sentinel_mc_dotn_1d7b2277_mat.json",
+        "sentinel_mc_dotn_1fb60cf6": "materials/sentinel_mc_dotn_1fb60cf6_mat.json",
+        "sentinel_mc_dotn_2d028d23": "materials/sentinel_mc_dotn_2d028d23_mat.json",
+        "sentinel_mc_dotn_3ab0898f": "materials/sentinel_mc_dotn_3ab0898f_mat.json",
+        "sentinel_mc_dotn_448d093f": "materials/sentinel_mc_dotn_448d093f_mat.json",
+        "hash_47da6472e220c097": "#hash_47da6472e220c097",
+        "sentinel_mc_dotn_5015bdf0": "materials/sentinel_mc_dotn_5015bdf0_mat.json",
+        "sentinel_mc_dotn_67edd58f": "materials/sentinel_mc_dotn_67edd58f_mat.json",
+        "sentinel_mc_dotn_199cf1cc_glow": "materials/sentinel_mc_dotn_199cf1cc_glow_mat.json",
+        "sentinel_mc_dotn_1d7b2277_glow": "materials/sentinel_mc_dotn_1d7b2277_glow_mat.json",
+        "sentinel_mc_dotn_1fb60cf6_glow": "materials/sentinel_mc_dotn_1fb60cf6_glow_mat.json",
+        "sentinel_mc_dotn_2d028d23_glow": "materials/sentinel_mc_dotn_2d028d23_glow_mat.json",
+        "sentinel_mc_dotn_3333f2bf_glow": "materials/sentinel_mc_dotn_3333f2bf_glow_mat.json",
+        "sentinel_mc_dotn_3ab0898f_glow": "materials/sentinel_mc_dotn_3ab0898f_glow_mat.json",
+        "sentinel_mc_dotn_3f84728c_glow": "materials/sentinel_mc_dotn_3f84728c_glow_mat.json",
+        "sentinel_mc_dotn_448d093f_glow": "materials/sentinel_mc_dotn_448d093f_glow_mat.json",
+        "sentinel_mc_dotn_5015bdf0_glow": "materials/sentinel_mc_dotn_5015bdf0_glow_mat.json",
+        "sentinel_mc_dotn_5503d4c0_glow": "materials/sentinel_mc_dotn_5503d4c0_glow_mat.json",
+        "sentinel_mc_dotn_59eee6a1_glow": "materials/sentinel_mc_dotn_59eee6a1_glow_mat.json",
+        "sentinel_mc_dotn_5a677703_glow": "materials/sentinel_mc_dotn_5a677703_glow_mat.json",
+        "sentinel_mc_dotn_63f5b889_glow": "materials/sentinel_mc_dotn_63f5b889_glow_mat.json",
+        "sentinel_mc_dotn_67edd58f_glow": "materials/sentinel_mc_dotn_67edd58f_glow_mat.json",
+        "sentinel_mc_dotn_6d7327e9_glow": "materials/sentinel_mc_dotn_6d7327e9_glow_mat.json",
+        "sentinel_mc_dotn_779cfcd8_glow": "materials/sentinel_mc_dotn_779cfcd8_glow_mat.json",
+        "sentinel_mc_dotn_81057d77_glow": "materials/sentinel_mc_dotn_81057d77_glow_mat.json",
+        "sentinel_mc_dotn_937965b3_glow": "materials/sentinel_mc_dotn_937965b3_glow_mat.json",
+        "sentinel_mc_dotn_f672a10a_glow": "materials/sentinel_mc_dotn_f672a10a_glow_mat.json"
+    },
+    "collision": "none",
+    "camoUv": true,
+    "lods": [
+        {
+            "gltf": "../characters/sentinel/mc_dotn_world_lod1.gltf"
+        },
+        {
+            "gltf": "../characters/sentinel/mc_dotn_world_lod2.gltf"
+        },
+        {
+            "gltf": "../characters/sentinel/mc_dotn_world_lod3.gltf"
+        },
+        {
+            "gltf": "../characters/sentinel/mc_dotn_world_lod4.gltf"
+        }
+    ]
+}

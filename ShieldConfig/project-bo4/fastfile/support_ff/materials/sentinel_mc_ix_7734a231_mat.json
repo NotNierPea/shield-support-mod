@@ -1,0 +1,22 @@
+{
+    "name": "sentinel_mc_ix_7734a231_mat",
+    "template": "../templates/material_model.json",
+    "textures": {
+        "aoMap": "#hash_e80ec2833dcbdf1",
+        "normalMap": "#hash_e80eb2833dcbc3e",
+        "glossMap": "#hash_e80e42833dcb059",
+        "colorMap": "#hash_e80e82833dcb725",
+        "specColorMap": "#hash_e80f82833dcd255"
+    },
+    "values": {
+        "colorTint": [
+            1,
+            1,
+            1
+        ],
+        "glossRange": [
+            0,
+            17
+        ]
+    }
+}

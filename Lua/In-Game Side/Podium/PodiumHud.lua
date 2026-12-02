@@ -167,9 +167,17 @@ local function CallingCard( menu, controller, parent, id, left, right, top, bott
 	local widget = CoD[name]
 	if widget and widget.new then
 		local ok, result = pcall( function ()
-			local card = widget.new( menu, controller, 0, 0, left, right, 0, 0, top, bottom )
-			parent:addElement( card )
-			return card
+			-- an animated card lays its parts out in pixels of its own size: built at that size, scaled into the slot and clipped, as the game's frame does
+			local width = widget.__defaultWidth or 960
+			local height = widget.__defaultHeight or 240
+			local holder = LUI.UIElement.new( 0, 0, left, right, 0, 0, top, bottom )
+			holder:setUseStencil( true )
+			local card = widget.new( menu, controller, 0.5, 0.5, -width / 2, width / 2, 0.5, 0.5, -height / 2, height / 2 )
+			local scale = math.min( ( right - left ) / width, ( bottom - top ) / height )
+			card:setScale( scale, scale )
+			holder:addElement( card )
+			parent:addElement( holder )
+			return holder
 		end )
 		Log( "calling card " .. tostring( id ) .. ": widget " .. tostring( name ) .. ( ok and "" or ( " failed: " .. tostring( result ) ) ) )
 		if ok then

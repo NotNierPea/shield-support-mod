@@ -68,6 +68,8 @@ Init()
     {
         level thread CustomCharacterDialog();
         callback::on_spawned(&CharacterOutfitOnSpawned);
+        // the Summoning Key's throw, burst and pick up (Core/SummoningKey.gsc)
+        SummoningKeyInit();
         if(sessionmodeismultiplayergame())
         {
             // picks of characters past the 17 for the draft (Support.csc PatchDraftCharacter)
@@ -97,7 +99,6 @@ Init()
     if((SessionModeIsMultiplayerGame() || sessionmodeiswarzonegame()) && getDvarInt(#"shield_dedicated", 0) && !TargetRangeIsMatch())
     {
         level thread DedicatedEndMatch();
-        level thread DedicatedUncapAtEnd();
     }
 }
 
@@ -489,7 +490,16 @@ ShieldBotAddedOutfits()
     return outfits;
 }
 
-// a bot's outfit on a role: any of one of our characters' (players can pick them all), else 0 or one of ours on it
+// an outfit a player could pick (the menus list it): a role's outfit count also counts the war paint copies after its own, the base's body (bots were Bruno)
+ShieldBotWearable(role, mode, outfit)
+{
+    // (an older client has no ShieldOutfitWearable: outfit 0, which every character of ours lists)
+    if(!getdvarint(#"shield_outfit_wearable", 0))
+     return outfit == 0;
+    return ShieldOutfitWearable(role, mode, outfit);
+}
+
+// a bot's outfit on a role: any one of our characters' that a player could pick, else 0 or one of ours on it
 ShieldBotOutfit(role)
 {
     if(!isdefined(role))
@@ -499,7 +509,13 @@ ShieldBotOutfit(role)
     if(ours)
     {
         count = function_d299ef16(role, mode);
-        return (isdefined(count) && count > 1) ? randomint(count) : 0;
+        wearable = [];
+        for(i = 0; isdefined(count) && i < count; i++)
+        {
+            if(ShieldBotWearable(role, mode, i))
+             wearable[wearable.size] = i;
+        }
+        return wearable.size ? array::random(wearable) : 0;
     }
 
     choices = array(0);

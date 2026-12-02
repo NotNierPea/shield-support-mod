@@ -1,0 +1,20 @@
+{
+    "textures": {
+        "colorMap": "#i_mtl_p8_zm_zod_artifact_mind_handle_fire_all_e",
+        "emissiveMap": "#i_mtl_p8_zm_zod_artifact_mind_handle_fire_all_e"
+    },
+    "values": {
+        "colorTint": [
+            0.03,
+            0.03,
+            0.03
+        ],
+        "emissiveTint1": [
+            0.03,
+            0.03,
+            0.03
+        ]
+    },
+    "name": "sentinel_glow_handle_mat",
+    "template": "../templates/sentinel_glow.json"
+}

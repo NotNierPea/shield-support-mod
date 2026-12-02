@@ -97,6 +97,7 @@ TargetRangeStartGametype()
     level.killcam = 0;
     level.spawnselectenabled = 0;
     TargetRangeNoProgress();
+    level thread TargetRangeNoStreakMedals();
     // no battle chatter (kills, enemies spotted, abilities, the start conversation): the detours below catch the rest
     level.allowbattlechatter[#"bc"] = 0;
     level.allowspecialistdialog = 0;
@@ -112,6 +113,20 @@ TargetRangeNoProgress()
     level.contractsenabled = 0;
     // scoreevents::shouldaddrankxp's own switch: no rank or weapon XP
     level.var_4f654f3a = 1;
+}
+
+// no streak medal popups (Merciless etc. look like challenges): giveplayermomentumnotification sends them only for job type "hotstreak"
+TargetRangeNoStreakMedals()
+{
+    // rank::init fills level.scoreinfo on the same start
+    waitframe(1);
+    if(!isdefined(level.scoreinfo))
+     return;
+    foreach(key, info in level.scoreinfo)
+    {
+        if(isdefined(info[#"job_type"]) && info[#"job_type"] == "hotstreak")
+         level.scoreinfo[key][#"job_type"] = undefined;
+    }
 }
 
 TargetRangeNoLimit()

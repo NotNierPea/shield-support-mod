@@ -38,6 +38,8 @@ image,ui_icon_elixirs_profit_sharing.png
 image,ui_icon_elixirs_round_robbin.png
 image,ui_icon_elixirs_self_medication.png
 image,ui_icon_shield_power_up_minigun.png,rgba
+image,sentinel_artifact_icon.png
+image,summoning_key_icon.png
 localizelist,elixirs/strings.json
 stringtable,gamedata/loot/zmlootitems.csv
 unlockableitem,elixirs/items/zm_bgb_armamental_accomplishment.json
@@ -72,4 +74,6 @@ unlockableitem,elixirs/items/zm_bgb_killing_time.json
 unlockableitem,elixirs/items/zm_bgb_profit_sharing.json
 unlockableitem,elixirs/items/zm_bgb_round_robbin.json
 unlockableitem,elixirs/items/zm_bgb_self_medication.json
+unlockableitem,unlockables/melee_sentinel_t8.json
+unlockableitem,unlockables/special_summoningkey_t8.json
 unlockableitemtable,elixirs/unlockableitemstable.json

@@ -1,0 +1,18 @@
+{
+    "name": "wpn_t8_shield_sentinel_mind_view",
+    "templateModel": "../templates/xmodel_rigid.json",
+    "templateMesh": "../templates/xmodelmesh_rigid.json",
+    "gltf": "../characters/sentinel/mc_mind_view.gltf",
+    "skeleton": "../characters/sentinel/mc_mind_view_skeleton.json",
+    "bone": "tag_weapon",
+    "normals": "obj",
+    "hitboxes": "mesh",
+    "materials": {
+        "hash_400e5c58b9b33a29": "#hash_400e5c58b9b33a29",
+        "hash_414afe95ba9b13ee": "#hash_414afe95ba9b13ee",
+        "hash_67aa3be0f0cd0646": "#hash_67aa3be0f0cd0646",
+        "hash_6d8af738b9ba0393": "#hash_6d8af738b9ba0393"
+    },
+    "collision": "none",
+    "camoUv": true
+}

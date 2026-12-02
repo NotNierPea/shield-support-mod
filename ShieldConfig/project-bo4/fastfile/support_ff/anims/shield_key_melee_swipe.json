@@ -1,0 +1,15 @@
+{
+    "name": "shield_key_melee_swipe",
+    "gltf": "../weapons/shield_key/key_mp_zm_anims.gltf",
+    "animation": "vm_uplink_ball_melee_swipe",
+    "framerate": 30,
+    "loop": false,
+    "additive": true,
+    "bones": "animated",
+    "notifies": [
+        {
+            "sound": "shield_key_wpn_melee_pistol_whoosh_plr",
+            "time": 0
+        }
+    ]
+}

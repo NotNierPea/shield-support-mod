@@ -1,0 +1,205 @@
+{
+    "asset": {
+        "version": "2.0",
+        "generator": "build_sentinel.py"
+    },
+    "scene": 0,
+    "scenes": [
+        {
+            "nodes": [
+                0
+            ]
+        }
+    ],
+    "nodes": [
+        {
+            "name": "mc_dormant_world_lod3",
+            "mesh": 0
+        }
+    ],
+    "meshes": [
+        {
+            "name": "sentinel",
+            "primitives": [
+                {
+                    "attributes": {
+                        "POSITION": 0,
+                        "NORMAL": 1,
+                        "TEXCOORD_0": 2
+                    },
+                    "indices": 3,
+                    "material": 0
+                },
+                {
+                    "attributes": {
+                        "POSITION": 0,
+                        "NORMAL": 1,
+                        "TEXCOORD_0": 2
+                    },
+                    "indices": 4,
+                    "material": 1
+                },
+                {
+                    "attributes": {
+                        "POSITION": 0,
+                        "NORMAL": 1,
+                        "TEXCOORD_0": 2
+                    },
+                    "indices": 5,
+                    "material": 2
+                },
+                {
+                    "attributes": {
+                        "POSITION": 0,
+                        "NORMAL": 1,
+                        "TEXCOORD_0": 2
+                    },
+                    "indices": 6,
+                    "material": 3
+                },
+                {
+                    "attributes": {
+                        "POSITION": 0,
+                        "NORMAL": 1,
+                        "TEXCOORD_0": 2
+                    },
+                    "indices": 7,
+                    "material": 4
+                }
+            ]
+        }
+    ],
+    "materials": [
+        {
+            "name": "sentinel_mc_dormant_410b29e6"
+        },
+        {
+            "name": "sentinel_mc_dormant_dd466701"
+        },
+        {
+            "name": "sentinel_mc_dormant_6a687a90"
+        },
+        {
+            "name": "sentinel_mc_dormant_671d3639"
+        },
+        {
+            "name": "sentinel_mc_dormant_dd465701"
+        }
+    ],
+    "buffers": [
+        {
+            "uri": "mc_dormant_world_lod3.bin",
+            "byteLength": 574732
+        }
+    ],
+    "bufferViews": [
+        {
+            "buffer": 0,
+            "byteOffset": 0,
+            "byteLength": 153636,
+            "target": 34962
+        },
+        {
+            "buffer": 0,
+            "byteOffset": 153636,
+            "byteLength": 153636,
+            "target": 34962
+        },
+        {
+            "buffer": 0,
+            "byteOffset": 307272,
+            "byteLength": 102424,
+            "target": 34962
+        },
+        {
+            "buffer": 0,
+            "byteOffset": 409696,
+            "byteLength": 8976,
+            "target": 34963
+        },
+        {
+            "buffer": 0,
+            "byteOffset": 418672,
+            "byteLength": 72564,
+            "target": 34963
+        },
+        {
+            "buffer": 0,
+            "byteOffset": 491236,
+            "byteLength": 2832,
+            "target": 34963
+        },
+        {
+            "buffer": 0,
+            "byteOffset": 494068,
+            "byteLength": 53892,
+            "target": 34963
+        },
+        {
+            "buffer": 0,
+            "byteOffset": 547960,
+            "byteLength": 26772,
+            "target": 34963
+        }
+    ],
+    "accessors": [
+        {
+            "bufferView": 0,
+            "componentType": 5126,
+            "count": 12803,
+            "type": "VEC3",
+            "min": [
+                -9.676995277404785,
+                -4.565980911254883,
+                -1.5484843254089355
+            ],
+            "max": [
+                5.130669116973877,
+                14.185032844543457,
+                1.6357064247131348
+            ]
+        },
+        {
+            "bufferView": 1,
+            "componentType": 5126,
+            "count": 12803,
+            "type": "VEC3"
+        },
+        {
+            "bufferView": 2,
+            "componentType": 5126,
+            "count": 12803,
+            "type": "VEC2"
+        },
+        {
+            "bufferView": 3,
+            "componentType": 5125,
+            "count": 2244,
+            "type": "SCALAR"
+        },
+        {
+            "bufferView": 4,
+            "componentType": 5125,
+            "count": 18141,
+            "type": "SCALAR"
+        },
+        {
+            "bufferView": 5,
+            "componentType": 5125,
+            "count": 708,
+            "type": "SCALAR"
+        },
+        {
+            "bufferView": 6,
+            "componentType": 5125,
+            "count": 13473,
+            "type": "SCALAR"
+        },
+        {
+            "bufferView": 7,
+            "componentType": 5125,
+            "count": 6693,
+            "type": "SCALAR"
+        }
+    ]
+}
