@@ -27,6 +27,19 @@ local MapsCatalog = {
 		soon = true
 	},
 	{
+		id = "zm_giant",
+		asset = "zm_giant",
+		title = "The Giant",
+		modes = { "zm" },
+		author = "peawhatever",
+		base = "zm_white",
+		image = "zm_giant_preview",
+		previews = { "mm_prev_zm_giant_1" },
+		desc = "After witnessing Richtofen execute his future self, Dempsey, Nikolai and Takeo had no choice but to fight alongside the Doctor against the shambling army of the undead once again. Though they survived to see another day, none of them were prepared for what came next.",
+		-- not out yet: shown, no download
+		soon = true
+	},
+	{
 		id = "zm_room",
 		asset = "zm_room",
 		title = "First Room Challenge",

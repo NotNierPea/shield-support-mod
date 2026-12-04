@@ -300,7 +300,9 @@ PodiumShow(localclientnum)
 
 /*
     Where the 3 stand: shield_podium_dist units in front of the camera (flat), 1st in the middle, 2nd left and 3rd right
-    shield_podium_spacing apart and a little back, facing the camera, on the draft stage's floor height.
+    shield_podium_spacing apart and a little back, facing the camera, on the draft stage's floor height. Those are for an
+    unscaled view: the shield client's fov scale (fov.cpp, dvar shield_fov) widens this camera too, so the row comes that
+    much closer (same size on screen) while the spacing stays (the wider view puts it at the same part of the screen).
 */
 PodiumPlaces(localclientnum, stage)
 {
@@ -312,9 +314,11 @@ PodiumPlaces(localclientnum, stage)
     yaw = (0, camang[1], 0);
     forward = anglestoforward(yaw);
     right = anglestoright(yaw);
-    dist = getdvarfloat(#"shield_podium_dist", 110);
+    // (only with the client's fov hook on: shield_fovscale, the FOV option's readjson of fov_hook)
+    scale = getdvarint(#"shield_fovscale", 0) ? max(1, getdvarfloat(#"shield_fov", 1)) : 1;
+    dist = getdvarfloat(#"shield_podium_dist", 220) / scale;
     spacing = getdvarfloat(#"shield_podium_spacing", 62);
-    back = getdvarfloat(#"shield_podium_back", 12);
+    back = getdvarfloat(#"shield_podium_back", 24) / scale;
     z = stage.spots[1].origin[2];
 
     sides = array(0, -1, 1);
@@ -327,6 +331,6 @@ PodiumPlaces(localclientnum, stage)
         place.angles = (0, camang[1] + 180, 0);
         places[i] = place;
     }
-    ShieldLog("[podium] camera " + campos + " " + camang + ", 1st at " + places[0].origin);
+    ShieldLog("[podium] camera " + campos + " " + camang + ", fov scale " + scale + ", 1st at " + places[0].origin);
     return places;
 }

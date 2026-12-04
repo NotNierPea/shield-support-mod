@@ -368,6 +368,58 @@ detour zm_orange_util<scripts\zm\zm_orange_util.gsc>::function_8123b826(str_cate
     return 1;
 }
 
+// the maps' game start / round end lines go by the host's role name, and ours have their base's (Bruno / Scarlett IX): ours take zm_vo's own lines ("ready" / "success")
+ZombiesVoxHostIsOurs()
+{
+    return isdefined(level.host) && isdefined(level.host ZombiesVoxVoice());
+}
+
+// Ancient Evil (Bruno's lines for The Warden and the other men)
+detour zm_red<scripts\zm\zm_red.gsc>::function_c02e63(var_2753f06a)
+{
+    if(ZombiesVoxHostIsOurs())
+    {
+        wait 1;
+        return 0;
+    }
+    return [[ @zm_red<scripts\zm\zm_red.gsc>::function_c02e63 ]](var_2753f06a);
+}
+
+// Tag der Toten ("unsure" at every round end: the line of our host's role name isn't there)
+detour zm_orange_util<scripts\zm\zm_orange_util.gsc>::function_583cad13(var_2753f06a)
+{
+    if(ZombiesVoxHostIsOurs())
+    {
+        wait 1;
+        return 0;
+    }
+    return [[ @zm_orange_util<scripts\zm\zm_orange_util.gsc>::function_583cad13 ]](var_2753f06a);
+}
+
+// Alpha Omega (as Tag der Toten)
+detour zm_white_util<scripts\zm\zm_white_util.gsc>::function_5d7d0c85(var_2753f06a)
+{
+    if(ZombiesVoxHostIsOurs())
+    {
+        wait 1;
+        return 0;
+    }
+    return [[ @zm_white_util<scripts\zm\zm_white_util.gsc>::function_5d7d0c85 ]](var_2753f06a);
+}
+
+// the box's homunculus: stock, but ours skip the line of their role name (Bruno's "<name>_homu")
+detour zm_magicbox<scripts\zm_common\zm_magicbox.gsc>::function_e62595c2(e_chest)
+{
+    e_chest [[ @zm_vo<scripts\zm_common\zm_vo.gsc>::vo_stop ]]();
+    if(!isdefined(self ZombiesVoxVoice()))
+    {
+        b_said = self [[ @zm_vo<scripts\zm_common\zm_vo.gsc>::vo_say ]](#"hash_6364370b57ccf050" + self [[ @zm_vo<scripts\zm_common\zm_vo.gsc>::function_82f9bc9f ]]() + "_homu");
+        if(isdefined(b_said) && b_said)
+         wait 1;
+    }
+    self [[ @zm_audio<scripts\zm_common\zm_audio.gsc>::create_and_play_dialog ]](#"magicbox", #"homunculus");
+}
+
 // zm_white_toast's Avogadro taunt lines, as stock, but a voice without a list (a forced character: Kagan) is skipped, not a script error
 detour zm_white_toast<scripts\zm\zm_white_toast.gsc>::function_1fba7fc2()
 {

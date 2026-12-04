@@ -33,6 +33,7 @@ image,shield_freerun_tile.png
 image,mm_unknown_mod.png
 // the Mod Manager card's previews (ModManager.lua catalog "previews")
 image,mm_prev_zm_park_1.png
+image,mm_prev_zm_giant_1.png
 image,mm_prev_zm_room_1.png
 image,mm_prev_vod_day_1.png
 image,mm_prev_tag_space_1.png
