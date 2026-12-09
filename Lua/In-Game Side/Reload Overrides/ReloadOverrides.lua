@@ -19,7 +19,19 @@ CoD.LoadOveridesSpawn = function()
 	-- wz public
 	CoD.BlackoutStartButtonReload()
 
-	-- subtitles fixes, and other
+	-- this runs from menu conditions, stop spamming it.
+	if HUD_FirstSnapshot_Common ~= CoD.ShieldFirstSnapshotWrap then
+		CoD.ShieldWrapFirstSnapshot()
+	end
+
+	if CoD.ZmRnd == nil or CoD.ZmRnd ~= CoD.ShieldRoundPatched then
+		CoD.ApplyRoundPatches()
+		CoD.ShieldRoundPatched = CoD.ZmRnd
+	end
+end
+
+-- subtitles fixes, and other
+CoD.ShieldWrapFirstSnapshot = function()
 	local HUD_FirstSnapshot_Common_Original = HUD_FirstSnapshot_Common
 	function HUD_FirstSnapshot_Common(f58_arg0, f58_arg1)
 		Engine[@"PrintInfo"](0, "^3Reseted Subtitles!")
@@ -41,7 +53,7 @@ CoD.LoadOveridesSpawn = function()
 		HUD_FirstSnapshot_Common_Original(f58_arg0, f58_arg1)
 	end
 
-	CoD.ApplyRoundPatches()
+	CoD.ShieldFirstSnapshotWrap = HUD_FirstSnapshot_Common
 end
 
 -- for wz
