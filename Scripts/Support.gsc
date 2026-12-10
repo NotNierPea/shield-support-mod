@@ -420,6 +420,12 @@ ShieldStockRoleCount()
     return sessionmodeiswarzonegame() ? 76 : 17;
 }
 
+// the Misc option shield_bots_custom: off, bots get only the game's characters and outfits (zombies: outfits, and outfit 0 of ours)
+ShieldBotsCustom()
+{
+    return getdvarint(#"shield_bots_custom", 1);
+}
+
 /*
     Our characters' roles for bots (the random bot looks were the game's characters only): the enabled roles after the
     table's (multiplayer from 15: 15 is a placeholder that's off, 16 Wesker's replaced row)
@@ -428,6 +434,11 @@ ShieldBotRoles()
 {
     if(isdefined(level.shield_bot_roles))
      return level.shield_bot_roles;
+    if(!ShieldBotsCustom())
+    {
+        level.shield_bot_roles = [];
+        return level.shield_bot_roles;
+    }
     mode = currentsessionmode();
     roles = [];
     first = sessionmodeiswarzonegame() ? ShieldStockRoleCount() : 15;
@@ -451,6 +462,11 @@ ShieldBotAddedOutfits()
 {
     if(isdefined(level.shield_bot_added_outfits))
      return level.shield_bot_added_outfits;
+    if(!ShieldBotsCustom())
+    {
+        level.shield_bot_added_outfits = [];
+        return level.shield_bot_added_outfits;
+    }
     mode = currentsessionmode();
     adds = [];
     shows = [];
@@ -508,6 +524,9 @@ ShieldBotOutfit(role)
     ours = sessionmodeiszombiesgame() ? role >= ShieldStockRoleCount() : isinarray(ShieldBotRoles(), role);
     if(ours)
     {
+        // (zombies, custom looks off: the game gave the bot one of ours, its first outfit)
+        if(!ShieldBotsCustom())
+         return 0;
         count = function_d299ef16(role, mode);
         wearable = [];
         for(i = 0; isdefined(count) && i < count; i++)

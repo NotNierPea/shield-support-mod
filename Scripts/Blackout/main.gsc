@@ -217,6 +217,9 @@ WaitAndStartBrain()
 
     if (getdvarint(#"shield_botsrandom", 1))
         self thread AssignRandomCharacter();
+    // custom looks off: a character of ours the game gave a bot becomes one of Blackout's
+    else if (!ShieldBotsCustom() && self getspecialistindex() >= ShieldStockRoleCount())
+        self thread AssignRandomCharacter();
     self EnableBotSprint();
 
     self.bo_follow_enabled_time = undefined;

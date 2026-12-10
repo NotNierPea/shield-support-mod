@@ -11,6 +11,7 @@ CoD.ShieldInitLuaFile()
 -- dvars
 Engine[@"exec"](Engine[@"getprimarycontroller"](), "readjson shield_discordrpc common discord_rpc bool true")
 Engine[@"exec"](Engine[@"getprimarycontroller"](), "readjson shield_botsrandom lua botsrandom uint64_t 1")
+Engine[@"exec"](Engine[@"getprimarycontroller"](), "readjson shield_bots_custom lua bots_custom uint64_t 1")
 Engine[@"exec"](Engine[@"getprimarycontroller"](), "readjson shield_offline_perks lua offline_perks uint64_t 0")
 Engine[@"exec"](Engine[@"getprimarycontroller"](), "readjson shield_prevent_dw_disconnect demonware prevent_dw_disconnect bool false")
 Engine[@"exec"](Engine[@"getprimarycontroller"](), "readjson shield_ui_color lua ui_color uint64_t 0")
@@ -68,6 +69,10 @@ local function OnExtraDataChange ( f137_arg0, f137_arg1, f137_arg2, f137_arg3, f
 
 	if dvar_name == "shield_botsrandom" then	
 		Engine[@"exec"](Engine[@"getprimarycontroller"](), "writejson lua botsrandom " .. dvar_val_new .. " uint64_t")
+	end
+
+	if dvar_name == "shield_bots_custom" then
+		Engine[@"exec"](Engine[@"getprimarycontroller"](), "writejson lua bots_custom " .. dvar_val_new .. " uint64_t")
 	end
 
 	if dvar_name == "shield_offline_perks" then	
@@ -186,6 +191,19 @@ DataSources.OptionalSettingsData = DataSourceHelpers.ListSetup( "OptionalSetting
 		{
 			option = Engine[@"hash_4F9F1239CFD921FE"]( @"menu/on" ),
 			value = 1
+		}
+	}, nil, OnExtraDataChange ) )
+
+	-- off: bots get only the game's characters and outfits (Support.gsc ShieldBotsCustom)
+	table.insert( Settings, CoD.OptionsUtility.CreateDvarSettings( f138_arg0, @"shield/bots_custom", @"shield/bots_custom_desc", "shield_bots_custom", "shield_bots_custom", {
+		{
+			option = Engine[@"hash_4F9F1239CFD921FE"]( @"menu/off" ),
+			value = 0
+		},
+		{
+			option = Engine[@"hash_4F9F1239CFD921FE"]( @"menu/on" ),
+			value = 1,
+			default = true
 		}
 	}, nil, OnExtraDataChange ) )
 
