@@ -37,26 +37,17 @@ function should_upgrade_weapon(e_player, w_weapon)
     return 1;
 }
 
+// (removed by its key, as the game removes weapon keys: rebuilding the list compared each foreach key with it and errored there on box pickups)
 function private list_upgraded_weapon(w_upgraded, s_weapon)
 {
-    if (isdefined(level.zombie_weapons[w_upgraded]))
+    if (!isweapon(w_upgraded) || isdefined(level.zombie_weapons[w_upgraded]))
     {
         return;
     }
 
     level.zombie_weapons[w_upgraded] = s_weapon;
     waittillframeend();
-    a_weapons = [];
-
-    foreach (w_key, s_listed in level.zombie_weapons)
-    {
-        if (w_key != w_upgraded)
-        {
-            a_weapons[w_key] = s_listed;
-        }
-    }
-
-    level.zombie_weapons = a_weapons;
+    level.zombie_weapons[w_upgraded] = undefined;
 }
 
 // zm_magicbox upgrades the next grabbed weapon and sends this while the gum is held
