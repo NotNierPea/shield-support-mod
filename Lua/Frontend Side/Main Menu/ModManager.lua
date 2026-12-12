@@ -35,7 +35,7 @@ local MapsCatalog = {
 		base = "zm_white",
 		image = "zm_giant_preview",
 		previews = { "mm_prev_zm_giant_1" },
-		desc = "After witnessing Richtofen execute his future self, Dempsey, Nikolai and Takeo had no choice but to fight alongside the Doctor against the shambling army of the undead once again. Though they survived to see another day, none of them were prepared for what came next."
+		desc = "After witnessing Richtofen execute his future self, Dempsey, Nikolai and Takeo had no choice but to fight alongside the Doctor against the shambling army of the undead once again. Though they survived to see another day, none of them were prepared for what came next.\nIncludes every Black Ops 3 weapon."
 	},
 	{
 		id = "zm_room",
