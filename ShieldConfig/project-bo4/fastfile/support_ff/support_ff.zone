@@ -26,6 +26,7 @@ image,mod_manager_timers.png
 image,mod_manager_vod_day.png
 image,mod_manager_tag_space.png
 image,mod_manager_blackout_night.png
+image,mod_manager_botd_day.png
 image,mod_manager_fnaf.png
 image,mod_manager_astro.png
 image,mm_icon.png
@@ -38,6 +39,9 @@ image,mm_prev_zm_room_1.png
 image,mm_prev_vod_day_1.png
 image,mm_prev_tag_space_1.png
 image,mm_prev_blackout_night_1.png
+image,mm_prev_botd_day_1.png
+image,mm_prev_botd_day_2.png
+image,mm_prev_botd_day_3.png
 image,mm_prev_mp_room_1.png
 image,mm_prev_wz_room_1.png
 image,mm_prev_mp_bully_1.png

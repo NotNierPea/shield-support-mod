@@ -226,6 +226,18 @@ local ModsCatalog = {
 		link = "github.com/NotNierPea/shield-MM-mods/releases/download/release/wz_open_skyscrapers_night_1.0.0.zip"
 	},
 	{
+		folder = "zm_escape_day",
+		title = "BOTD Day",
+		modes = { "zm" },
+		author = "peawhatever",
+		icon = "mod_manager_botd_day",
+		previews = { "mm_prev_botd_day_1", "mm_prev_botd_day_2", "mm_prev_botd_day_3" },
+		desc = "Blood of the Dead in daytime using MP's Seaside map sun, sky and sea haze.",
+		asset = "zm_escape_day",
+		restart = true,
+		link = "github.com/NotNierPea/shield-MM-mods/releases/download/release/zm_escape_day_1.0.0.zip"
+	},
+	{
 		folder = "fnaf",
 		title = "Five Nights at Freddy's 4",
 		-- played from the main menu: no MP/ZM/WZ pills, shown under every filter
