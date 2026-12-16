@@ -238,6 +238,18 @@ local ModsCatalog = {
 		link = "github.com/NotNierPea/shield-MM-mods/releases/download/release/zm_escape_day_1.0.0.zip"
 	},
 	{
+		folder = "zm_mansion_sunset",
+		title = "DOTN Sunset",
+		modes = { "zm" },
+		author = "peawhatever",
+		icon = "mod_manager_dotn_sunset",
+		previews = { "mm_prev_dotn_sunset_1", "mm_prev_dotn_sunset_2", "mm_prev_dotn_sunset_3" },
+		desc = "Dead of the Night at sunset using MP's Seaside Sunset map sun, sky and haze.",
+		asset = "zm_mansion_sunset",
+		restart = true,
+		link = "github.com/NotNierPea/shield-MM-mods/releases/download/release/zm_mansion_sunset_1.0.0.zip"
+	},
+	{
 		folder = "fnaf",
 		title = "Five Nights at Freddy's 4",
 		-- played from the main menu: no MP/ZM/WZ pills, shown under every filter
