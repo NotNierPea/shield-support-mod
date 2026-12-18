@@ -19,6 +19,7 @@ Engine[@"exec"](Engine[@"getprimarycontroller"](), "readjson shield_director_blu
 Engine[@"exec"](Engine[@"getprimarycontroller"](), "readjson shield_diff_rounds lua diff_rounds uint64_t 0")
 Engine[@"exec"](Engine[@"getprimarycontroller"](), "readjson shield_performance_frontend lua performance_frontend uint64_t 0")
 Engine[@"exec"](Engine[@"getprimarycontroller"](), "readjson shield_show_scripts gsc show_script_usages bool false")
+Engine[@"exec"](Engine[@"getprimarycontroller"](), "readjson shield_mirror_world lua mirror_world uint64_t 0")
 -- the movement setting has its own menu now, MovementSettings.lua
 
 --Engine[@"exec"](Engine[@"getprimarycontroller"](), "readjson shield_checksum gsc show_checksum bool false")
@@ -58,6 +59,10 @@ local function OnExtraDataChange ( f137_arg0, f137_arg1, f137_arg2, f137_arg3, f
 		Engine[@"exec"](Engine[@"getprimarycontroller"](), "writejson gsc show_checksum " .. dvar_val_new .. " bool")
 	end
 	]]
+
+	if dvar_name == "shield_mirror_world" then
+		Engine[@"exec"](Engine[@"getprimarycontroller"](), "writejson lua mirror_world " .. dvar_val_new .. " uint64_t")
+	end
 
 	if dvar_name == "shield_show_scripts" then	
 		Engine[@"exec"](Engine[@"getprimarycontroller"](), "writejson gsc show_script_usages " .. dvar_val_new .. " bool")
@@ -244,6 +249,18 @@ DataSources.OptionalSettingsData = DataSourceHelpers.ListSetup( "OptionalSetting
 	}, nil, OnExtraDataChange ) )
 
 	table.insert( Settings, CoD.OptionsUtility.CreateDvarSettings( f138_arg0, @"shield/perfor_mode_frontend", @"shield/perfor_mode_frontend_desc", "shield_performance_frontend", "shield_performance_frontend", {
+		{
+			option = Engine[@"hash_4F9F1239CFD921FE"]( @"menu/off" ),
+			value = 0,
+			default = true
+		},
+		{
+			option = Engine[@"hash_4F9F1239CFD921FE"]( @"menu/on" ),
+			value = 1
+		}
+	}, nil, OnExtraDataChange ) )
+
+	table.insert( Settings, CoD.OptionsUtility.CreateDvarSettings( f138_arg0, @"shield/mirror_world", @"shield/mirror_world_desc", "shield_mirror_world", "shield_mirror_world", {
 		{
 			option = Engine[@"hash_4F9F1239CFD921FE"]( @"menu/off" ),
 			value = 0,
