@@ -250,6 +250,18 @@ local ModsCatalog = {
 		link = "github.com/NotNierPea/shield-MM-mods/releases/download/release/zm_mansion_sunset_1.0.0.zip"
 	},
 	{
+		folder = "zm_white_night",
+		title = "AO Night",
+		modes = { "zm" },
+		author = "peawhatever",
+		icon = "mod_manager_ao_night",
+		previews = { "mm_prev_ao_night_1", "mm_prev_ao_night_2", "mm_prev_ao_night_3" },
+		desc = "Alpha Omega at night using Blood of the Dead's moon, sky and lighting.",
+		asset = "zm_white_night",
+		restart = true,
+		link = "github.com/NotNierPea/shield-MM-mods/releases/download/release/zm_white_night_1.0.0.zip"
+	},
+	{
 		folder = "fnaf",
 		title = "Five Nights at Freddy's 4",
 		-- played from the main menu: no MP/ZM/WZ pills, shown under every filter
