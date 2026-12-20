@@ -262,6 +262,18 @@ local ModsCatalog = {
 		link = "github.com/NotNierPea/shield-MM-mods/releases/download/release/zm_white_night_1.0.0.zip"
 	},
 	{
+		folder = "zm_towers_night",
+		title = "IX Night",
+		modes = { "zm" },
+		author = "peawhatever",
+		icon = "mod_manager_ix_night",
+		previews = { "mm_prev_ix_night_1", "mm_prev_ix_night_2", "mm_prev_ix_night_3" },
+		desc = "IX at night using Blood of the Dead's moon, sky and lighting.",
+		asset = "zm_towers_night",
+		restart = true,
+		link = "github.com/NotNierPea/shield-MM-mods/releases/download/release/zm_towers_night_1.0.0.zip"
+	},
+	{
 		folder = "fnaf",
 		title = "Five Nights at Freddy's 4",
 		-- played from the main menu: no MP/ZM/WZ pills, shown under every filter
