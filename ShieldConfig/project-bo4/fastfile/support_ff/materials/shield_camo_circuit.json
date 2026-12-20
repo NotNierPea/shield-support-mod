@@ -2,10 +2,10 @@
     "name": "shield_camo_circuit",
     "template": "../templates/camo_layers.json",
     "textures": {
-        "colorMap": "shield_camo_circuit_col.png",
-        "unk_c089ac16": "shield_camo_circuit_lines.png",
-        "unk_c089ac15": "shield_camo_circuit_glow.png",
-        "unk_c089ac14": "shield_camo_circuit_sparks.png"
+        "colorMap": "shield_camo_circuit_col.png,stream",
+        "unk_c089ac16": "shield_camo_circuit_lines.png,stream",
+        "unk_c089ac15": "shield_camo_circuit_glow.png,stream",
+        "unk_c089ac14": "shield_camo_circuit_sparks.png,stream"
     },
     "values": {
         "layer1Scroll": [ 0.06, 0.03 ],

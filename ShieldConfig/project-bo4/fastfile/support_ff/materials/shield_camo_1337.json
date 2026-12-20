@@ -1,0 +1,23 @@
+{
+    "name": "shield_camo_1337",
+    "template": "../templates/camo_layers.json",
+    "textures": {
+        "colorMap": "shield_camo_1337_col.png,stream",
+        "unk_c089ac16": "shield_camo_1337_skull.png,stream",
+        "unk_c089ac15": "shield_camo_clear.png",
+        "unk_c089ac14": "shield_camo_clear.png"
+    },
+    "values": {
+        "layer1Flipbook": 1,
+        "layer1FlipbookGrid": [ 64, 1 ],
+        "layer1FlipbookTime": 0.0333,
+        "layer1Tile": [ 1, 1 ],
+        "layer1Tint": [ 0.55, 0.55, 0.55 ],
+        "layerAlpha": 6,
+        "layer2Scroll": [ 0, 0 ],
+        "layer2Tint": [ 0, 0, 0 ],
+        "layer3Scroll": [ 0, 0 ],
+        "layer3Tint": [ 0, 0, 0 ],
+        "distortionAmount": [ 0, 0, 0 ]
+    }
+}

@@ -2,9 +2,9 @@
     "name": "shield_camo_space",
     "template": "../templates/camo_layers.json",
     "textures": {
-        "colorMap": "shield_camo_space_col.png",
-        "unk_c089ac16": "shield_camo_space_stars.png",
-        "unk_c089ac15": "shield_camo_space_stars.png",
+        "colorMap": "shield_camo_space_col.png,stream",
+        "unk_c089ac16": "shield_camo_space_stars.png,stream",
+        "unk_c089ac15": "shield_camo_space_stars.png,stream",
         "unk_c089ac14": "shield_camo_clear.png"
     },
     "values": {

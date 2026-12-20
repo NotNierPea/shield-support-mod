@@ -40,6 +40,16 @@
                     ]
                 }
             ]
+        },
+        "402": {
+            "materials": [
+                {
+                    "template": 2,
+                    "camoMaterialChannels": [
+                        { "camoMaterial": "materials/shield_camo_1337.json", "scaleX": 1, "scaleY": 1 }
+                    ]
+                }
+            ]
         }
     }
 }

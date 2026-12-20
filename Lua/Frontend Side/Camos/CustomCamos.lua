@@ -50,10 +50,47 @@ local function EventState( event )
 	return CoD.ShieldCommunity and CoD.ShieldCommunity[event]
 end
 
--- a camo of a community event not done yet can't be put on
+--[[
+	Event "quests_1337": the camo is the player's own once the main quest of every game map is done on the 1337 difficulty
+	(zmDifficulty 4), all but Classified's (zm_office: impossible there). Read from the client's own stats of the 1337
+	difficulty (custom_map_stats.cpp, the 1337 calling card's stat), so locked with an older client.
+]]
+local QUESTS_1337 = "quests_1337"
+local QUEST_1337_MAPS = {
+	{ "zm_zodt8", "Voyage of Despair" },
+	{ "zm_towers", "IX" },
+	{ "zm_escape", "Blood of the Dead" },
+	{ "zm_mansion", "Dead of the Night" },
+	{ "zm_red", "Ancient Evil" },
+	{ "zm_white", "Alpha Omega" },
+	{ "zm_orange", "Tag der Toten" }
+}
+
+-- the maps done and the names of those left
+local function Quests1337()
+	local done, left = 0, {}
+	for _, map in ipairs( QUEST_1337_MAPS ) do
+		local value = 0
+		if ShieldFuncs ~= nil and ShieldFuncs.CustomMapStat ~= nil then
+			value = ShieldFuncs.CustomMapStat( map[1], false, "statsByGameType", "zclassic", "statsByDifficulty", 4, "stats", "MAIN_QUEST_COMPLETED", "statValue" ) or 0
+		end
+		if value > 0 then
+			done = done + 1
+		else
+			table.insert( left, map[2] )
+		end
+	end
+	return done, #QUEST_1337_MAPS, left
+end
+
+-- a camo of a community event not done yet, or of quests not all done, can't be put on
 local function IsLocked( event )
 	if event == nil or event == "" then
 		return false
+	end
+	if event == QUESTS_1337 then
+		local done, total = Quests1337()
+		return done < total
 	end
 	local state = EventState( event )
 	return not ( state ~= nil and state.done )
@@ -253,7 +290,22 @@ CoD.ShieldCustomCamos.new = function ( f1_arg0, f1_arg1, f1_arg2, f1_arg3, f1_ar
 
 		-- a community event's camo: its progress until the goal, LOCKED where EQUIPPED goes
 		local event = model.shieldEvent and model.shieldEvent:get() or ""
-		if IsLocked( event ) then
+		if event == QUESTS_1337 then
+			local done, total, left = Quests1337()
+			if done < total then
+				IndexCaption:setText( "1337 MAIN QUESTS" )
+				Index:setText( done .. " / " .. total )
+				About:setText( "Complete the main quest of every map on the 1337 difficulty (all but Classified). Left: " .. table.concat( left, ", " ) .. "." )
+				ProgressBack:setAlpha( 0.1 )
+				ProgressFill:setAlpha( 1 )
+				ProgressFill:setLeftRight( 0, 0, CARD_TEXT_LEFT, CARD_TEXT_LEFT + ( CARD_TEXT_RIGHT - CARD_TEXT_LEFT ) * done / total )
+				PillText:setText( "LOCKED" )
+				Pill:setAlpha( 1 )
+				PillText:setAlpha( 1 )
+				return
+			end
+			About:setText( ( model.shieldAbout:get() or "" ) .. ". Unlocked by every 1337 main quest." )
+		elseif IsLocked( event ) then
 			local state = EventState( event )
 			local current = state and state.current or 0
 			local goal = state and state.goal or 0

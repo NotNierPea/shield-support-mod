@@ -2,7 +2,7 @@
     "name": "shield_camo_digital",
     "template": "../templates/camo_basic.json",
     "textures": {
-        "colorMap": "shield_camo_digital_col.png"
+        "colorMap": "shield_camo_digital_col.png,stream"
     },
     "values": {
         "glossRange": [ 4, 8 ]
