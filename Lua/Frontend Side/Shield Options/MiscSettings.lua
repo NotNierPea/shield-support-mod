@@ -13,7 +13,6 @@ Engine[@"exec"](Engine[@"getprimarycontroller"](), "readjson shield_discordrpc c
 Engine[@"exec"](Engine[@"getprimarycontroller"](), "readjson shield_botsrandom lua botsrandom uint64_t 1")
 Engine[@"exec"](Engine[@"getprimarycontroller"](), "readjson shield_bots_custom lua bots_custom uint64_t 1")
 Engine[@"exec"](Engine[@"getprimarycontroller"](), "readjson shield_offline_perks lua offline_perks uint64_t 0")
-Engine[@"exec"](Engine[@"getprimarycontroller"](), "readjson shield_prevent_dw_disconnect demonware prevent_dw_disconnect bool false")
 Engine[@"exec"](Engine[@"getprimarycontroller"](), "readjson shield_ui_color lua ui_color uint64_t 0")
 Engine[@"exec"](Engine[@"getprimarycontroller"](), "readjson shield_director_blur lua director_blur uint64_t 0")
 Engine[@"exec"](Engine[@"getprimarycontroller"](), "readjson shield_diff_rounds lua diff_rounds uint64_t 0")
@@ -92,16 +91,6 @@ local function OnExtraDataChange ( f137_arg0, f137_arg1, f137_arg2, f137_arg3, f
 		Engine[@"setdvar"]("hash_1C1A8ED8D0BF271C", val)
 		Engine[@"setdvar"]("hash_4E1190045EF3588B", val)
 		Engine[@"setdvar"]("hash_49EF5478510B5AF3", val)
-	end
-
-	if dvar_name == "shield_prevent_dw_disconnect" then	
-		local str = "false"
-
-		if dvar_val_new == 1 then
-			str = "true"
-		end
-
-		Engine[@"exec"](Engine[@"getprimarycontroller"](), "writejson demonware prevent_dw_disconnect " .. str .. " bool")
 	end
 
 	if dvar_name == "shield_discordrpc" then	
@@ -212,17 +201,6 @@ DataSources.OptionalSettingsData = DataSourceHelpers.ListSetup( "OptionalSetting
 		}
 	}, nil, OnExtraDataChange ) )
 
-	table.insert( Settings, CoD.OptionsUtility.CreateDvarSettings( f138_arg0, @"shield/prevent_dw_disconnect", @"shield/prevent_dw_disconnect_desc", "shield_prevent_dw_disconnect", "shield_prevent_dw_disconnect", {
-		{
-			option = Engine[@"hash_4F9F1239CFD921FE"]( @"menu/off" ),
-			value = 0,
-			default = true
-		},
-		{
-			option = Engine[@"hash_4F9F1239CFD921FE"]( @"menu/on" ),
-			value = 1
-		}
-	}, nil, OnExtraDataChange ) )
 
 	table.insert( Settings, CoD.OptionsUtility.CreateDvarSettings( f138_arg0, @"shield/offline_perks", @"shield/offline_perks_desc", "shield_offline_perks", "shield_offline_perks", {
 		{
