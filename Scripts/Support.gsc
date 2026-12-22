@@ -191,15 +191,12 @@ CustomCharacterDialog()
      level.shield_callout_voices[#"wesker"] = "wesker";
     level.bcsounds[#"kill_dialog"][#"wesker"] = "killWesker";
 
-    // battlechatter's callout (level.var_17d1b660) picks a line by the specialist's name and has none for ours; its
-    // scorestreak request (level.var_cb4eb1d1) is wrapped to log what ours resolve
-    while(!isdefined(level.var_17d1b660) || !isdefined(level.var_cb4eb1d1))
+    // callout lines for ours
+    while(!isdefined(level.var_17d1b660))
      waitframe(1);
 
     level.shield_stock_callout = level.var_17d1b660;
     level.var_17d1b660 = &CustomCharacterCallout;
-    level.shield_stock_streak_dialog = level.var_cb4eb1d1;
-    level.var_cb4eb1d1 = &CustomCharacterStreakDialog;
 }
 
 // each player's character and outfit for the HUDs (OutfitPortraits.lua: an outfit of ours' own pictures, Peeks'): the
@@ -395,21 +392,6 @@ CharacterCallout(callout, voice)
 
     // its alias vox_<voice>_sgc_<kind>, hashed as the bank names it
     self playsoundontag(hash("vox_" + voice + "_sgc_" + kind), "J_Head");
-}
-
-// a scorestreak's request line (killstreaks.gsc: its requestdialogkey, the futz one), logged for ours
-CustomCharacterStreakDialog(dialogkey, futzkey)
-{
-    if(isdefined(self) && isplayer(self) && IsDialogOf(self, #"wesker"))
-    {
-        // (the key is a hash: not put in the text, a hash in a string is "unmatching types")
-        bundle = getscriptbundle(#"wesker");
-        alias = (isdefined(bundle) && isdefined(dialogkey)) ? bundle.(dialogkey) : undefined;
-        ShieldLog("^3Wesker scorestreak line: key " + (isdefined(dialogkey) ? "set" : "undefined") + ", alias " + (isdefined(alias) ? "found" : "undefined")
-            + ", specialist dialog " + (isdefined(level.allowspecialistdialog) && level.allowspecialistdialog ? "on" : "off") + ", current " + (isdefined(self.currentkillstreakdialog) ? "set" : "none"));
-    }
-
-    self [[level.shield_stock_streak_dialog]](dialogkey, futzkey);
 }
 
 // the game's own roles of this mode's table (zombies 30, multiplayer 17, Blackout 76): ours come after them (shield-client custom_zones)
