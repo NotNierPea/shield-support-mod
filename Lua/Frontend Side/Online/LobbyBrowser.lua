@@ -188,6 +188,19 @@ local function MissingMap( map )
 	return "restart", row
 end
 
+-- a picture by link
+local function IsWebPicture( picture )
+	return type( picture ) == "string" and string.find( picture, "://", 1, true ) ~= nil
+end
+
+-- the question mark for one that isn't there
+local function KnownPicture( picture )
+	if type( picture ) ~= "string" or IsWebPicture( picture ) or ShieldFuncs == nil or ShieldFuncs.CatalogPicture == nil then
+		return picture
+	end
+	return ( ShieldFuncs.CatalogPicture( picture, false ) )
+end
+
 -- what a row shows of a lobby: the map and the gametype its host tells, as the game names them. No playlist: a host can change both.
 -- title is the map as the host names it, for a map this game does not have.
 local function DescribeLobby( mode, map, gametype, title )
@@ -221,7 +234,7 @@ local function DescribeLobby( mode, map, gametype, title )
 
 			-- the previews are in support.ff: there without the map
 			if known ~= nil and #known.previews > 0 then
-				info.image = known.previews[1]
+				info.image = KnownPicture( known.previews[1] )
 			end
 
 			if known ~= nil and not IsBlankText( known.title ) then
@@ -277,11 +290,13 @@ end
 
 -- A picture in a box that cuts what is over (setUseStencil): the pictures of the game are not all of one shape,
 -- so it is made as large as the box needs in its own shape, centred, and never squeezed into the box.
-local function SetPreviewImage( image, name, width, height )
+local function DrawPicture( image, name, width, height, imageWidth, imageHeight )
 	-- a picture some tables of the game give registered already, as userdata, draws nothing when it is registered again
 	image:setImage( type( name ) == "userdata" and name or RegisterImage( name ) )
 
-	local imageWidth, imageHeight = image:getImageDimensions()
+	if imageWidth == nil or imageWidth <= 0 then
+		imageWidth, imageHeight = image:getImageDimensions()
+	end
 
 	if imageWidth == nil or imageHeight == nil or imageWidth <= 0 or imageHeight <= 0 then
 		image:setLeftRight( 0, 1, 0, 0 )
@@ -295,6 +310,50 @@ local function SetPreviewImage( image, name, width, height )
 
 	image:setLeftRight( 0.5, 0.5, -halfWidth, halfWidth )
 	image:setTopBottom( 0.5, 0.5, -halfHeight, halfHeight )
+end
+
+-- changes when a web picture is loaded
+local function WebPicturesModel()
+	return Engine[@"createmodel"]( Engine[@"getglobalmodel"](), "ShieldWebPictures" )
+end
+
+CoD.Shield.ModManagerPictureReady = function ()
+	local model = WebPicturesModel()
+	model:set( ( ( model:get() ) or 0 ) + 1 )
+end
+
+-- the grid while it loads
+local function DrawWebPicture( image )
+	local picture = image.WebPicture
+	if picture == nil then
+		return
+	end
+
+	local name, imageWidth, imageHeight = "mm_unknown_mod", 0, 0
+	if ShieldFuncs ~= nil and ShieldFuncs.CatalogPicture ~= nil then
+		name, imageWidth, imageHeight = ShieldFuncs.CatalogPicture( picture.link, picture.height > 160 )
+	end
+
+	DrawPicture( image, name ~= "" and name or @"uie_ui_menu_emblem_grid", picture.width, picture.height, imageWidth, imageHeight )
+end
+
+local function SetPreviewImage( image, name, width, height )
+	if not IsWebPicture( name ) then
+		image.WebPicture = nil
+		DrawPicture( image, name, width, height )
+		return
+	end
+
+	image.WebPicture = { link = name, width = width, height = height }
+	DrawWebPicture( image )
+
+	-- drawn again when loaded
+	if image.WebPictureReady == nil then
+		image.WebPictureReady = function ()
+			DrawWebPicture( image )
+		end
+		image:subscribeToModel( WebPicturesModel(), image.WebPictureReady )
+	end
 end
 
 -- a text cut to what a row has room for
@@ -719,6 +778,7 @@ CoD.ShieldDWGameServerRowList.new = function ( f1_arg0, f1_arg1, f1_arg2, f1_arg
 
 	-- what of the maps is installed, for the lobbies of a map this game does not have
 	Engine[@"exec"]( Engine[@"getprimarycontroller"](), "MM_push_mods" )
+	Engine[@"exec"]( Engine[@"getprimarycontroller"](), "MM_check_catalogs" )
 
 	LobbyFailedModel():set( 0 )
 	AskForLobbies()
@@ -1482,6 +1542,7 @@ CoD.Shield.BrowserUI = {
 	NewBrowserButton = NewBrowserButton,
 	OnBrowserButton = OnBrowserButton,
 	SetPreviewImage = SetPreviewImage,
+	KnownPicture = KnownPicture,
 	AddBottomFade = AddBottomFade,
 	ShortenText = ShortenText,
 	IsBlankText = IsBlankText,

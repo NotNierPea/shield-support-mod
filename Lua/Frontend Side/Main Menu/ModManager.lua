@@ -8,304 +8,13 @@ CoD.ShieldInitLuaFile()
 
 ---------------------------
 
--- "previews": the card's pictures of a map or a mod, images of support.ff (support_ff/images, a zone line each), the
--- arrows on the picture go through them; without, the card shows its usual picture and no arrows
-
--- custom maps: "link" its zip (one with shield_map.json); "asset" its name in the shield-MM-mods release, whose <asset>_<version>.zip is used when there
-local MapsCatalog = {
-	{
-		id = "zm_park",
-		asset = "zm_park",
-		title = "Giddy Park",
-		modes = { "zm" },
-		author = "peawhatever",
-		base = "zm_towers",
-		image = "zm_park_preview",
-		previews = { "mm_prev_zm_park_1" },
-		desc ="Come on down to Giddy Park! We got rides, booths, and water features/bathrooms! Located between Dave Manor and that zombie HQ-we-shall-not-name, Giddy Park is a place to go nuts with your friends.",
-		-- not out yet: shown, no download
-		soon = true
-	},
-	{
-		id = "zm_giant",
-		asset = "zm_giant",
-		title = "The Giant",
-		modes = { "zm" },
-		author = "peawhatever",
-		base = "zm_white",
-		image = "zm_giant_preview",
-		previews = { "mm_prev_zm_giant_1" },
-		desc = "After witnessing Richtofen execute his future self, Dempsey, Nikolai and Takeo had no choice but to fight alongside the Doctor against the shambling army of the undead once again. Though they survived to see another day, none of them were prepared for what came next.\nIncludes every Black Ops 3 weapon."
-	},
-	{
-		id = "zm_room",
-		asset = "zm_room",
-		title = "First Room Challenge",
-		modes = { "zm" },
-		author = "peawhatever",
-		base = "zm_towers",
-		image = "zm_room_preview",
-		previews = { "mm_prev_zm_room_1" },
-		desc = "First room challenge and first custom map for BO4 Zombies.\nAssets and stuff by:\nGenEnix - Freddy and the wiki for voicelines\nCrash Twinsanity - Cortex model and sounds\nHarryBo21 - SOe and DE Wonder Weapons\nWetEgg - Announcers/BO7 To BO3 SAT Sawblade Trap\nLogical and NSZ (NateSmithZombies) - More powerups",
-		link = "github.com/NotNierPea/shield-MM-mods/releases/download/release/zm_room_1.0.0.zip"
-	},
-	{
-		id = "zm_nacht",
-		asset = "zm_nacht",
-		title = "Nacht der Untoten",
-		modes = { "zm" },
-		author = "peawhatever",
-		base = "zm_office",
-		image = "zm_nacht_preview",
-		previews = { "mm_prev_zm_nacht_1" },
-		desc = "Your old classic BO3's Nacht survival map.",
-		link = "github.com/NotNierPea/shield-MM-mods/releases/download/release/zm_nacht_1.0.0.zip"
-	},
-	{
-		id = "mp_room",
-		asset = "mp_room",
-		title = "First Room Challenge",
-		modes = { "mp" },
-		author = "peawhatever",
-		base = "mp_frenetic",
-		image = "mp_room_preview",
-		previews = { "mm_prev_mp_room_1" },
-		desc = "An empty ground battle.",
-		link = "github.com/NotNierPea/shield-MM-mods/releases/download/release/mp_room_0.1.0.zip"
-	},
-	{
-		id = "wz_room",
-		asset = "wz_room",
-		title = "First Room Challenge",
-		modes = { "wz" },
-		author = "peawhatever",
-		base = "wz_open_skyscrapers",
-		image = "wz_room_preview",
-		previews = { "mm_prev_wz_room_1" },
-		desc = "An empty ground battle.",
-		link = "github.com/NotNierPea/shield-MM-mods/releases/download/release/wz_room_0.1.0.zip"
-	},
-	{
-		id = "mp_bully",
-		asset = "mp_bully",
-		title = "Bullworth",
-		modes = { "mp" },
-		author = "peawhatever",
-		base = "mp_frenetic",
-		image = "mp_bully_preview",
-		previews = { "mm_prev_mp_bully_1" },
-		desc = "Mid-to-Big Map Battleground.",
-		link = "github.com/NotNierPea/shield-MM-mods/releases/download/release/mp_bully_0.1.0.zip"
-	}
-}
-
--- "folder" is the one the zip puts in project-bo4/mods: how an installed mod is known; "link" its zip; "asset" its name in the shield-MM-mods release
-local ModsCatalog = {
-	{
-		folder = "EnhancementModT8",
-		title = "Enhancement Mod",
-		modes = { "zm" },
-		author = "peawhatever",
-		icon = "ui_menu_ftue_zm_custom_mutations",
-		desc = "Improves the zombies experience with a lot of mods and a config in a menu.",
-		asset = "EnhancementModT8",
-		restart = true,
-		link = "github.com/NotNierPea/shield-MM-mods/releases/download/release/EnhancementModT8_1.0.0.zip"
-	},
-	{
-		folder = "RushModT8",
-		title = "Rush Mod",
-		modes = { "zm" },
-		author = "peawhatever",
-		icon = "mod_manager_rush",
-		desc = "Chaos Mod like for zombies, a lot of ducks too.",
-		asset = "RushModT8",
-		link = "github.com/NotNierPea/shield-MM-mods/releases/download/release/RushModT8.zip"
-	},
-	{
-		folder = "atianmenu",
-		title = "Atian Mod Menu",
-		modes = { "mp", "zm", "wz" },
-		author = "ATE47",
-		icon = "mod_manager_french",
-		desc = "A really cool looking mod menu by a french man. Note: might randomly crash in long sessions..",
-		link = "github.com/ate47/t8-atian-menu/releases/download/latest_build/BlackOps4_shield_atianmenu.zip"
-	},
-	{
-		folder = "BlackOps4Menu",
-		title = "Black Ops 4 Menu",
-		modes = { "mp", "zm", "wz" },
-		author = "Kam",
-		icon = "mod_manager_kim",
-		desc = "A menu made for Blackout, Multiplayer and Zombies. The code as easy to read as possible for devs.",
-		asset = "BlackOps4Menu",
-		link = "github.com/NotNierPea/shield-MM-mods/releases/download/release/BlackOps4Menu.zip"
-	},
-	{
-		folder = "survival",
-		title = "Survival Maps",
-		modes = { "zm" },
-		author = "GerardS0406",
-		icon = "mod_manager_surv",
-		desc = "Survival mod, first room only like.",
-		asset = "survival",
-		link = "github.com/NotNierPea/shield-MM-mods/releases/download/release/survival.zip"
-	},
-	{
-		folder = "abdom",
-		title = "Abomination Menu",
-		modes = { "zm" },
-		author = "SirCryptic",
-		icon = "mod_manager_abom",
-		desc = "Mod Menu made for zombies.",
-		asset = "abdom",
-		link = "github.com/NotNierPea/shield-MM-mods/releases/download/release/abdom.zip"
-	},
-	{
-		folder = "Synergy",
-		title = "Synergy Mod Menu",
-		modes = { "mp", "zm" },
-		author = "SyndiShanX",
-		icon = "mod_manager_synergy",
-		desc = "Mod Menu made for zombies and multiplayer.",
-		link = "syndishanx.github.io/Synergy-GSC-Menu/BO4/Synergy.zip"
-	},
-	{
-		folder = "Gun_Game",
-		title = "Gun Game",
-		modes = { "zm" },
-		author = "SyndiShanX",
-		icon = "ui_menu_ftue_zm_tutorial_mode",
-		desc = "Gun Game mod for zombies.",
-		link = "syndishanx.github.io/Synergy-GSC-Menu/BO4/Gun_Game.zip"
-	},
-	{
-		folder = "TimersMod",
-		title = "Round Timer",
-		modes = { "zm" },
-		author = "RealD4rk9",
-		icon = "mod_manager_timers",
-		desc = "Adds a round timer to zombies.",
-		asset = "TimersMod",
-		link = "github.com/NotNierPea/shield-MM-mods/releases/download/release/TimersMod.zip"
-	},
-	{
-		folder = "zm_zodt8_day",
-		title = "VOD Day",
-		modes = { "zm" },
-		author = "peawhatever",
-		icon = "mod_manager_vod_day",
-		previews = { "mm_prev_vod_day_1" },
-		desc = "Voyage of Despair in broad daylight: sunshine, a blue sky and open sea instead of the night.",
-		asset = "zm_zodt8_day",
-		restart = true,
-		link = "github.com/NotNierPea/shield-MM-mods/releases/download/release/zm_zodt8_day_1.0.0.zip"
-	},
-	{
-		folder = "zm_orange_night",
-		title = "Tag Space",
-		modes = { "zm" },
-		author = "peawhatever",
-		icon = "mod_manager_tag_space",
-		previews = { "mm_prev_tag_space_1" },
-		desc = "Tag der Toten at night, under the sky of Mars.",
-		asset = "zm_orange_night",
-		restart = true,
-		link = "github.com/NotNierPea/shield-MM-mods/releases/download/release/zm_orange_night_1.0.0.zip"
-	},
-	{
-		folder = "wz_open_skyscrapers_night",
-		title = "Blackout Night",
-		modes = { "wz" },
-		author = "peawhatever",
-		icon = "mod_manager_blackout_night",
-		previews = { "mm_prev_blackout_night_1" },
-		desc = "Blackout at night, under the sky of Mars.",
-		asset = "wz_open_skyscrapers_night",
-		restart = true,
-		link = "github.com/NotNierPea/shield-MM-mods/releases/download/release/wz_open_skyscrapers_night_1.0.0.zip"
-	},
-	{
-		folder = "zm_escape_day",
-		title = "BOTD Day",
-		modes = { "zm" },
-		author = "peawhatever",
-		icon = "mod_manager_botd_day",
-		previews = { "mm_prev_botd_day_1", "mm_prev_botd_day_2", "mm_prev_botd_day_3" },
-		desc = "Blood of the Dead in daytime using MP's Seaside map sun, sky and sea haze.",
-		asset = "zm_escape_day",
-		restart = true,
-		link = "github.com/NotNierPea/shield-MM-mods/releases/download/release/zm_escape_day_1.0.0.zip"
-	},
-	{
-		folder = "zm_mansion_sunset",
-		title = "DOTN Sunset",
-		modes = { "zm" },
-		author = "peawhatever",
-		icon = "mod_manager_dotn_sunset",
-		previews = { "mm_prev_dotn_sunset_1", "mm_prev_dotn_sunset_2", "mm_prev_dotn_sunset_3" },
-		desc = "Dead of the Night at sunset using MP's Seaside Sunset map sun, sky and haze.",
-		asset = "zm_mansion_sunset",
-		restart = true,
-		link = "github.com/NotNierPea/shield-MM-mods/releases/download/release/zm_mansion_sunset_1.0.0.zip"
-	},
-	{
-		folder = "zm_white_night",
-		title = "AO Night",
-		modes = { "zm" },
-		author = "peawhatever",
-		icon = "mod_manager_ao_night",
-		previews = { "mm_prev_ao_night_1", "mm_prev_ao_night_2", "mm_prev_ao_night_3" },
-		desc = "Alpha Omega at night using Blood of the Dead's moon, sky and lighting.",
-		asset = "zm_white_night",
-		restart = true,
-		link = "github.com/NotNierPea/shield-MM-mods/releases/download/release/zm_white_night_1.0.0.zip"
-	},
-	{
-		folder = "zm_towers_night",
-		title = "IX Night",
-		modes = { "zm" },
-		author = "peawhatever",
-		icon = "mod_manager_ix_night",
-		previews = { "mm_prev_ix_night_1", "mm_prev_ix_night_2", "mm_prev_ix_night_3" },
-		desc = "IX at night using Blood of the Dead's moon, sky and lighting.",
-		asset = "zm_towers_night",
-		restart = true,
-		link = "github.com/NotNierPea/shield-MM-mods/releases/download/release/zm_towers_night_1.0.0.zip"
-	},
-	{
-		folder = "fnaf",
-		title = "Five Nights at Freddy's 4",
-		-- played from the main menu: no MP/ZM/WZ pills, shown under every filter
-		tags = false,
-		author = "peawhatever",
-		icon = "mod_manager_fnaf",
-		previews = { "mm_prev_fnaf_1" },
-		desc = "The original classic horror FNAF game. to play it, press the PLAY FNAF button in main menu. Original game by Scott Cawthon.",
-		asset = "fnaf",
-		restart = true,
-		link = "github.com/NotNierPea/shield-MM-mods/releases/download/release/fnaf_1.0.0.zip"
-	},
-	{
-		folder = "astro_homunculus",
-		title = "Astro Homunculus",
-		modes = { "zm" },
-		author = "peawhatever",
-		icon = "mod_manager_astro",
-		previews = { "mm_prev_astro_1", "mm_prev_astro_2" },
-		desc = "Astro bot as the Homunculus. in zombies.",
-		asset = "astro_homunculus",
-		restart = true,
-		link = "github.com/NotNierPea/shield-MM-mods/releases/download/release/astro_homunculus_1.0.0.zip"
-	}
-}
-
----------------------------
-
 -- what the client told: the mods folders, the maps it installed or found, the files waiting for a restart
 local ModState = {
 	mods = {},
 	maps = {},
+	-- from the github catalogs
+	mapsCatalog = {},
+	modsCatalog = {},
 	pending = 0,
 	-- by the release zip's lower case name: { name, version, url }; "loading", "ok" or "failed"
 	releases = {},
@@ -375,11 +84,12 @@ CoD.Shield.DownloadedModCallback = function(event_name, event_table)
 		message = event_table.message
 	end
 
-	if event_name == "mod_download_complete" and ModState.downloading ~= nil then
-		CoD.ShieldModRestart[ModState.downloading] = true
+	if event_name == "mod_download_complete" and ModState.downloadingKey ~= nil then
+		CoD.ShieldModRestart[ModState.downloadingKey] = true
 	end
 	ModState.status = "Idle"
 	ModState.downloading = nil
+	ModState.downloadingKey = nil
 	ShowManagerStatus()
 
 	if CoD.Shield.OnModManagerDownload then
@@ -423,6 +133,76 @@ CoD.Shield.ModManagerModListUpdate = function(event_name, event_table)
 			ModState.versions[string.lower(name)] = version
 		end
 	end
+
+	if CoD.Shield.OnModListChanged then
+		CoD.Shield.OnModListChanged()
+	end
+end
+
+-- "a|b" to a list
+local function SplitList( text )
+	local list = {}
+	for part in string.gmatch( text or "", "[^|]+" ) do
+		table.insert( list, part )
+	end
+	return list
+end
+
+-- empty is not set
+local function GivenText( text )
+	if type( text ) == "string" and text ~= "" then
+		return text
+	end
+	return nil
+end
+
+-- a catalog entry from the client
+local function CatalogEntry( sent )
+	local entry = {
+		id = sent.id,
+		folder = sent.id,
+		title = sent.title,
+		author = sent.author,
+		desc = sent.desc,
+		base = GivenText( sent.base ),
+		image = GivenText( sent.image ),
+		icon = GivenText( sent.image ),
+		asset = GivenText( sent.asset ),
+		link = GivenText( sent.link ),
+		version = GivenText( sent.version ),
+		modes = SplitList( sent.modes ),
+		previews = SplitList( sent.previews ),
+		soon = sent.soon == true,
+		restart = sent.restart == true,
+		tags = sent.tags ~= false
+	}
+
+	-- name and version of its zip
+	local zip = entry.link and string.match( entry.link, "([^/]+)%.[zZ][iI][pP]" )
+	if zip ~= nil then
+		entry.zip = string.gsub( zip, "_%d[%d%.]*%.%d+$", "" )
+		entry.version = entry.version or string.match( zip, "_(%d[%d%.]*%.%d+)$" )
+	end
+
+	return entry
+end
+
+local function CatalogEntries( sent )
+	local list = {}
+	if type( sent ) == "table" then
+		for _, entry in ipairs( sent ) do
+			if type( entry ) == "table" and type( entry.id ) == "string" then
+				table.insert( list, CatalogEntry( entry ) )
+			end
+		end
+	end
+	return list
+end
+
+-- the github catalogs from the client
+CoD.Shield.ModManagerCatalogs = function(event_name, event_table)
+	ModState.mapsCatalog = CatalogEntries( event_table.maps )
+	ModState.modsCatalog = CatalogEntries( event_table.mods )
 
 	if CoD.Shield.OnModListChanged then
 		CoD.Shield.OnModListChanged()
@@ -519,6 +299,14 @@ local function LinkOf( entry, release )
 	return entry and entry.link
 end
 
+-- the version its zip has now
+local function VersionOf( entry, release )
+	if release ~= nil then
+		return release.version
+	end
+	return entry ~= nil and entry.asset == nil and entry.version or ""
+end
+
 -- installed at an older version than the release's, or at none known while the release has one
 local function NeedsUpdate( version, installedVersion )
 	if version == "" then
@@ -537,11 +325,11 @@ local function MapRow( entry, installed )
 		author = entry and entry.author or installed.author or "",
 		desc = entry and entry.desc or installed.description or "",
 		modes = entry and entry.modes or { ModeOfMap( installed.mode ) },
-		version = release and release.version or "",
+		version = VersionOf( entry, release ),
 		installedVersion = installed and installed.version or "",
 		link = LinkOf( entry, release ),
 		asset = entry and entry.asset,
-		shared = entry and entry.shared or {},
+		shared = {},
 		base = entry and entry.base or "zm_towers",
 		image = entry and entry.image or ( ( entry and entry.id or installed.id ) .. "_preview" ),
 		previews = entry and entry.previews or {}
@@ -579,8 +367,8 @@ end
 -- for the lobby browser: a map as the Mod Manager knows it (its title, previews, status, problem), nil for one it does not
 CoD.Shield.ModManagerMap = function ( id )
 	local entry = nil
-	for _, listed in ipairs( MapsCatalog ) do
-		if listed.id == id then
+	for _, listed in ipairs( ModState.mapsCatalog ) do
+		if entry == nil and listed.id == id then
 			entry = listed
 		end
 	end
@@ -613,7 +401,7 @@ local function ModRow( entry, installed )
 		desc = entry and entry.desc or "A mod in project-bo4\\mods that isn't in the list of downloads.",
 		modes = entry and entry.modes or {},
 		noTags = entry ~= nil and entry.tags == false,
-		version = release and release.version or "",
+		version = VersionOf( entry, release ),
 		installedVersion = "",
 		link = LinkOf( entry, release ),
 		asset = entry and entry.asset,
@@ -623,8 +411,9 @@ local function ModRow( entry, installed )
 		target = installed and installed.name or ( entry and entry.folder )
 	}
 
-	if installed ~= nil and entry ~= nil and entry.asset ~= nil then
-		row.installedVersion = ModState.versions[string.lower( entry.asset )] or ""
+	local zip = entry and ( entry.asset or entry.zip )
+	if installed ~= nil and zip ~= nil then
+		row.installedVersion = ModState.versions[string.lower( zip )] or ""
 	end
 
 	if installed == nil then
@@ -671,7 +460,7 @@ local function BuildManagerRows()
 	if ModState.tab == "maps" then
 		local listed = {}
 
-		for _, entry in ipairs( MapsCatalog ) do
+		for _, entry in ipairs( ModState.mapsCatalog ) do
 			listed[entry.id] = true
 			table.insert( ManagerRows, MapRow( entry, ModState.maps[entry.id] ) )
 		end
@@ -694,19 +483,27 @@ local function BuildManagerRows()
 			installed[string.lower( mod.name )] = mod
 		end
 
-		for _, entry in ipairs( ModsCatalog ) do
-			local mod = installed[string.lower( entry.folder )]
-			installed[string.lower( entry.folder )] = nil
-			table.insert( ManagerRows, ModRow( entry, mod ) )
+		local listed = {}
+		for _, entry in ipairs( ModState.modsCatalog ) do
+			local folder = string.lower( entry.folder )
+			listed[folder] = true
+			table.insert( ManagerRows, ModRow( entry, installed[folder] ) )
 		end
 
 		-- T8ShieldSupport is this mod: not one to remove from here
 		for _, mod in ipairs( ModState.mods ) do
 			local name = string.lower( mod.name )
-			if installed[name] ~= nil and name ~= "t8shieldsupport" then
+			if not listed[name] and name ~= "t8shieldsupport" then
 				table.insert( ManagerRows, ModRow( nil, mod ) )
 			end
 		end
+	end
+
+	-- two catalogs can have the same one
+	local same = {}
+	for _, row in ipairs( ManagerRows ) do
+		same[row.key] = ( same[row.key] or 0 ) + 1
+		row.uid = same[row.key] == 1 and row.key or ( row.key .. "#" .. same[row.key] )
 	end
 
 	-- what the filter and the search leave
@@ -719,9 +516,9 @@ local function BuildManagerRows()
 	ManagerRows = shown
 end
 
-local function FindManagerRow( key )
+local function FindManagerRow( uid )
 	for index, row in ipairs( ManagerRows ) do
-		if row.key == key then
+		if row.uid == uid then
 			return row, index
 		end
 	end
@@ -747,20 +544,27 @@ local function RowTags( row )
 	return tags
 end
 
+-- the question mark for one that isn't there
+local function KnownPicture( picture )
+	return CoD.Shield.BrowserUI.KnownPicture( picture )
+end
+
 -- the picture of a row: a map's first preview (support.ff, there installed or not), else its own once its zones are
 -- loaded, its base map's before
 local function RowImage( row )
 	if row.kind == "map" then
 		if #row.previews > 0 then
-			return row.previews[1]
+			return KnownPicture( row.previews[1] )
 		elseif IsMapLoaded( row.key ) then
-			return row.image
+			return KnownPicture( row.image )
 		end
-		return MapNameToMapImage( row.base )
+
+		local image = MapNameToMapImage( row.base )
+		return ( image ~= nil and image ~= "$black" ) and image or "mm_unknown_mod"
 	end
 
 	-- a mod of the list has its icon; one put in mods by hand a question mark (support.ff)
-	return row.icon or "mm_unknown_mod"
+	return KnownPicture( row.icon or "mm_unknown_mod" )
 end
 
 DataSources.ShieldModManagerRowsEmpty = DataSourceHelpers.ListSetup( "ShieldModManagerRowsEmpty", function ( f3_arg0, f3_arg1 )
@@ -774,7 +578,7 @@ DataSources.ShieldModManagerRows = DataSourceHelpers.ListSetup( "ShieldModManage
 		table.insert( items, {
 			models = {
 				Title = row.title,
-				Key = row.key,
+				Key = row.uid,
 				Index = index
 			},
 			properties = {
@@ -1045,7 +849,7 @@ CoD.ShieldModManagerBody.new = function ( f1_arg0, f1_arg1, f1_arg2, f1_arg3, f1
 			return
 		end
 
-		if ModState.downloading == row.key then
+		if ModState.downloading == row.uid then
 			SetButtonWords( button, "CANCEL" )
 			button:setAlpha( 1 )
 			return
@@ -1078,9 +882,9 @@ CoD.ShieldModManagerBody.new = function ( f1_arg0, f1_arg1, f1_arg2, f1_arg3, f1
 		local index = 1
 
 		if count > 0 then
-			index = math.min( ModState.preview[row.key] or 1, count )
-			ModState.preview[row.key] = index
-			UI.SetPreviewImage( CardImage, row.previews[index], MM_CARD_RIGHT - MM_CARD_LEFT, MM_CARD_IMAGE_HEIGHT )
+			index = math.min( ModState.preview[row.uid] or 1, count )
+			ModState.preview[row.uid] = index
+			UI.SetPreviewImage( CardImage, KnownPicture( row.previews[index] ), MM_CARD_RIGHT - MM_CARD_LEFT, MM_CARD_IMAGE_HEIGHT )
 		elseif row ~= nil then
 			UI.SetPreviewImage( CardImage, RowImage( row ), MM_CARD_RIGHT - MM_CARD_LEFT, MM_CARD_IMAGE_HEIGHT )
 		end
@@ -1234,7 +1038,7 @@ CoD.ShieldModManagerBody.new = function ( f1_arg0, f1_arg1, f1_arg2, f1_arg3, f1
 	-- the row picked: the one of before when it is still there, else the first
 	local function PickRow( key )
 		if FindManagerRow( key ) == nil then
-			key = ManagerRows[1] and ManagerRows[1].key or nil
+			key = ManagerRows[1] and ManagerRows[1].uid or nil
 		end
 
 		ModState.selected[ModState.tab] = key
@@ -1355,7 +1159,7 @@ CoD.ShieldModManagerBody.new = function ( f1_arg0, f1_arg1, f1_arg2, f1_arg3, f1
 
 		if row == nil then
 			return Refuse( "Pick something in the list first." )
-		elseif ModState.downloading == row.key then
+		elseif ModState.downloading == row.uid then
 			-- its download: the client tells it back as a failed one, which puts the button back
 			PlaySoundAlias( "uin_toggle_generic" )
 			ModState.status = "Cancelling.."
@@ -1374,7 +1178,8 @@ CoD.ShieldModManagerBody.new = function ( f1_arg0, f1_arg1, f1_arg2, f1_arg3, f1
 		CoD.EnhPrintInfo( "MM_download_mod", row.link )
 
 		ModState.status = "Starting the download.."
-		ModState.downloading = row.key
+		ModState.downloading = row.uid
+		ModState.downloadingKey = row.key
 		ShowProgress()
 		ShowPrimaryButton( row )
 
@@ -1429,7 +1234,7 @@ CoD.ShieldModManagerBody.new = function ( f1_arg0, f1_arg1, f1_arg2, f1_arg3, f1
 		end
 
 		PlaySoundAlias( "uin_paint_image_flip_toggle" )
-		ModState.preview[row.key] = ( ( ModState.preview[row.key] or 1 ) - 1 + step ) % #row.previews + 1
+		ModState.preview[row.uid] = ( ( ModState.preview[row.uid] or 1 ) - 1 + step ) % #row.previews + 1
 		ShowPreview( row )
 		FadeInPicture()
 	end
@@ -1505,6 +1310,9 @@ CoD.ShieldModManagerBody.new = function ( f1_arg0, f1_arg1, f1_arg2, f1_arg3, f1
 
 	-- and it is asked for them again: one can be new since the game started
 	Engine[@"exec"]( Engine[@"getprimarycontroller"](), "MM_push_mods" )
+
+	-- and the github catalogs
+	Engine[@"exec"]( Engine[@"getprimarycontroller"](), "MM_check_catalogs" )
 
 	-- and the release's versions (an older client has no such command: the entries' own links are used)
 	Engine[@"exec"]( Engine[@"getprimarycontroller"](), "MM_check_releases" )
@@ -1756,7 +1564,7 @@ CoD.ShieldModManagerRow.new = function ( f1_arg0, f1_arg1, f1_arg2, f1_arg3, f1_
 		local look = StatusLooks[row.status] or StatusLooks.get
 
 		-- what the click reads of the row
-		self.RowKey = row.key
+		self.RowKey = row.uid
 
 		Accent:setRGB( color.r, color.g, color.b )
 		Tint:setRGB( color.r, color.g, color.b )
