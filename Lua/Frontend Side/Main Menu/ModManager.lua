@@ -516,6 +516,17 @@ local function BuildManagerRows()
 	ManagerRows = shown
 end
 
+-- the rows as text, to know when they changed
+local function RowsText()
+	local parts = { ModState.tab }
+	for _, row in ipairs( ManagerRows ) do
+		for _, value in ipairs( { row.uid, row.title, row.author, row.status, row.version, row.installedVersion, row.icon or row.image or "", table.concat( row.modes, "," ), table.concat( row.previews, "," ) } ) do
+			table.insert( parts, value )
+		end
+	end
+	return table.concat( parts, "|" )
+end
+
 local function FindManagerRow( uid )
 	for index, row in ipairs( ManagerRows ) do
 		if row.uid == uid then
@@ -1045,10 +1056,19 @@ CoD.ShieldModManagerBody.new = function ( f1_arg0, f1_arg1, f1_arg2, f1_arg3, f1
 		ModManagerModel( "selected" ):set( key or "" )
 	end
 
-	local function RefillManager()
+	local shownRows = nil
+
+	-- changed: only when the rows are others
+	local function RefillManager( changed )
 		BuildManagerRows()
 		PickRow( ModState.selected[ModState.tab] )
 		ShowManager()
+
+		local rows = RowsText()
+		if changed and rows == shownRows then
+			return
+		end
+		shownRows = rows
 
 		Rows:addElement( LUI.UITimer.newElementTimer( 5, true, function ()
 			ReloadRows()
@@ -1293,8 +1313,18 @@ CoD.ShieldModManagerBody.new = function ( f1_arg0, f1_arg1, f1_arg2, f1_arg3, f1
 	Rows.id = "Rows"
 
 	-- the client told its mods and maps: the rows a moment later, as the browser fills its own
+	-- (several can come at once: one refill for them)
+	local refillWaits = false
 	CoD.Shield.OnModListChanged = function ()
-		RefillManager()
+		if refillWaits then
+			return
+		end
+		refillWaits = true
+
+		self:addElement( LUI.UITimer.newElementTimer( 50, true, function ()
+			refillWaits = false
+			RefillManager( true )
+		end ) )
 	end
 
 	CoD.Shield.OnModManagerStatus = function ()
