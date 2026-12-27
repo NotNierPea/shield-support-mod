@@ -408,7 +408,9 @@ local function ModRow( entry, installed )
 		icon = entry and entry.icon,
 		previews = entry and entry.previews or {},
 		-- the folder as it is on disk, for remove and toggle
-		target = installed and installed.name or ( entry and entry.folder )
+		target = installed and installed.name or ( entry and entry.folder ),
+		-- turned off, whatever its status says (an update shows first)
+		disabled = installed ~= nil and not installed.enabled
 	}
 
 	local zip = entry and ( entry.asset or entry.zip )
@@ -1041,7 +1043,7 @@ CoD.ShieldModManagerBody.new = function ( f1_arg0, f1_arg1, f1_arg2, f1_arg3, f1
 		end
 
 		if self.ToggleButton ~= nil then
-			SetButtonWords( self.ToggleButton, row.status == "disabled" and "ENABLE" or "DISABLE" )
+			SetButtonWords( self.ToggleButton, row.disabled and "ENABLE" or "DISABLE" )
 			self.ToggleButton:setAlpha( ( row.kind == "mod" and row.status ~= "get" ) and 1 or 0.45 )
 		end
 	end
