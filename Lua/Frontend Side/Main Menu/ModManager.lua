@@ -21,6 +21,10 @@ local ModState = {
 	releasesState = "loading",
 	-- the version each release zip was installed at, by its name
 	versions = {},
+	-- the installed mods with zones, by lower case name
+	zones = {},
+	-- the mod or map being removed or toggled, when it needs a restart
+	changing = nil,
 	status = "Idle",
 	tab = "maps",
 	-- the filter of modes ("all", "mp", "zm", "wz") and the search, for both tabs
@@ -77,6 +81,124 @@ CoD.Shield.ModManagerPrecentUpdate = function(event_name, event_table)
 	end
 end
 
+-- restart popup
+CoD.OverlayUtility.AddSystemOverlay( "ShieldModRestartPopup", {
+	menuName = "SystemOverlay_FreeCursor",
+	title = @"shield/mod_restart_title",
+	description = @"shield/mod_restart_desc",
+	categoryType = CoD.OverlayUtility.OverlayTypes.Notice,
+	postCreateStep = function ( popup )
+		popup.anyControllerAllowed = true
+	end,
+	listDatasource = function ()
+		DataSources.ShieldModRestartList = DataSourceHelpers.ListSetup( "ShieldModRestartList", function ()
+			return {
+				{
+					models = {
+						displayText = Engine[@"hash_4F9F1239CFD921FE"]( @"shield/mod_restart_yes" )
+					},
+					properties = {
+						action = function ( f1_arg0, f1_arg1, f1_arg2, f1_arg3, f1_arg4 )
+							GoBack( f1_arg4, f1_arg2 )
+							Engine[@"exec"]( Engine[@"getprimarycontroller"](), "MM_restart_game" )
+						end
+					}
+				},
+				{
+					models = {
+						displayText = Engine[@"hash_4F9F1239CFD921FE"]( @"shield/mod_restart_no" )
+					},
+					properties = {
+						action = function ( f1_arg0, f1_arg1, f1_arg2, f1_arg3, f1_arg4 )
+							GoBack( f1_arg4, f1_arg2 )
+						end
+					}
+				}
+			}
+		end, true, nil )
+		return "ShieldModRestartList"
+	end,
+	[CoD.OverlayUtility.bCirclePromptFn] = CoD.OverlayUtility.DefaultGoBack,
+	[CoD.OverlayUtility.bCirclePromptText] = @"shield/mod_restart_no",
+	[CoD.OverlayUtility.GoBackPropertyName] = CoD.OverlayUtility.DefaultGoBack
+} )
+
+-- over the top menu, the mod manager can be closed
+local function ShowRestartPopup( desc )
+	local menu = CoD.Shield.ModManagerMenu or CoD.Shield.ModManagerParent
+	while menu ~= nil and menu.occludedBy ~= nil do
+		menu = menu.occludedBy
+	end
+
+	-- no menu for it, shown when the mod manager opens
+	if menu == nil or menu.openPopup == nil or menu:getParent() == nil then
+		CoD.Shield.ModRestartWaits = desc
+		return
+	end
+
+	CoD.Shield.ModRestartWaits = nil
+	menu:addElement( LUI.UITimer.newElementTimer( 100, true, function ()
+		local controller = Engine[@"getprimarycontroller"]()
+		CoD.OverlayUtility.Overlays.ShieldModRestartPopup.description = desc
+		OpenSystemOverlay( menu, menu, controller, "ShieldModRestartPopup" )
+	end ) )
+end
+
+-- the catalog says so, or the client found its zones
+local function HasZones( key )
+	for _, entry in ipairs( ModState.modsCatalog ) do
+		if entry.folder ~= nil and string.lower( entry.folder ) == string.lower( key ) and entry.restart then
+			return true
+		end
+	end
+	return ModState.zones[string.lower( key )] == true
+end
+
+-- before a remove or toggle, the popup comes once the client did it
+local function WatchChange( row )
+	ModState.changing = nil
+	if row.kind == "map" then
+		ModState.changing = { map = row.key }
+	elseif HasZones( row.key ) or HasZones( row.target ) then
+		ModState.changing = { mod = row.target, enabled = not row.disabled }
+	end
+end
+
+local function CheckChange()
+	local changing = ModState.changing
+	if changing == nil then
+		return
+	end
+
+	if changing.map ~= nil then
+		-- "manual": its files are in use till the restart
+		local map = ModState.maps[changing.map]
+		if map ~= nil and map.state ~= "manual" then
+			return
+		end
+	else
+		for _, mod in ipairs( ModState.mods ) do
+			if mod.name == changing.mod and mod.enabled == changing.enabled then
+				return
+			end
+		end
+	end
+
+	ModState.changing = nil
+	ShowRestartPopup( @"shield/mod_restart_change" )
+end
+
+-- zones only load at the start, a mod turned off doesn't
+local function NeedsRestart( key, told )
+	for _, mod in ipairs( ModState.mods ) do
+		if key ~= nil and string.lower( mod.name ) == string.lower( key ) and not mod.enabled then
+			return false
+		end
+	end
+
+	return told == true or ( key ~= nil and HasZones( key ) )
+end
+
 CoD.Shield.DownloadedModCallback = function(event_name, event_table)
 	local message = "Download and Extraction Complete!"
 
@@ -87,6 +209,11 @@ CoD.Shield.DownloadedModCallback = function(event_name, event_table)
 	if event_name == "mod_download_complete" and ModState.downloadingKey ~= nil then
 		CoD.ShieldModRestart[ModState.downloadingKey] = true
 	end
+
+	if event_name == "mod_download_complete" and NeedsRestart( ModState.downloadingKey, type(event_table) == "table" and event_table.restart ) then
+		ShowRestartPopup( @"shield/mod_restart_desc" )
+	end
+
 	ModState.status = "Idle"
 	ModState.downloading = nil
 	ModState.downloadingKey = nil
@@ -133,6 +260,10 @@ CoD.Shield.ModManagerModListUpdate = function(event_name, event_table)
 			ModState.versions[string.lower(name)] = version
 		end
 	end
+
+	-- (an older client tells none)
+	ModState.zones = type(event_table.zones) == "table" and event_table.zones or {}
+	CheckChange()
 
 	if CoD.Shield.OnModListChanged then
 		CoD.Shield.OnModListChanged()
@@ -1222,6 +1353,7 @@ CoD.ShieldModManagerBody.new = function ( f1_arg0, f1_arg1, f1_arg2, f1_arg3, f1
 
 		PlaySoundAlias( "uin_toggle_generic" )
 		CoD.EnhPrintInfo( "Removing -> " .. row.key )
+		WatchChange( row )
 
 		if row.kind == "map" then
 			Engine[@"exec"]( Engine[@"getprimarycontroller"](), "MM_remove_map " .. row.key )
@@ -1243,6 +1375,7 @@ CoD.ShieldModManagerBody.new = function ( f1_arg0, f1_arg1, f1_arg2, f1_arg3, f1
 		PlaySoundAlias( "uin_paint_image_flip_toggle" )
 		CoD.ShieldModRestart[row.key] = true
 		CoD.EnhPrintInfo( "Toggling Mod -> " .. row.target )
+		WatchChange( row )
 		Engine[@"exec"]( Engine[@"getprimarycontroller"](), "MM_toggle_mod " .. row.target )
 	end )
 	self.ToggleButton = ToggleButton
@@ -1738,6 +1871,7 @@ LUI.createMenu.ShieldModManager = function ( f1_arg0, f1_arg1 )
 	local f1_local1 = self
 
 	self:setClass( CoD.ShieldModManager )
+	CoD.Shield.ModManagerMenu = self
 	self.soundSet = "default"
 	self:setOwner( f1_arg0 )
 	self:setLeftRight( 0, 1, 0, 0 )
@@ -1802,10 +1936,18 @@ LUI.createMenu.ShieldModManager = function ( f1_arg0, f1_arg1 )
 
 	SizeToSafeArea(SafeAreaContainerModManager, f1_arg0)
 
+	if CoD.Shield.ModRestartWaits then
+		self:addElement( LUI.UITimer.newElementTimer( 100, true, function ()
+			ShowRestartPopup( CoD.Shield.ModRestartWaits )
+		end ) )
+	end
+
 	return self
 end
 
 CoD.ShieldModManager.__onClose = function ( f8_arg0 )
+	CoD.Shield.ModManagerMenu = nil
+	CoD.Shield.ModManagerParent = f8_arg0.occludedMenu
 	f8_arg0.Background:close()
 	f8_arg0.FooterContainerFrontendRight:close()
 	f8_arg0.SafeAreaContainerModManager:close()

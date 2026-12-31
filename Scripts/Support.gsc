@@ -666,7 +666,10 @@ PostInit()
     callback::on_connect(&AddMenuReponses);
 
     if(SessionModeIsZombiesGame())
-     ZM1337PostInit();
+    {
+        ZM1337PostInit();
+        level thread FastRestartFixes();
+    }
 }
 
 WZChanges()
