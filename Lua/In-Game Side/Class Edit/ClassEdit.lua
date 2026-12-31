@@ -275,6 +275,72 @@ local function GuardWeaponStats()
 	cac.ShieldStatsGuard = true
 end
 
+--[[
+	Weapon variants (MKII, Mastercraft, Signature): loot_contraband.csv, where the game looks them up, is only in the
+	frontend (0 rows in a match). Without it no variant is offered, and a weapon owned only as a variant is locked.
+	loot_index.csv is there in both and has every item's loot id and type.
+]]
+local VariantTypes = {
+	[@"mk2"] = true,
+	[@"mastercraft"] = true,
+	[@"signature_weapon"] = true
+}
+
+local WeaponTypes = {
+	[@"range_weapon"] = true,
+	[@"melee_weapon"] = true
+}
+
+local function OwnedVariantInfo( controller, name )
+	local function Item( ref )
+		return ref and ref ~= @"hash_0" and CoDShared.LootIndexInfoLookup( ref ) or nil
+	end
+
+	local function Owned( item )
+		return CoDShared.IsLootItemOwned( controller, item.itemId, item.bundles )
+	end
+
+	local function Info( owned, variantSlot )
+		return { isLoot = true, owned = owned, available = owned, rarity = @"ultra", useVariantSlot = variantSlot }
+	end
+
+	local item = Item( name )
+
+	if not item then
+		return nil
+	elseif VariantTypes[item.category] then
+		return Info( Owned( item ) )
+	elseif not WeaponTypes[item.category] or Owned( item ) then
+		return nil
+	end
+
+	-- as the game's GetInfoIfOnlyOwnedNonBaseWeapon: the weapon is used as the variant that is owned
+	for _, variant in ipairs( Engine[@"hash_79F0BB7D52A7A978"]( name ) or {} ) do
+		local lootId = variant[@"lootid"]
+		local variantItem = Item( lootId )
+
+		if variantItem and VariantTypes[variantItem.category] and Owned( variantItem ) and not CoD.CACUtility.DvarHideUnlockableItem( lootId ) then
+			return Info( true, variant[@"index"] )
+		end
+	end
+end
+
+local function FindOwnedVariants()
+	local loot = CoD.BlackMarketTableUtility
+	if not loot or not loot.LootInfoLookup or loot.ShieldVariants then
+		return
+	end
+	local GameLookup = loot.LootInfoLookup
+	loot.LootInfoLookup = function ( controller, name, ... )
+		local info = GameLookup( controller, name, ... )
+		if info and info.isLoot then
+			return info
+		end
+		return OwnedVariantInfo( controller, name ) or info
+	end
+	loot.ShieldVariants = true
+end
+
 local EditorLoaded = false
 
 local function LoadEditor()
@@ -293,6 +359,7 @@ local function LoadEditor()
 
 	LoadShieldCamos()
 	GuardWeaponStats()
+	FindOwnedVariants()
 
 	EditorLoaded = true
 	return true
