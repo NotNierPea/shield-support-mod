@@ -9,16 +9,6 @@ CoD.ShieldInitLuaFile()
 ---------------------------
 
 -- some fixes
-CoD.OverlayUtility.AddSystemOverlay( "ShieldPrestigeActivate", {
-	menuName = "SystemOverlay_Full",
-	frameWidget = "CoD.systemOverlay_Prestige",
-	title = Engine[@"hash_4F9F1239CFD921FE"]( @"shield/prestige" ),
-	subtitle = Engine[@"hash_4F9F1239CFD921FE"]( @"hash_0" ), -- not needed
-	prestigeLayout = CoD.PrestigeUtility.PrestigeOverlayLayouts.RequestProcessing,
-	categoryType = CoD.OverlayUtility.OverlayTypes.Unlock,
-	[CoD.OverlayUtility.GoBackPropertyName] = CoD.OverlayUtility.DefaultGoBack
-} )
-
 CoD.OverlayUtility.AddSystemOverlay( "ShieldFreshStartActivate", {
 	menuName = "SystemOverlay_Full",
 	frameWidget = "CoD.systemOverlay_Prestige",
@@ -33,6 +23,20 @@ CoD.PrestigeUtility.ShowFreshStart = function ( f51_arg0 )
 	return not IsPrestigeLevelAtZero( f51_arg0 )
 end
 
+-- stock shows its prestige screen on the server's answer, which never comes here, so this is that answer
+local function ShowPrestigeScreen( controller )
+	-- once the "Enter Prestige?" popup is closed
+	LUI.roots.UIRootFull:addElement( LUI.UITimer.newElementTimer( 100, true, function ()
+		local result = DataSources.PrestigeResult.getModel( controller )
+
+		CoD.PrestigeUtility.prestigeTransactionActive = true
+		result.success:set( true )
+		result.inprogress:set( false )
+		result.inprogress:forceNotifySubscriptions()
+		CoD.PrestigeUtility.prestigeTransactionActive = false
+	end ) )
+end
+
 CoD.PrestigeUtility.EnterPrestigeAction = function ( f13_arg0, f13_arg1, f13_arg2 )
 	local PrestigeCurrent = Engine[@"getstatbyname"]( Engine[@"getprimarycontroller"](), "PLEVEL" )
 
@@ -40,7 +44,7 @@ CoD.PrestigeUtility.EnterPrestigeAction = function ( f13_arg0, f13_arg1, f13_arg
 		CoD.RankUtils.SetRank(0)
 		CoD.RankUtils.SetPrestige(PrestigeCurrent + 1)
 
-		OpenSystemOverlay(f13_arg0, f13_arg0, f13_arg1, "ShieldPrestigeActivate", nil)
+		ShowPrestigeScreen(f13_arg1)
 		CoD.EnhPrintInfo("Next Prestige Success!")
 	else
 		OpenSystemOverlay(f13_arg0, f13_arg0, f13_arg1, "RequestProcessingFailedOverlay", nil)
