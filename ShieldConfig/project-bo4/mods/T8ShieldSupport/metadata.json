@@ -881,6 +881,15 @@
         },
         {
             "type": "luafile",
+            "name": "ui/shield/GameClassOptions",
+            "path": "Lua\\Game\\ClassOptions.luac",
+            "hooks_post": [
+                "x64:46f417a74d9ab424",
+                "x64:57d27ab8e2f7a9d0"
+            ]
+        },
+        {
+            "type": "luafile",
             "name": "ui/shield/GameCustomMapHud",
             "path": "Lua\\Game\\CustomMapHud.luac",
             "hooks_post": [
@@ -2961,6 +2970,30 @@
             "type": "localizeentry",
             "name": "hash_6dd163b6b797ab91",
             "value": "Class name",
+            "fallback": true
+        },
+        {
+            "type": "localizeentry",
+            "name": "hash_7fb972e2f65a6d5e",
+            "value": "COPY CLASS",
+            "fallback": true
+        },
+        {
+            "type": "localizeentry",
+            "name": "hash_5f9260eb62fd79d9",
+            "value": "Pick the class that &&1 should replace",
+            "fallback": true
+        },
+        {
+            "type": "localizeentry",
+            "name": "hash_3345c72cb8a9ca70",
+            "value": "RESET TO DEFAULT",
+            "fallback": true
+        },
+        {
+            "type": "localizeentry",
+            "name": "hash_6c7fd70d0ac5247",
+            "value": "Pick the default class that should replace &&1",
             "fallback": true
         },
         {
