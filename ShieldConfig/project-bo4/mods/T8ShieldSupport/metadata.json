@@ -113,6 +113,14 @@
         },
         {
             "type": "luafile",
+            "name": "ui/shield/ModSettingsMenu",
+            "path": "Lua\\Frontend\\ModSettingsMenu.luac",
+            "hooks_post": [
+                "x64:4ed0bcba9d999e0f"
+            ]
+        },
+        {
+            "type": "luafile",
             "name": "ui/shield/Connection",
             "path": "Lua\\Frontend\\Connection.luac",
             "hooks_post": [

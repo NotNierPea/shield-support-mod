@@ -984,6 +984,11 @@ CoD.ShieldModManagerBody.new = function ( f1_arg0, f1_arg1, f1_arg2, f1_arg3, f1
 		return FindManagerRow( ModState.selected[ModState.tab] )
 	end
 
+	-- (ModSettingsMenu.lua; a mod turned off doesn't tell its settings after a reload)
+	local function HasSettings( row )
+		return row ~= nil and row.kind == "mod" and not row.disabled and CoD.Shield.HasModSettings( row.key )
+	end
+
 	-- the main button of the row: its cancel while its zip downloads, else install, update or reinstall (made after this:
 	-- looked up when it runs)
 	local function ShowPrimaryButton( row )
@@ -1177,6 +1182,10 @@ CoD.ShieldModManagerBody.new = function ( f1_arg0, f1_arg1, f1_arg2, f1_arg3, f1
 			SetButtonWords( self.ToggleButton, row.disabled and "ENABLE" or "DISABLE" )
 			self.ToggleButton:setAlpha( ( row.kind == "mod" and row.status ~= "get" ) and 1 or 0.45 )
 		end
+
+		if self.SettingsButton ~= nil then
+			self.SettingsButton:setAlpha( HasSettings( row ) and 1 or 0.45 )
+		end
 	end
 
 	-- the row picked: the one of before when it is still there, else the first
@@ -1307,7 +1316,7 @@ CoD.ShieldModManagerBody.new = function ( f1_arg0, f1_arg1, f1_arg2, f1_arg3, f1
 		CoD.Shield.ModManagerToastUpdate( message )
 	end
 
-	local PrimaryButton = AddButton( "PrimaryButton", "INSTALL", MM_CARD_LEFT, MM_CARD_HALF - 6, 692, 740, function ()
+	local PrimaryButton = AddButton( "PrimaryButton", "INSTALL", MM_CARD_LEFT, MM_CARD_HALF - 6, 692, 738, function ()
 		local row = PickedRow()
 
 		if row == nil then
@@ -1342,7 +1351,7 @@ CoD.ShieldModManagerBody.new = function ( f1_arg0, f1_arg1, f1_arg2, f1_arg3, f1
 	end )
 	self.PrimaryButton = PrimaryButton
 
-	local RemoveButton = AddButton( "RemoveButton", "REMOVE", MM_CARD_HALF + 6, MM_CARD_RIGHT, 692, 740, function ()
+	local RemoveButton = AddButton( "RemoveButton", "REMOVE", MM_CARD_HALF + 6, MM_CARD_RIGHT, 692, 738, function ()
 		local row = PickedRow()
 
 		if row == nil or row.status == "get" or row.status == "soon" then
@@ -1363,7 +1372,7 @@ CoD.ShieldModManagerBody.new = function ( f1_arg0, f1_arg1, f1_arg2, f1_arg3, f1
 	end )
 	self.RemoveButton = RemoveButton
 
-	local ToggleButton = AddButton( "ToggleButton", "DISABLE", MM_CARD_LEFT, MM_CARD_HALF - 6, 752, 800, function ()
+	local ToggleButton = AddButton( "ToggleButton", "DISABLE", MM_CARD_LEFT, MM_CARD_HALF - 6, 748, 794, function ()
 		local row = PickedRow()
 
 		if row == nil or row.kind ~= "mod" then
@@ -1413,13 +1422,28 @@ CoD.ShieldModManagerBody.new = function ( f1_arg0, f1_arg1, f1_arg2, f1_arg3, f1
 	AddArrow( "PreviewLeft", MM_CARD_LEFT + 12, -1 )
 	AddArrow( "PreviewRight", MM_CARD_RIGHT - 12 - MM_ARROW_WIDTH, 1 )
 
-	AddButton( "ReloadButton", "RELOAD MODS", MM_CARD_HALF + 6, MM_CARD_RIGHT, 752, 800, function ()
+	AddButton( "ReloadButton", "RELOAD MODS", MM_CARD_HALF + 6, MM_CARD_RIGHT, 748, 794, function ()
 		PlaySoundAlias( "uin_paint_image_flip_toggle" )
 		CoD.EnhPrintInfo( "ReloadModsButton" )
 
 		-- reload with killserver
 		CoD.VM_ReloadMods()
 	end )
+
+	-- level with the filters at the bottom
+	self.SettingsButton = AddButton( "SettingsButton", "SETTINGS", MM_CARD_LEFT, MM_CARD_RIGHT, 804, 850, function ()
+		local row = PickedRow()
+
+		if not HasSettings( row ) then
+			return Refuse( "It has no settings here." )
+		end
+
+		PlaySoundAlias( "uin_toggle_generic" )
+		CoD.Shield.OpenModSettings( f1_arg0, f1_arg1, row.key )
+	end )
+
+	-- a moment before they can be opened
+	CoD.Shield.ReadModSettings()
 
 	---------------------------
 	-- the rows
