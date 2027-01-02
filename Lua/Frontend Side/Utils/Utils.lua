@@ -429,6 +429,32 @@ if LUI then
 	CoD.EnhPrintInfo( "subscriptions of " .. ( #guarded > 0 and table.concat( guarded, ", " ) or "no class" ) .. " are guarded", "Model subscription" )
 end
 
+--[[
+	All the menus share one fixed block of memory for their scripts (149504 KB). What closed menus leave behind is only
+	cleared bit by bit, so opening a lot of them quickly fills it. The engine clears everything once an allocation fails,
+	going off the PS4 IDB it then needs its reserve back in one piece, and crashes if there is none that big
+	(lua_panic "a value of type 0", Sys_Error 0xA2E8EF8F) So it is cleared before that, when a menu opens
+]]
+if CoD.Menu and CoD.Menu.safeCreateMenu and not CoD.ShieldMenuCleanup then
+	local safeCreateMenu = CoD.Menu.safeCreateMenu
+	-- in KB, what was still in use after the last time
+	local kept = 0
+
+	CoD.ShieldMenuCleanup = function ()
+		local used = collectgarbage( "count" )
+
+		if used > 105 * 1024 and used > kept + 15 * 1024 then
+			collectgarbage( "collect" )
+			kept = collectgarbage( "count" )
+		end
+	end
+
+	CoD.Menu.safeCreateMenu = function ( ... )
+		CoD.ShieldMenuCleanup()
+		return safeCreateMenu( ... )
+	end
+end
+
 CoD.GetErrorText = function(controller)
 	local errortext = Engine[@"getmodelvalue"]( Engine[@"getmodel"]( DataSources.MessageDialog.getModel(controller), "message" ) )
 	if errortext ~= nil then
