@@ -66,7 +66,43 @@ PodiumGesture(localclientnum, place, value, binitialsnap)
     // (no hash in the text: a hash in a string is a script error)
     ShieldLog("[podium] " + (place + 1) + ": item " + item + (item < 0 ? " (spray)" : " (gesture)"));
     character notify(#"cancel_gesture");
+    character thread PodiumHideGun(localclientnum);
     character thread [[ @namespace_7da27482<scripts\core_common\character_customization.csc>::play_gesture ]](item, 0, 1, 0);
+}
+
+/*
+    The gun out of sight while a gesture or spray plays. Those are the lobby's animations, where the characters don't hold
+    one: here it floats next to the hand or stays in it
+*/
+PodiumHideGun(localclientnum)
+{
+    // (a new pick before the last one ended: the gun stays hidden)
+    self notify(#"podium_hide_gun");
+    self endon(#"podium_hide_gun");
+    data = self [[ @namespace_7da27482<scripts\core_common\character_customization.csc>::function_82e05d64 ]]();
+    weapon = data.params.activeweapon;
+    body = self.var_228f64da;
+    if(!isdefined(body) || !isdefined(weapon))
+     return;
+
+    // (1: everything attached to the tag too, the gun)
+    foreach(tag in array("tag_weapon_right", "tag_weapon_left"))
+    {
+        if(body haspart(localclientnum, tag))
+         body hidepart(localclientnum, tag, "", 1);
+    }
+
+    self waittill(#"gesture_ended");
+    if(!isdefined(body))
+     return;
+
+    foreach(tag in array("tag_weapon_right", "tag_weapon_left"))
+    {
+        if(body haspart(localclientnum, tag))
+         body showpart(localclientnum, tag, "", 1);
+    }
+    // (showpart also shows the gun's own hidden pieces, such as the sights under an optic)
+    body useweaponhidetags(weapon);
 }
 
 PodiumChanged(localclientnum, oldval, newval, bnewent, binitialsnap, fieldname, bwastimejump)
